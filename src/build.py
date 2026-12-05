@@ -541,6 +541,8 @@ PROJECTS = [
     ),
 ]
 
+# The three "... in the Original" sites form one series; each card links to the other two.
+SERIES = ["sto", "ipo", "eco"]
 ORDER = ["llh", "aih", "ahp", "sto", "ipo", "eco", "cmm", "cdl", "iln", "kmc", "ans", "pcm", "ppm", "bph", "skm", "mjm", "jcl"]
 assert sorted(ORDER) == sorted(p["key"] for p in PROJECTS)
 PROJECTS.sort(key=lambda p: ORDER.index(p["key"]))
@@ -565,7 +567,7 @@ TEXT = dict(
         hero_lead="완성된 책이나 확정된 결론이 아니라, 생성형 AI와 함께 이것저것 시도해 보고 자료를 모아 엮어 본 실험의 기록입니다. 법률 외국어 자습서, AI·테크 자습서, 논문으로 읽는 인공지능의 역사, 원전으로 읽는 통계학사·지식재산 제도사·경제사상사, 서양 고전 음악 메트릭스, 지휘자의 스승을 출처와 함께 그린 계보, 『악학궤범』에서 출발한 악기의 계보, 가요 차트 100년, 동물 신호 연구의 근거 등급표, 그리고 물리 상수·근대 이전 특권·책 출간·조선왕조실록·한국문집총간·조선 법전을 숫자와 연대표로 엮은 사이트 여섯. 판마다 원문과 대조하고 독립된 AI 검토를 거쳤지만 아직 고쳐 가는 중이어서, 틀린 서술이 남아 있을 수 있습니다. 원문과 다른 서술뿐 아니라 오탈자·풀이의 잘못·끊어진 링크 등 무엇이든 각 저장소의 Issues로 알려 주십시오.",
         nav=[("#projects", "자료"), ("#talks", "발표·스터디"), ("#about", "일러두기")],
         projects_h="자료", talks_h="발표·스터디", about_h="일러두기",
-        site="사이트로", repo="저장소", more="전부 보기", contents="들어 있는 것",
+        site="사이트로", repo="저장소", more="전부 보기", contents="들어 있는 것", series="같은 시리즈",
         projects_sub="열일곱 묶음 — 자세한 것은 각 사이트에", talks_sub="슬라이드는 GitHub 저장소에",
         about=[
             "<b>원문 대조</b> 조문·판결·원전·수치는 공식 원문이나 공개 데이터와 기계로 대조했고, 작성에 쓰지 않은 별도의 AI가 원자료만 보고 블라인드로 검토했습니다. 그래도 틀린 서술이 남아 있을 수 있습니다.",
@@ -582,7 +584,7 @@ TEXT = dict(
         hero_lead="These are not finished books or settled conclusions but a record of experiments — things tried out, and material gathered and put together, with generative AI. Legal-language handbooks, AI and tech handbooks, a history of AI told through its papers, the history of statistics, of intellectual property law and of economic thought read in their original texts, classical music metrics, a lineage of conductors and their teachers drawn from sources, lineages of instruments starting from the 1493 Akhak gwebeom, a hundred years of Korean music charts, an evidence table for animal-signal research, and six sites that put physical constants, pre-modern privileges, book publishing, the Joseon Veritable Records, Korean literary collections and the Joseon law codes into numbers and timelines. Each release was checked against the originals and reviewed by an independent AI reviewer, but the work is still being revised and errors may remain. Anything wrong — a reading that departs from the original, a typo, a faulty gloss, a dead link — please report it via each repository's Issues.",
         nav=[("#projects", "Materials"), ("#talks", "Talks & study groups"), ("#about", "Notes")],
         projects_h="Materials", talks_h="Talks & study groups", about_h="Notes",
-        site="Open site", repo="Repository", more="See all", contents="Inside",
+        site="Open site", repo="Repository", more="See all", contents="Inside", series="In the same series",
         projects_sub="Seventeen collections — details on each site", talks_sub="Slides live in the GitHub repositories",
         about=[
             "<b>Checked against the originals</b> Statutes, judgments, source texts and figures were machine-checked against official texts or open datasets, and a separate AI reviewer that took no part in the writing reviewed them blind, from the raw sources only. Errors may still remain.",
@@ -871,6 +873,9 @@ def project(p, i, lang):
     h.append("<ul class='items'>" + "".join(f"<li><a href='{link(p, path, lang)}'><b>{esc(a)}</b><small>{esc(b)}</small></a></li>" for a, b, path in t["items"]) + "</ul>")
     for k, a, b, path in (t["extra"] if isinstance(t["extra"], list) else [t["extra"]] if t["extra"] else []):
         h.append(f"<p class='extra'><span class='tag'>{esc(k)}</span> <a href='{link(p, path, lang)}'><b>{esc(a)}</b></a> — {esc(b)}</p>")
+    if p["key"] in SERIES:
+        others = " · ".join(f"<a href='#{q['key']}'><b>{esc(q[lang]['title'])}</b></a>" for q in PROJECTS if q["key"] in SERIES and q["key"] != p["key"])
+        h.append(f"<p class='extra'><span class='tag'>{esc(T['series'])}</span> {others}</p>")
     h.append("</div></section>")
     return "\n".join(h)
 
