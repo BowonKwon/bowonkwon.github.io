@@ -529,7 +529,7 @@ PROJECTS = [
         ),
         en=dict(
             tag="Economics · sources", title="Economic Classics in the Original", en_title="",
-            lead="Seventeen passages by fifteen economists, from Quesnay's Tableau économique of 1759 to Schumpeter's Capitalism, Socialism and Democracy of 1942, read in scans of their original editions. Each page quotes the original and adds a commentary, and sets things commonly said about the passage against the text, 70 in all. The translations are made directly from the originals, and the data behind the table of claims and the timeline are published with the site.",
+            lead="Seventeen passages by fifteen economists, from Quesnay's Tableau économique of 1759 to Schumpeter's Capitalism, Socialism, and Democracy of 1942, read in scans of their original editions. Each page quotes the original and adds a commentary, and sets things commonly said about the passage against the text, 70 in all. The translations are made directly from the originals, and the data behind the table of claims and the timeline are published with the site.",
             items=[
                 ("The seventeen pages", "Quesnay · Smith · Malthus · Say · Ricardo · Mill · Marx · Jevons · Menger · Walras · Marshall · Pareto · Veblen · Pigou · Schumpeter", "en/index.html#pages"),
                 ("Common claims against the original", "All 70, with verdicts and the pages used", "en/index.html#myths"),
