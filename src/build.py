@@ -6,6 +6,7 @@ from pathlib import Path
 import datetime as dt
 import json
 import re
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent.parent
 TODAY = dt.date.today().isoformat()
@@ -56,7 +57,7 @@ PROJECTS = [
             ],
             extra=[("곁가지 연구", "세종의 글자로 보는 외래어 표기", "훈민정음의 글자로 외국어 소리를 적는 보조 표기와 그 근거(스페인어·러시아어·중국어)", "sejong/"),
                    ("곁가지 연구", "한글로 적으면 무엇이 남고 무엇이 빠지나", "그 표기 규약으로 적을 때 소리가 합쳐지는 자리와 글자가 없는 자리를 3,886개 언어 단위마다 센 형식 조건표(탐색판 1)", "https://bowonkwon.github.io/Hangul-Notation-Conditions/")],
-            facts=[("15", "언어판"), ("1.0–1.1", "대외판"), ("3", "꼴 — 화면본·PDF·Anki")],
+            facts=[("15", "언어판"), ("1.0–1.2", "대외판"), ("3", "꼴 — 화면본·PDF·Anki")],
         ),
         en=dict(
             tag="Legal languages", title="Legal Language Handbooks", en_title="",
@@ -80,7 +81,7 @@ PROJECTS = [
             ],
             extra=[("Side study", "Foreign sounds in Sejong's letters", "An auxiliary transcription of foreign sounds using the letters of Hunminjeongeum, with its evidence (Spanish, Russian, Chinese)", "sejong/"),
                    ("Side study", "What Hangul writes and what it misses", "A formal-condition table that counts, for 3,886 language units, where sounds merge and where there is no letter under that notation (exploratory edition 1)", "https://bowonkwon.github.io/Hangul-Notation-Conditions/en/")],
-            facts=[("15", "languages"), ("1.0–1.1", "public editions"), ("3", "formats — web, PDF, Anki")],
+            facts=[("15", "languages"), ("1.0–1.2", "public editions"), ("3", "formats — web, PDF, Anki")],
         ),
     ),
     dict(
@@ -118,27 +119,27 @@ PROJECTS = [
         key="ahp", color="s9", site=AHP, repo=GH + "AI-History-in-Papers",
         ko=dict(
             tag="기술사·논문", title="논문으로 읽는 인공지능의 역사", en_title="AI History in Papers",
-            lead="1943년부터 지금까지 인공지능 연구를 원 논문 191편으로 따라가는 역사 사이트. 점마다 원문 링크와 쪽을 밝힌 원문 한 문장, 인용이 확인된 선만 긋는 계보, 양쪽 서지를 나란히 놓는 우선권 상자, 수치로 다시 보는 「겨울」.",
+            lead="1943년부터 지금까지 인공지능 연구를 원 논문 214편으로 따라가는 역사 사이트. 점마다 원문 링크와 쪽을 밝힌 원문 한 문장, 인용이 확인된 선만 긋는 계보, 양쪽 서지를 나란히 놓는 우선권 상자, 수치로 다시 보는 「겨울」.",
             items=[
                 ("시대 7장", "기원 1943부터 에이전트 2022까지, 장마다 서술·계보 그림·논문 카드", "ko/chapters/index.html"),
                 ("계보", "주제 묶음 8개, 인용이 확인된 선만 실선", "ko/lineage/index.html"),
                 ("겨울과 붐", "제목 구절 비율·학회 참가자·NeurIPS 채택 수를 같은 연도축에", "ko/winters.html"),
-                ("논문 목록·방법", "191편 표와 CSV, 목록을 만들기 전에 등록한 선정 기준", "ko/papers.html"),
+                ("논문 목록·방법", "214편 표와 CSV, 목록을 만들기 전에 등록한 선정 기준", "ko/papers.html"),
             ],
             extra=None,
-            facts=[("191", "원 논문, 1943–2025"), ("1,286", "확인된 인용선"), ("76%", "AAAI 참가자 감소, 1986→1997")],
+            facts=[("214", "원 논문, 1943–2025"), ("1,286", "확인된 인용선"), ("76%", "AAAI 참가자 감소, 1986→1997")],
         ),
         en=dict(
             tag="History of technology · papers", title="AI History in Papers", en_title="",
-            lead="The history of AI research from 1943 to today, followed through 191 original papers: a link to the source and one quoted sentence with its page for every point, lineage lines drawn only where a citation is confirmed, priority boxes that show both sides, and the \"winters\" re-examined with numbers.",
+            lead="The history of AI research from 1943 to today, followed through 214 original papers: a link to the source and one quoted sentence with its page for every point, lineage lines drawn only where a citation is confirmed, priority boxes that show both sides, and the \"winters\" re-examined with numbers.",
             items=[
                 ("Seven eras", "From the origins of 1943 to agents since 2022: narrative, lineage graph and paper cards per chapter", "en/chapters/index.html"),
                 ("Lineage", "Eight theme groups; solid lines only for confirmed citations", "en/lineage/index.html"),
                 ("Winters and booms", "Title-phrase share, conference attendance and NeurIPS acceptances on one time axis", "en/winters.html"),
-                ("Paper list and method", "191 papers as a table and CSV; selection rules registered before the list was made", "en/papers.html"),
+                ("Paper list and method", "214 papers as a table and CSV; selection rules registered before the list was made", "en/papers.html"),
             ],
             extra=None,
-            facts=[("191", "original papers, 1943–2025"), ("1,286", "confirmed citation lines"), ("76%", "fall in AAAI attendance, 1986→1997")],
+            facts=[("214", "original papers, 1943–2025"), ("1,286", "confirmed citation lines"), ("76%", "fall in AAAI attendance, 1986→1997")],
         ),
     ),
     dict(
@@ -165,14 +166,14 @@ PROJECTS = [
                 ("Method", "Sampling rules fixed in advance, source grades, check results", "en/method.html"),
             ],
             extra=None,
-            facts=[("122", "monthly No. 1 albums, 1998–2008, all checked against archived tables"), ("29", "ranking systems and gaps"), ("85 / 241", "Gayo Top 10 No. 1 runs that ended at exactly five weeks")],
+            facts=[("122", "months of No. 1 album records, 1998–2008, all checked against archived tables"), ("29", "ranking systems and gaps"), ("85 / 241", "Gayo Top 10 No. 1 runs that ended at exactly five weeks")],
         ),
     ),
     dict(
         key="cmm", color="s2", site=CMM, repo=GH + "Classical-Music-Metrics",
         ko=dict(
             tag="음악·데이터", title="서양 고전 음악 메트릭스", en_title="Classical Music Metrics",
-            lead="악보와 연주를 숫자로 읽는 공개 데이터 사이트. 지표마다 정의·공식·표본·한계를 함께 두고, 공개 악보 코퍼스와 연주 데이터셋에서 뽑은 수치를 한 면씩 보여 준다. 바흐·베토벤·모차르트 악보, 뉴욕 필하모닉 전 작곡가 레퍼토리, IMSLP로 본 작품 활동과 A음 높이의 역사, 공연 기록으로 견준 악단 레퍼토리(1.5), 곡집 40개로 본 화성의 역사와 듣는 음계(1.6), 같은 시대 건반 소나타 곡집 일곱 개의 비교(1.8), 낭만기 피아노 소품과 색으로 그린 조성 지도(1.9), 악장을 지표로 펼친 곡 지도(1.10), 작곡가 30명의 생애 장르 흐름(1.11), 음 분포와 근음 전이로 본 화성 진행(1.12), 국내 교향악단 네 곳의 정기연주회 프로그램(1.19)까지.",
+            lead="악보와 연주를 숫자로 읽는 공개 데이터 사이트. 지표마다 정의·공식·표본·한계를 함께 두고, 공개 악보 코퍼스와 연주 데이터셋에서 뽑은 수치를 한 면씩 보여 준다. 바흐·베토벤·모차르트의 악보에서 뉴욕 필하모닉의 공연 기록과 국내 교향악단의 정기연주회 프로그램까지 다룬다. 최근에 더한 것 일부는 위 「최근 달라진 자료」에 있다.",
             items=[
                 ("지표 68개", "악보 47 · 연주 9 · 레퍼토리 12", "ko/metrics/index.html"),
                 ("작품·역사", "작품 활동·편성·템포 지시어·A음 높이", "ko/history.html"),
@@ -193,7 +194,7 @@ PROJECTS = [
         ),
         en=dict(
             tag="Music · data", title="Classical Music Metrics", en_title="",
-            lead="An open data site that reads scores and performances as numbers. Every metric carries its definition, formula, sample and caveats, computed from open score corpora and performance datasets: Bach, Beethoven and Mozart scores, the New York Philharmonic's repertoire across every composer, work activity and the history of the pitch of a′ from IMSLP, orchestras' repertoire compared from performance records (1.5), a history of harmony over 40 collections with scales you can hear (1.6), seven keyboard-sonata collections of the Classical era compared (1.8), Romantic piano pieces with colour key maps (1.9), a map of movements laid out by their metrics (1.10), and genres across the lives of 30 composers (1.11), pitch-class profiles and root progressions (1.12), and the subscription programs of four Korean orchestras (1.19).",
+            lead="An open data site that reads scores and performances as numbers. Every metric carries its definition, formula, sample and caveats, computed from open score corpora and performance datasets, from the scores of Bach, Beethoven and Mozart to the concert records of the New York Philharmonic and the subscription concert programs of Korean orchestras. Some recent additions are listed under Recent changes above.",
             items=[
                 ("68 metrics", "47 score · 9 performance · 12 repertoire", "en/metrics/index.html"),
                 ("Works & history", "Work activity, orchestration, tempo marks, pitch of a′", "en/history.html"),
@@ -256,7 +257,7 @@ PROJECTS = [
                 ("데이터", "CSV 내려받기와 라이선스", "ko/data.html"),
             ],
             extra=None,
-            facts=[("10", "판, 1969~2022"), ("17", "핵심 상수"), ("12.9%", "판간 이동이 불확도의 2배 초과(정규 4.6%)")],
+            facts=[("10", "개 판의 물리 상수 권고값, 1969~2022"), ("17", "핵심 상수"), ("12.9%", "판간 이동이 불확도의 2배 초과(정규 4.6%)")],
         ),
         en=dict(
             tag="Physics · data", title="Physical Constants Metrics", en_title="",
@@ -394,7 +395,7 @@ PROJECTS = [
                 ("데이터", "『전율통보』 구간 4,907개, 『대전회통』 층 집계, 네 법전 대조 등 CSV 28개", "ko/data.html"),
             ],
             extra=None,
-            facts=[("4,287", "날짜가 적힌 수교 문자열, 중간 편찬물 일곱"), ("3,390", "『대전회통』의 原·續·增·補 표지"), ("507", "법전 이름이 나오는 실록 기사")],
+            facts=[("4,287", "개의 날짜가 적힌 수교 문자열, 중간 편찬물 일곱"), ("3,390", "『대전회통』의 原·續·增·補 표지"), ("507", "법전 이름이 나오는 실록 기사")],
         ),
         en=dict(
             tag="Legal history · data", title="Lineage of the Joseon Codes", en_title="",
@@ -414,7 +415,7 @@ PROJECTS = [
         key="cdl", color="s13", site=CDL, repo=GH + "Conductors-Lineage",
         ko=dict(
             tag="음악·계보", title="지휘의 계보", en_title="Conductors' lineage",
-            lead="지휘자가 누구에게 배웠고 누구 밑에서 부지휘자·어시스턴트로 일했는지를, 관계마다 출처를 밝히고 되도록 그 문장과 함께 그린 사이트. 17개 악단의 수장과 한국 지휘자에서 출발해 스승을 한 단계 올라갔다. 위키백과가 아닌 출처에서 문장을 읽은 관계만 「확정」으로 그리고, 출처끼리 엇갈리면 양쪽을 싣는다. 독립 검증이 끝나지 않은 0.2 탐색판이다.",
+            lead="지휘자가 누구에게 배웠고 누구 밑에서 부지휘자·어시스턴트로 일했는지를, 관계마다 출처를 밝히고 되도록 그 문장과 함께 그린 사이트. 17개 악단의 수장과 한국 지휘자에서 출발해 스승을 한 단계 올라갔다. 위키백과가 아닌 출처에서 문장을 읽은 관계만 「확정」으로 그리고, 출처끼리 엇갈리면 양쪽을 싣는다. 독립 검증이 끝나지 않은 0.2.1 탐색판이다.",
             items=[
                 ("계보 그림", "태어난 해 순으로 놓은 사람들과 스승→제자 화살표", "ko/index.html"),
                 ("인물 찾기", "이름으로 찾아 스승 쪽과 제자 쪽을 따라가기", "ko/find.html"),
@@ -428,7 +429,7 @@ PROJECTS = [
         ),
         en=dict(
             tag="Music · lineage", title="Conductors' lineage", en_title="",
-            lead="A site that draws who taught each conductor and under whom each one worked as an assistant, with the source beside every relation and, wherever possible, the sentence that states it. It starts from the heads of 17 orchestras and from Korean conductors and goes one step up to their teachers. Only relations whose sentence was read in a source other than Wikipedia are drawn as confirmed; where sources disagree, both sides are shown. This is exploratory edition 0.2; the independent check is not finished.",
+            lead="A site that draws who taught each conductor and under whom each one worked as an assistant, with the source beside every relation and, wherever possible, the sentence that states it. It starts from the heads of 17 orchestras and from Korean conductors and goes one step up to their teachers. Only relations whose sentence was read in a source other than Wikipedia are drawn as confirmed; where sources disagree, both sides are shown. This is exploratory edition 0.2.1; the independent check is not finished.",
             items=[
                 ("Lineage chart", "People by year of birth, with teacher-to-pupil arrows", "en/index.html"),
                 ("Find a person", "Look up a name and follow teachers and pupils", "en/find.html"),
@@ -445,7 +446,7 @@ PROJECTS = [
         key="iln", color="s14", site=ILN, repo=GH + "Instrument-Lineage",
         ko=dict(
             tag="음악·역사", title="악기의 계보", en_title="Lineages of instruments",
-            lead="악기가 어디서 와서 어떻게 바뀌고 이어졌는지를 문서·기록·그림으로 따라가는 사이트. 첫 장은 1493년 『악학궤범』에 그림으로 실린 악기·의물 64조목이 지금 어떻게 쓰이는지와, 그 책이 1610년 판에서 1933년 영인본까지 어떻게 거듭 찍혔는지를 원판 면과 맞대어 본다. 특허와 관현악 편성 장은 준비 중이다. 독립 검증을 거친 탐색판이다.",
+            lead="악기가 어디서 와서 어떻게 바뀌고 이어졌는지를 문서·기록·그림으로 따라가는 사이트. 먼저 공개한 3장은 1493년 『악학궤범』에 그림으로 실린 악기·의물 64조목이 지금 어떻게 쓰이는지와, 그 책이 1610년 판에서 1933년 영인본까지 어떻게 거듭 찍혔는지를 원판 면과 맞대어 본다. 특허와 관현악 편성 장은 준비 중이다. 독립 검증을 거친 탐색판이다.",
             items=[
                 ("③ 『악학궤범』", "그림 속 64조목의 지금, 판본의 내력, 문서가 정한 때와 쓰인 때의 어긋남", "ko/akhak.html"),
                 ("장 목록", "① 특허와 발명 · ② 관현악 편성(준비 중)", "ko/index.html"),
@@ -455,7 +456,7 @@ PROJECTS = [
         ),
         en=dict(
             tag="Music · history", title="Lineages of instruments", en_title="",
-            lead="A site that follows where instruments came from and how they changed and carried on, through documents, records and pictures. Its first chapter asks how the 64 instruments and ritual objects pictured in the 1493 Akhak gwebeom are used today, and how the book was printed again and again from the 1610 edition to the 1933 facsimile, checked page by page against the old prints. Chapters on patents and orchestration are in preparation. An exploratory edition, checked independently.",
+            lead="A site that follows where instruments came from and how they changed and carried on, through documents, records and pictures. Chapter 3, the first to be released, asks how the 64 instruments and ritual objects pictured in the 1493 Akhak gwebeom are used today, and how the book was printed again and again from the 1610 edition to the 1933 facsimile, checked against selected pages of the old prints. Chapters on patents and orchestration are in preparation. An exploratory edition, checked independently.",
             items=[
                 ("Chapter 3: Akhak gwebeom", "The 64 pictured entries today, the history of the editions, and the gap between record and use", "en/akhak.html"),
                 ("Chapters", "1 Patents and invention · 2 Orchestration (in preparation)", "en/index.html"),
@@ -493,7 +494,7 @@ PROJECTS = [
         key="ipo", color="s16", site=IPO, repo=GH + "Intellectual-Property-in-the-Original",
         ko=dict(
             tag="지식재산·원전", title="원전으로 읽는 지식재산 제도사", en_title="Intellectual Property in the Original",
-            lead="1474년 베네치아 원로원의 발명자 의결에서 1793년 프랑스 국민공회의 저작권 법령까지, 특허·저작권 제도의 첫 문언으로 흔히 드는 원전 아홉(법령 일곱과 판결 둘)을 판면에서 읽는 사이트. 면마다 원문을 판면 그대로 옮겨 적고, 영어가 아닌 원전은 우리말로 직역한 뒤 조문별 주석과 현행 한국법 대응을 붙이고, 흔히 도는 통념 21줄을 원문과 맞대 본다.",
+            lead="1474년 베네치아 원로원의 발명자 의결에서 1793년 프랑스 국민공회의 저작권 법령까지, 특허·저작권 제도의 첫 문언으로 흔히 드는 원전 아홉(법령 일곱과 판결 둘)을 판면에서 읽는 사이트. 면마다 원문을 판면 그대로 옮겨 적고, 원전을 우리말로 직역한 뒤 조문별 주석과 현행 한국법 대응을 붙이고, 흔히 도는 통념 21줄을 원문과 맞대 본다.",
             items=[
                 ("아홉 면", "베네치아 1474 · 독점법 1624 · 앤 여왕법 1710 · 밀러 대 테일러 · 도널드슨 대 베킷 · 미국 특허법·저작권법 1790 · 프랑스 1791·1793", "ko/index.html#pages"),
                 ("통념 대 원문 — 전체", "21줄과 각 면이 원문을 읽고 내린 결론", "ko/index.html#myths"),
@@ -541,22 +542,101 @@ PROJECTS = [
     ),
 ]
 
+# Edition and how far it was checked, one line per card, in the site's own terms
+# (footer edition; verification wording from each site's method/limits page or README, 2026-12-14).
+STATUS = dict(
+    ko={"llh": "대외판 1.0–1.2 · 책마다 독립 AI 검토", "aih": "한국어판 1.0.1–2.1.1 · 원문 대조 여러 차례",
+        "ahp": "판 1.1.9 · 논문 선정 기준을 목록보다 먼저 등록", "eco": "판 1.0.3 · 원자료만 받은 독립 검토",
+        "sto": "판 1.0.1 · 독립 재계산과 원문 대조", "ipo": "판 1.1 · 원자료만 받은 검토자가 다시 대조",
+        "cmm": "판 1.22.3 · 엮은이가 원자료와 대조, 서울시향 작곡가 귀속은 블라인드 교차 검증 세 차례",
+        "cdl": "탐색판 0.2.1 · 관계마다 출처, 독립 검증은 아직", "iln": "탐색판 0.2.1 · 독립 검증 거침",
+        "kmc": "판 0.2.1 · 1위 목록은 당대 자료와 대조한 행에만 1차 출처", "ans": "판 1.0.2 · 등급 기준 전부 공개",
+        "pcm": "판 1.3.9 · 1969–2022년 권고값 전부를 원 논문·NIST 별도 조판본과 대조", "ppm": "판 1.1.4 · 독립 검증 반영",
+        "bph": "판 1.0.7 · 독립 재계수와 맞대 봄", "skm": "판 1.2.14 · 블라인드 검증 세 차례 반영",
+        "mjm": "판 1.0.9 · 파싱·연결 정밀도를 표본으로 잼", "jcl": "판 1.1.3 · 다른 검토자가 같은 원천에서 다시 셈"},
+    en={"llh": "Public editions 1.0–1.2 · independent AI review for each book", "aih": "Korean editions 1.0.1–2.1.1 by book · several rounds of checking against sources",
+        "ahp": "Edition 1.1.9 · selection rules registered before the list", "eco": "Edition 1.0.3 · independent review from the sources only",
+        "sto": "Edition 1.0.1 · independent recomputation and checks against the text", "ipo": "Edition 1.1 · checked again by a reviewer given only the sources",
+        "cmm": "Edition 1.22.3 · checked by the editor against sources; Seoul Philharmonic composer attributions blind-checked three times",
+        "cdl": "Exploratory edition 0.2.1 · a source for every relation; independent check not yet done", "iln": "Exploratory edition 0.2.1 · checked independently",
+        "kmc": "Edition 0.2.1 · primary sources only on No. 1 rows checked against period records", "ans": "Edition 1.0.2 · grading criteria published in full",
+        "pcm": "Edition 1.3.9 · every 1969–2022 recommended value checked against the original papers or separately typeset NIST tables", "ppm": "Edition 1.1.4 · independent check incorporated",
+        "bph": "Edition 1.0.7 · set against an independent recount", "skm": "Edition 1.2.14 · three rounds of blind checking incorporated",
+        "mjm": "Edition 1.0.9 · parsing and linkage precision measured on samples", "jcl": "Edition 1.1.3 · recounted from the same source by a separate reviewer"},
+)
+assert sorted(STATUS["ko"]) == sorted(STATUS["en"]) == sorted(p["key"] for p in PROJECTS)
+
 # The three "... in the Original" sites form one series; each card links to the other two.
 SERIES = ["eco", "sto", "ipo"]
 ORDER = ["llh", "aih", "ahp", "eco", "sto", "ipo", "cmm", "cdl", "iln", "kmc", "ans", "pcm", "ppm", "bph", "skm", "mjm", "jcl"]
 assert sorted(ORDER) == sorted(p["key"] for p in PROJECTS)
 PROJECTS.sort(key=lambda p: ORDER.index(p["key"]))
 
+# One published talk per repository, with where to read on. Audiences are not stated in the
+# repositories, so none is claimed here. AI-and-Law-Presentations lists talks but holds no slide files yet.
+_IGPT = GH + "PseudoLab_Study/blob/main/" + quote("[InstructGPT] Training language models to follow instructions with human feedback (Bowon KWON).pdf")
+_LANG = GH + "SundayAI/blob/main/Presentation/" + quote("[LangChainNote]_Ch06_Document_Loader_(BowonKwon).ipynb")
 TALKS = dict(
     ko=[
-        ("AI-and-Law-Presentations", "인공지능과 법에 관한 초청 강연·학회 발표 슬라이드(정리 중, 차례로 게시)", GH + "AI-and-Law-Presentations"),
-        ("SundayAI", "「일요일은 AI」 스터디 발제 자료", GH + "SundayAI"),
-        ("PseudoLab_Study", "가짜연구소 스터디 발제 자료", GH + "PseudoLab_Study"),
+        ("AI-and-Law-Presentations", "인공지능과 법에 관한 초청 강연·학회 발표 슬라이드(정리 중, 차례로 게시)", GH + "AI-and-Law-Presentations",
+         None, None),
+        ("SundayAI", "「일요일은 AI」 스터디 발제 자료", GH + "SundayAI",
+         ("LangChain Note 6장, Document Loader", "2024. 10. 27. · Jupyter 노트북", _LANG),
+         ("같은 스터디의 자습서 — 생각하고, 행동하고, 고쳐 쓰는 기계", AIH + "agentic-ai-reading/")),
+        ("PseudoLab_Study", "가짜연구소 스터디 발제 자료", GH + "PseudoLab_Study",
+         ("InstructGPT — Ouyang et al. 2022", "2025. 4. 3. · 슬라이드 PDF", _IGPT),
+         ("이어 읽기 — 논문으로 읽는 인공지능의 역사 6장 「정렬」", AHP + "ko/chapters/E6.html#alignment")),
     ],
     en=[
-        ("AI-and-Law-Presentations", "Slides from invited talks and conference presentations on AI and law (being prepared; posted in stages)", GH + "AI-and-Law-Presentations"),
-        ("SundayAI", "Presentations for the “Sunday is AI” study group", GH + "SundayAI"),
-        ("PseudoLab_Study", "Presentations for the PseudoLab study group", GH + "PseudoLab_Study"),
+        ("AI-and-Law-Presentations", "Slides from invited talks and conference presentations on AI and law (being prepared; posted in stages)", GH + "AI-and-Law-Presentations",
+         None, None),
+        ("SundayAI", "Presentations for the “Sunday is AI” study group", GH + "SundayAI",
+         ("LangChain Note, Chapter 6: Document Loader", "27 Oct 2024 · Jupyter notebook", _LANG),
+         ("Handbook from the same group — Machines That Think, Act, and Revise", AIH + "agentic-ai-reading/en/")),
+        ("PseudoLab_Study", "Presentations for the PseudoLab study group", GH + "PseudoLab_Study",
+         ("InstructGPT — Ouyang et al. 2022", "3 Apr 2025 · slides (PDF)", _IGPT),
+         ("Read on — AI History in Papers, Chapter 6, “Alignment”", AHP + "en/chapters/E6.html#alignment")),
+    ],
+)
+
+# Three questions on the hero, each linked straight to the page that answers it.
+# (question, where the answer is, project key, path under that site per language)
+ASK = dict(
+    ko=[
+        ("측우기가 비를 잰 날, 승정원일기 날씨 칸에도 비가 적혔을까?", "실록 메트릭스 · 날씨 칸 지표", "skm", "ko/metrics/f2_routine.html"),
+        ("「가요톱10」에서 1위를 이어 간 노래들은 몇 주째에 자리를 내줬을까?", "가요 차트 100년 · 「가요톱10」 연속 1위", "kmc", "ko/ch3.html#five-week-rule"),
+        ("1624년 잉글랜드 독점법은 앞으로 내줄 새 발명 특허의 기간을 최장 14년으로 정했다. 실제로 내준 특허도 그렇게 바뀌었을까?", "특권에서 특허로 · 1624년 독점법 전후", "ppm", "ko/metrics/a3_1624.html"),
+    ],
+    en=[
+        ("On days the rain gauge measured rain, did the Seungjeongwon Ilgi's weather cell say so too?", "Sillok Metrics · the weather-cell metric", "skm", "en/metrics/f2_routine.html"),
+        ("Songs that held No. 1 on Gayo Top 10 week after week: in which week did they give it up?", "Korean Music Charts · Gayo Top 10 runs", "kmc", "en/ch3.html#five-week-rule"),
+        ("England's Statute of Monopolies of 1624 set a maximum term of 14 years for future patents on new inventions. Did the grants actually change?", "From Privilege to Patent · before and after 1624", "ppm", "en/metrics/a3_1624.html"),
+    ],
+)
+
+MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+# Recent changes, newest first: the date the hub card changed, the collection, and what changed.
+# Dates come from the hub's own commit history (git log); keep the edition detail on each site.
+CHANGES = dict(
+    ko=[
+        ("2026-12-04", "eco", "첫 공개 — 경제학 고전 열일곱 대목, 원문과 맞댄 통념 70줄"),
+        ("2026-12-04", "ipo", "첫 공개 — 특허·저작권의 첫 원전 아홉, 원문과 맞댄 통념 21줄"),
+        ("2026-12-02", "sto", "첫 공개 — 확률과 통계의 원전 열한 편을 여덟 면에서, 통념 25가지"),
+        ("2026-11-24", "cdl", "탐색판 0.2 — 출처를 밝힌 관계 854개에서 952개로, 사람 1,010명에서 1,058명으로"),
+        ("2026-11-23", "kmc", "6장 아이돌 세대 구분을 더해 일곱 장, CSV 13개"),
+        ("2026-11-21", "iln", "첫 공개 — 3장 『악학궤범』"),
+        ("2026-11-18", "cmm", "1.19 국내 교향악단 네 곳의 정기연주회 프로그램, 이튿날 1.20 에서 음계가 49개로"),
+        ("2026-11-18", "llh", "인도네시아어판 Mengadili — 열다섯 개 언어"),
+    ],
+    en=[
+        ("2026-12-04", "eco", "First release: seventeen passages from the classics of economics, 70 common claims set against the text"),
+        ("2026-12-04", "ipo", "First release: nine founding texts of patent and copyright law, 21 received views set against the text"),
+        ("2026-12-02", "sto", "First release: eleven original texts of probability and statistics on eight pages, 25 claims"),
+        ("2026-11-24", "cdl", "Exploratory edition 0.2: sourced relations from 854 to 952, people from 1,010 to 1,058"),
+        ("2026-11-23", "kmc", "Chapter 6 on idol generations added (seven chapters), thirteen CSV files"),
+        ("2026-11-21", "iln", "First release: Chapter 3, Akhak gwebeom"),
+        ("2026-11-18", "cmm", "1.19 subscription programs of four Korean orchestras; the next day, 1.20 brought the scales to 49"),
+        ("2026-11-18", "llh", "Indonesian edition, Mengadili: fifteen languages"),
     ],
 )
 
@@ -564,13 +644,14 @@ TEXT = dict(
     ko=dict(
         title="권보원의 실험실 — 생성형 AI와 함께 엮은 공개 자료", name="권보원", sub="Bowon Kwon", lab="실험실 · Lab",
         hero="생성형 AI와 함께 엮은 공개 자료",
-        hero_lead="완성된 책이나 확정된 결론이 아니라, 생성형 AI와 함께 이것저것 시도해 보고 자료를 모아 엮어 본 실험의 기록입니다. 법률 외국어 자습서, AI·테크 자습서, 논문으로 읽는 인공지능의 역사, 원전으로 읽는 경제사상사·통계학사·지식재산 제도사, 서양 고전 음악 메트릭스, 지휘자의 스승을 출처와 함께 그린 계보, 『악학궤범』에서 출발한 악기의 계보, 가요 차트 100년, 동물 신호 연구의 근거 등급표, 그리고 물리 상수·근대 이전 특권·책 출간·조선왕조실록·한국문집총간·조선 법전을 숫자와 연대표로 엮은 사이트 여섯. 판마다 원문과 대조하고 독립된 AI 검토를 거쳤지만 아직 고쳐 가는 중이어서, 틀린 서술이 남아 있을 수 있습니다. 원문과 다른 서술뿐 아니라 오탈자·풀이의 잘못·끊어진 링크 등 무엇이든 각 저장소의 Issues로 알려 주십시오.",
-        nav=[("#projects", "자료"), ("#talks", "발표·스터디"), ("#about", "일러두기")],
-        projects_h="자료", talks_h="발표·스터디", about_h="일러두기",
-        site="사이트로", repo="저장소", more="전부 보기", contents="들어 있는 것", series="같은 시리즈",
+        hero_lead="완성된 책이나 확정된 결론이 아니라, 생성형 AI와 함께 자료를 모으고 엮어 본 실험의 기록입니다. 판마다 원문과 대조했지만 아직 고쳐 가는 중이어서, 원문과 다른 서술·오탈자·끊어진 링크 등 무엇이든 각 저장소의 Issues로 알려 주시면 고치겠습니다.",
+        ask_h="질문 하나로 들어가기",
+        nav=[("#new", "최근"), ("#projects", "자료"), ("#talks", "발표·스터디"), ("#about", "일러두기")],
+        new_h="최근 달라진 자료", new_sub="이 홈의 카드가 바뀐 날 기준 — 판별 자세한 내용은 각 사이트에", projects_h="자료", talks_h="발표·스터디", about_h="일러두기",
+        site="사이트로", repo="저장소", more="전부 보기", contents="들어 있는 것", series="같은 시리즈", talk_one="한 편 골라 보기",
         projects_sub="열일곱 묶음 — 자세한 것은 각 사이트에", talks_sub="슬라이드는 GitHub 저장소에",
         about=[
-            "<b>원문 대조</b> 조문·판결·원전·수치는 공식 원문이나 공개 데이터와 기계로 대조했고, 작성에 쓰지 않은 별도의 AI가 원자료만 보고 블라인드로 검토했습니다. 그래도 틀린 서술이 남아 있을 수 있습니다.",
+            "<b>원문 대조</b> 조문·판결·원전·수치는 공식 원문이나 공개 데이터와 기계로 대조했고, 작성에 쓰지 않은 별도의 AI가 원자료만 보고 블라인드로 검토하는 것을 원칙으로 합니다. 탐색판(검토를 마치기 전에 살펴보라고 내놓는 판) 가운데는 그 검토가 끝나지 않은 것도 있어, 자료마다 제목 아래에 판 번호와 어디까지 확인했는지를 적었습니다. 그래도 틀린 서술이 남아 있을 수 있습니다.",
             "<b>이용 허락</b> 엮은이에게 권리가 있는 부분은 CC BY-NC 4.0(저작자표시-비영리) 또는 CC BY 4.0으로, 코드는 PolyForm Noncommercial 1.0.0 또는 MIT 등 각 저장소가 정한 조건으로 공개합니다. 인용한 법령·판결·원전·데이터는 각 권리자의 조건을 따릅니다. 자세한 조건은 저장소마다 적혀 있습니다.",
             "<b>개인 자료</b> 엮은이가 개인적으로 공부하며 만든 것으로, 엮은이가 속한 기관의 견해나 업무와는 관계가 없습니다. 법률 자문이 아닙니다.",
         ],
@@ -581,13 +662,14 @@ TEXT = dict(
     en=dict(
         title="Bowon Kwon’s Lab — Public materials compiled with generative AI", name="Bowon Kwon", sub="권보원", lab="Lab · 실험실",
         hero="Public materials compiled with generative AI",
-        hero_lead="These are not finished books or settled conclusions but a record of experiments — things tried out, and material gathered and put together, with generative AI. Legal-language handbooks, AI and tech handbooks, a history of AI told through its papers, the history of economic thought, of statistics and of intellectual property law read in their original texts, classical music metrics, a lineage of conductors and their teachers drawn from sources, lineages of instruments starting from the 1493 Akhak gwebeom, a hundred years of Korean music charts, an evidence table for animal-signal research, and six sites that put physical constants, pre-modern privileges, book publishing, the Joseon Veritable Records, Korean literary collections and the Joseon law codes into numbers and timelines. Each release was checked against the originals and reviewed by an independent AI reviewer, but the work is still being revised and errors may remain. Anything wrong — a reading that departs from the original, a typo, a faulty gloss, a dead link — please report it via each repository's Issues.",
-        nav=[("#projects", "Materials"), ("#talks", "Talks & study groups"), ("#about", "Notes")],
-        projects_h="Materials", talks_h="Talks & study groups", about_h="Notes",
-        site="Open site", repo="Repository", more="See all", contents="Inside", series="In the same series",
+        hero_lead="These are not finished books or settled conclusions but a record of experiments: material gathered and put together with generative AI. Each release was checked against the originals, but the work is still being revised; anything wrong, whether a reading that departs from the original, a typo or a dead link, please report it via each repository's Issues.",
+        ask_h="Start from a question",
+        nav=[("#new", "Recent"), ("#projects", "Materials"), ("#talks", "Talks & study groups"), ("#about", "Notes")],
+        new_h="Recent changes", new_sub="By the date the card on this page changed; edition details are on each site", projects_h="Materials", talks_h="Talks & study groups", about_h="Notes",
+        site="Open site", repo="Repository", more="See all", contents="Inside", series="In the same series", talk_one="One to start with",
         projects_sub="Seventeen collections — details on each site", talks_sub="Slides live in the GitHub repositories",
         about=[
-            "<b>Checked against the originals</b> Statutes, judgments, source texts and figures were machine-checked against official texts or open datasets, and a separate AI reviewer that took no part in the writing reviewed them blind, from the raw sources only. Errors may still remain.",
+            "<b>Checked against the originals</b> Statutes, judgments, source texts and figures were machine-checked against official texts or open datasets, and as a rule a separate AI reviewer that took no part in the writing reviews them blind, from the raw sources only. Exploratory editions are put out for a look before checking is complete, and some have not finished that review, so each collection shows its edition and how far it has been checked under its title. Errors may still remain.",
             "<b>Licence</b> To the extent the editor holds rights, texts are licensed under CC BY-NC 4.0 or CC BY 4.0, and code under the PolyForm Noncommercial 1.0.0, MIT or the terms stated in each repository. Quoted statutes, judgments, source texts and data remain subject to their own rights holders. Details are in each repository.",
             "<b>Personal materials</b> These were compiled as personal study and do not represent the views or work of any institution the editor belongs to. They are not legal advice.",
         ],
@@ -648,6 +730,11 @@ h2{font-family:var(--display);font-weight:600;font-size:1.45rem;line-height:1.3;
 .lead{word-break:keep-all;color:var(--fg2);font-size:1.1rem;max-width:62ch;margin:0}
 .hero .lead{font-size:1.14rem}
 .hero .cta{margin-top:1.4rem;display:flex;gap:.6rem;flex-wrap:wrap}
+.ask{margin:1.3rem 0 0}.ask .h{font-size:.76rem;letter-spacing:.1em;color:var(--fg3);text-transform:uppercase;margin:0 0 .5rem}
+.ask ol{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.ask a{display:block;padding:.65rem .9rem;border:1px solid var(--line);border-left:4px solid var(--accent2);border-radius:10px;background:var(--card);color:var(--fg);box-shadow:var(--shadow);transition:transform .15s,box-shadow .15s}
+.ask a:hover{text-decoration:none;transform:translateY(-1px);box-shadow:var(--shadow2)}
+.ask b{display:block;font-weight:500;font-size:.98rem;line-height:1.5;word-break:keep-all}.ask small{display:block;color:var(--fg2);font-size:.82rem;margin-top:.15rem}
 .chip{display:inline-flex;align-items:center;gap:.5rem;padding:.4rem .95rem .4rem .7rem;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);font-size:.92rem;box-shadow:var(--shadow);transition:transform .15s,box-shadow .15s,border-color .15s}
 .chip i{width:9px;height:9px;border-radius:50%;background:var(--c);flex:none}
 .chip:hover{text-decoration:none;transform:translateY(-1px);box-shadow:var(--shadow2);border-color:var(--c)}
@@ -660,7 +747,7 @@ h2{font-family:var(--display);font-weight:600;font-size:1.45rem;line-height:1.3;
 .mosaic a.sz-B{background-size:auto 150%,auto;background-position:right 3% center,0 0}.mosaic .sz-B small{max-width:70%}
 .mosaic a:hover{text-decoration:none;transform:translateY(-2px);box-shadow:var(--shadow2)}
 .mosaic .n{font-family:var(--display);font-size:clamp(1.5rem,2.6vw,2.1rem);font-weight:600;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;position:relative}
-.mosaic .n{white-space:nowrap}.mosaic .sz-L .n{font-size:clamp(1.9rem,3.4vw,2.7rem)}.mosaic .sz-S .n.long{font-size:clamp(1.05rem,1.75vw,1.45rem)}
+.mosaic .n{white-space:nowrap}.mosaic .n .u{font-size:.62em;margin-left:.08em;letter-spacing:0}.mosaic .sz-L .n{font-size:clamp(1.9rem,3.4vw,2.7rem)}.mosaic .sz-S .n.long{font-size:clamp(1.05rem,1.75vw,1.45rem)}
 .mosaic small{font-size:.78rem;line-height:1.35;opacity:.94;margin-top:.3rem;position:relative;text-shadow:0 1px 2px rgba(0,0,0,.18)}
 .mosaic small{overflow-wrap:normal;word-break:keep-all;hyphens:auto}.mosaic .sz-S small,.mosaic .sz-T small{font-size:.74rem}.mosaic .sz-W small{max-width:84%}
 .proj{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:1.3rem 0;box-shadow:var(--shadow);position:relative;overflow:hidden;
@@ -672,6 +759,7 @@ h2{font-family:var(--display);font-weight:600;font-size:1.45rem;line-height:1.3;
 .proj h3{word-break:keep-all;font-family:var(--display);font-weight:600;font-size:1.5rem;margin:.1rem 0 0;line-height:1.3}
 .proj h3 small{display:block;font-family:var(--body);font-weight:400;color:var(--fg3);font-size:.9rem;margin-top:.1rem}
 .tag{display:inline-block;font-size:.74rem;letter-spacing:.06em;padding:.12rem .6rem;border-radius:999px;color:var(--c);background:color-mix(in srgb,var(--c) 11%,transparent);border:1px solid color-mix(in srgb,var(--c) 30%,transparent);align-self:flex-start}
+.proj .status{margin:.45rem 0 0;font-size:.82rem;color:var(--fg2);font-variant-numeric:tabular-nums}.proj .status::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--c);margin-right:.45rem;vertical-align:.1em}
 .proj .lead{font-size:.98rem;margin:.8rem 0 1.1rem}
 .facts{display:flex;gap:0;margin:0 0 1.3rem;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
 .facts div{flex:1;padding:.7rem .6rem .6rem 0;line-height:1.2;border-right:1px solid var(--line2);margin-right:.8rem}.facts div:last-child{border:0;margin:0}
@@ -688,7 +776,13 @@ h2{font-family:var(--display);font-weight:600;font-size:1.45rem;line-height:1.3;
 html[lang="ko"] p,html[lang="ko"] small,html[lang="ko"] li{word-break:keep-all;overflow-wrap:break-word}
 .items b{display:block;font-size:.95rem;color:var(--fg);padding-right:1rem}.items small{color:var(--fg2);font-size:.83rem;line-height:1.45;display:block}
 .extra{font-size:.9rem;color:var(--fg2);margin:.9rem 0 0;padding:.7rem .85rem;border:1px dashed var(--line);border-radius:10px;background:var(--card)}.extra b{color:var(--fg)}.extra .tag{margin-right:.3rem}
+.changes{list-style:none;margin:0;padding:0;display:grid;gap:.1rem}
+.changes li{display:grid;grid-template-columns:7.5rem minmax(0,15rem) minmax(0,1fr);gap:.9rem;align-items:baseline;padding:.55rem .2rem;border-bottom:1px solid var(--line2);font-size:.93rem}
+.changes time{color:var(--fg3);font-variant-numeric:tabular-nums;font-size:.86rem}
+.changes a{color:var(--fg);font-weight:500;border-left:3px solid var(--c);padding-left:.55rem;word-break:keep-all}.changes span{color:var(--fg2)}
+@media(max-width:700px){.changes li{grid-template-columns:1fr;gap:.1rem}}
 .talks{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:.8rem;padding:0;margin:0;list-style:none}
+.talks li{display:flex;flex-direction:column;gap:.45rem}.talks a.feat{box-shadow:none;background:var(--bg2);padding:.7rem 1.1rem}.talks a.next{border:0;box-shadow:none;background:none;padding:.1rem .2rem;font-size:.86rem;color:var(--accent)}.talks a.next:hover{transform:none;text-decoration:underline}
 .talks a{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem 1.1rem;box-shadow:var(--shadow);color:var(--fg);transition:transform .15s,box-shadow .15s,border-color .15s;position:relative}
 .talks a:hover{text-decoration:none;transform:translateY(-2px);box-shadow:var(--shadow2);border-color:var(--fg3)}
 .talks .gh{font-size:.74rem;letter-spacing:.08em;color:var(--fg3);text-transform:uppercase;display:block;margin-bottom:.25rem}
@@ -704,7 +798,7 @@ header .lang .ls{display:none}
 @media(max-width:700px){html[lang="en"] header{gap:.35rem 1.1rem}html[lang="en"] header nav{order:3;flex-basis:100%}}
 @media(max-width:560px){
 header{padding:.5rem .9rem;gap:.35rem .7rem}header .brand{white-space:nowrap}header .brand i{display:none}html[lang="en"] header nav{order:3;flex-basis:100%}header .lang{white-space:nowrap}
-header nav{gap:.75rem;flex-wrap:nowrap}header nav a{font-size:.86rem;white-space:nowrap}
+header nav{gap:.75rem;flex-wrap:nowrap}html[lang="en"] header nav{flex-wrap:wrap;row-gap:.1rem}header nav a{font-size:.86rem;white-space:nowrap}
 header .right{gap:.4rem}header .lang{font-size:.8rem;padding:.12rem .6rem}header .lang .lf{display:none}header .lang .ls{display:inline}.theme{width:28px;height:28px}
 main{padding:1.3rem 1rem 3rem}.hero{padding:1rem 0 1.6rem;gap:1.2rem;grid-template-columns:minmax(0,1fr)}.hero>*{min-width:0}.hero .lead{font-size:1rem;line-height:1.75}
 .hero .cta{flex-wrap:nowrap;overflow-x:auto;margin:1.1rem -1rem 0;padding:.2rem 1rem .5rem;gap:.45rem;scrollbar-width:none;
@@ -715,7 +809,7 @@ main{padding:1.3rem 1rem 3rem}.hero{padding:1rem 0 1.6rem;gap:1.2rem;grid-templa
 .mosaic a[class^="sz-"]{grid-area:auto!important;min-height:0;padding:.65rem .75rem;border-radius:12px;background-size:auto 64%,auto;background-position:right -8% top -12%,0 0}
 .mosaic .n,.mosaic .sz-L .n,.mosaic .sz-S .n.long{font-size:1.45rem}
 .mosaic small,.mosaic .sz-W small,.mosaic .sz-S small{font-size:.75rem;max-width:none;margin-top:.25rem}
-.mosaic small .lab{display:none}
+.mosaic{grid-auto-rows:minmax(92px,auto)}
 .sec{margin-top:2.6rem}.sec-head p{margin-left:0;flex-basis:100%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 """
@@ -726,9 +820,24 @@ TOGGLE_JS = """(function(){var b=document.querySelector(".theme");function cur()
 
 # Hero mosaic: a 4 x 8 bento grid (areas in the .mosaic CSS). L = 2x2, W = 2x1 wide, S = 1x1.
 # The collections with the most work and pages in them take the large tiles. Six-digit headline numbers
-# need a wide tile; small tiles show the number and title only.
+# need a wide tile. Every tile shows the number with its unit (UNIT), then the title.
 SLOT = {"llh": "L1", "aih": "L2", "ahp": "L3", "cmm": "L4", "ppm": "W1", "bph": "W2", "skm": "W3", "mjm": "W4",
         "kmc": "S1", "ans": "S2", "pcm": "S3", "jcl": "S4", "cdl": "W5", "iln": "W6", "eco": "W7", "sto": "W8", "ipo": "B1"}
+# Short unit shown with the headline number on every tile, so the number never stands alone
+# (a bare "122" or "10" said nothing about what was counted). The card's fact keeps the long label.
+UNIT = dict(  # (counter glued to the number, what was counted)
+    ko={"llh": ("개", "언어판"), "aih": ("권", "자습서"), "ahp": ("편", "원 논문"), "cmm": ("개", "악장"),
+        "ppm": ("건", "잉글랜드 발명 허여"), "bph": ("판", "독일어권 인쇄본"), "skm": ("건", "실록 기사"), "mjm": ("편", "문집 속 글"),
+        "kmc": ("개월", "월간 1위 기록"), "ans": ("개", "등급 매긴 주장"), "pcm": ("판", "물리 상수 권고값"),
+        "jcl": ("개", "날짜 적힌 수교 문자열"), "cdl": ("개", "출처를 밝힌 스승·부지휘 관계"), "iln": ("개", "『악학궤범』 그림 조목"),
+        "eco": ("개", "경제학 고전 대목"), "sto": ("편", "통계학 원전"), "ipo": ("편", "특허·저작권 원전")},
+    en={"llh": ("", "languages"), "aih": ("", "handbooks"), "ahp": ("", "original papers"), "cmm": ("", "movements"),
+        "ppm": ("", "English invention grants"), "bph": ("", "editions printed in German-speaking lands"), "skm": ("", "Sillok articles"),
+        "mjm": ("", "works in literary collections"), "kmc": ("", "months of No. 1 records"), "ans": ("", "graded claims"),
+        "pcm": ("", "editions of recommended values"), "jcl": ("", "dated royal-instruction strings"), "cdl": ("", "sourced teacher and assistant relations"),
+        "iln": ("", "pictured entries, Akhak gwebeom"), "eco": ("", "passages from economic classics"), "sto": ("", "original texts of statistics"),
+        "ipo": ("", "founding texts of IP law")},
+)
 # Motif by collection, drawn in white over the colour. One picture per tile, so no two tiles look alike.
 KIND = {"llh": "speech", "aih": "chip", "ahp": "network", "cmm": "staff", "kmc": "record", "ans": "waves",
         "pcm": "atom", "ppm": "seal", "bph": "book", "skm": "columns", "mjm": "bound", "jcl": "lineage", "cdl": "tree", "iln": "zither", "sto": "bell", "ipo": "charter", "eco": "cross"}
@@ -832,7 +941,7 @@ MOTIF = {
 
 
 def esc(s):
-    return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("'", "&#39;").replace('"', "&quot;")
 
 
 # Keep the hub's language on the target site. Each site's root otherwise picks
@@ -865,6 +974,7 @@ def project(p, i, lang):
     h.append(f"<span class='tag'>{esc(t['tag'])}</span>")
     sub = f"<small>{esc(t['en_title'])}</small>" if t["en_title"] else ""
     h.append(f"<h3>{esc(t['title'])}{sub}</h3>")
+    h.append(f"<p class='status'>{esc(STATUS[lang][p['key']])}</p>")
     h.append(f"<p class='lead'>{esc(t['lead'])}</p>")
     h.append("<div class='facts'>" + "".join(f"<div><span class='n'>{esc(n)}</span><small>{esc(l)}</small></div>" for n, l in t["facts"]) + "</div>")
     h.append(f"<div class='links'><a class='btn primary' href='{entry(p, lang)}'>{T['site']} <span class='ar'>→</span></a><a class='btn' href='{p['repo']}'>{T['repo']} (GitHub)</a></div>")
@@ -889,13 +999,28 @@ def page(lang):
         slot = SLOT[p["key"]]
         size = slot[0]
         fact, label = p[lang]["facts"][0]
-        short = re.sub(r"\s*\([^)]*\)$", "", label) if size == "W" else label  # wide tiles drop a trailing parenthetical; the tooltip and the card keep it
-        text = esc(p[lang]["title"]) if size == "S" else f"<span class='lab'>{esc(short)} · </span>{esc(p[lang]['title'])}"
-        ncls = "n long" if size == "S" and len(fact) >= 5 else "n"  # a one-column tile holds about four digits at full size
-        return (f"<a class='sz-{size}' href='#{p['key']}' title='{esc(label)} · {esc(p[lang]['title'])}' "
-                f"style='grid-area:{slot};--c:var(--{p['color']});--motif:{MOTIF[KIND[p['key']]]}'><span class='{ncls}'>{esc(fact)}</span><small>{text}</small></a>")
+        counter, noun = UNIT[lang][p["key"]]
+        cnt = f"<span class='u'>{esc(counter)}</span>" if counter else ""
+        text = f"<span class='lab'>{esc(noun)} · </span>{esc(p[lang]['title'])}"
+        ncls = "n long" if size == "S" and len(fact) + len(counter) >= 5 else "n"  # a one-column tile holds about four characters at full size
+        return (f"<a class='sz-{size}' href='#{p['key']}' title='{esc(fact)} {esc(label)} · {esc(p[lang]['title'])}' "
+                f"style='grid-area:{slot};--c:var(--{p['color']});--motif:{MOTIF[KIND[p['key']]]}'><span class='{ncls}'>{esc(fact)}{cnt}</span><small>{text}</small></a>")
     mosaic = "".join(tile(p) for p in PROJECTS)
-    talks = "".join(f"<li><a href='{u}'><span class='gh'>GitHub</span><b>{esc(a)}</b><small>{esc(b)}</small></a></li>" for a, b, u in TALKS[lang])
+    site = {p["key"]: p["site"] for p in PROJECTS}
+    pk = {p["key"]: p for p in PROJECTS}
+    def fmt(d):
+        y, m, dd = (int(x) for x in d.split("-"))
+        return f"{y}. {m}. {dd}." if lang == "ko" else f"{dd} {MONTHS[m - 1]} {y}"
+    changes = "".join(f"<li style='--c:var(--{pk[k]['color']})'><time datetime='{d}'>{fmt(d)}</time><a href='#{k}'>{esc(pk[k][lang]['title'])}</a><span>{esc(what)}</span></li>" for d, k, what in CHANGES[lang])
+    asks = "".join(f"<li><a href='{site[k] + path}'><b>{esc(q)}</b><small>{esc(where)} <span class='ar'>→</span></small></a></li>" for q, where, k, path in ASK[lang])
+    def talk(a, b, u, feat, nxt):
+        h = f"<li><a class='repo' href='{u}'><span class='gh'>GitHub</span><b>{esc(a)}</b><small>{esc(b)}</small></a>"
+        if feat:
+            h += f"<a class='feat' href='{feat[2]}'><span class='gh'>{esc(T['talk_one'])}</span><b>{esc(feat[0])}</b><small>{esc(feat[1])}</small></a>"
+        if nxt:
+            h += f"<a class='next' href='{nxt[1]}'>{esc(nxt[0])} <span class='ar'>→</span></a>"
+        return h + "</li>"
+    talks = "".join(talk(*t) for t in TALKS[lang])
     about = "".join(f"<div>{x}</div>" for x in T["about"])
     ll = T["lang_link"]
     dots = "".join(f"<i style='background:var(--{p['color']})'></i>" for p in PROJECTS)
@@ -910,14 +1035,17 @@ def page(lang):
 <div class="right"><a class="lang" href="{ll[0]}" aria-label="{ll[1]}"><span class="lf">{ll[1]}</span><span class="ls" aria-hidden="true">{'EN' if lang == 'ko' else 'KO'}</span></a><button class="theme" aria-label="{esc(T['theme']['auto'])}">◑</button></div></header>
 <main>
 <div class="hero"><div><div class="who">{esc(T['lab'])}</div><h1>{esc(T['hero'])}</h1><p class="lead">{esc(T['hero_lead'])}</p>
+<div class="ask"><p class="h">{esc(T['ask_h'])}</p><ol>{asks}</ol></div>
 <div class="cta">{chips}</div></div>
 <div class="mosaic" aria-hidden="true">{mosaic}</div></div>
-<div class="sec" id="projects"><div class="sec-head"><span class="no">01</span><h2>{esc(T['projects_h'])}</h2><p>{esc(T['projects_sub'])}</p></div>
+<div class="sec" id="new"><div class="sec-head"><span class="no">01</span><h2>{esc(T['new_h'])}</h2><p>{esc(T['new_sub'])}</p></div>
+<ul class="changes">{changes}</ul></div>
+<div class="sec" id="projects"><div class="sec-head"><span class="no">02</span><h2>{esc(T['projects_h'])}</h2><p>{esc(T['projects_sub'])}</p></div>
 {projs}
 </div>
-<div class="sec" id="talks"><div class="sec-head"><span class="no">02</span><h2>{esc(T['talks_h'])}</h2><p>{esc(T['talks_sub'])}</p></div>
+<div class="sec" id="talks"><div class="sec-head"><span class="no">03</span><h2>{esc(T['talks_h'])}</h2><p>{esc(T['talks_sub'])}</p></div>
 <ul class="talks">{talks}</ul></div>
-<div class="sec" id="about"><div class="sec-head"><span class="no">03</span><h2>{esc(T['about_h'])}</h2></div>
+<div class="sec" id="about"><div class="sec-head"><span class="no">04</span><h2>{esc(T['about_h'])}</h2></div>
 <div class="about">{about}</div></div>
 </main>
 <footer><div class="dots">{dots}</div><br>{esc(T['foot'])} · <a href="{GH}">GitHub</a></footer>
