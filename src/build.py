@@ -599,20 +599,59 @@ TALKS = dict(
     ],
 )
 
-# Three questions on the hero, each linked straight to the page that answers it.
+# Questions on the hero, each linked straight to the page that answers it.
 # (question, where the answer is, project key, path under that site per language)
+# The first three are the ones shown without JavaScript; with it, the page shows three at random,
+# each from a different site, and a button draws three more. Keep ko and en in the same order.
 ASK = dict(
     ko=[
-        ("측우기가 비를 잰 날, 승정원일기 날씨 칸에도 비가 적혔을까?", "실록 메트릭스 · 날씨 칸 지표", "skm", "ko/metrics/f2_routine.html"),
+        ("측우기가 비를 잰 날, 『승정원일기』 날씨 칸에도 비가 적혔을까?", "실록 메트릭스 · 날씨 칸 지표", "skm", "ko/metrics/f2_routine.html"),
         ("「가요톱10」에서 1위를 이어 간 노래들은 몇 주째에 자리를 내줬을까?", "가요 차트 100년 · 「가요톱10」 연속 1위", "kmc", "ko/ch3.html#five-week-rule"),
         ("1624년 잉글랜드 독점법은 앞으로 내줄 새 발명 특허의 기간을 최장 14년으로 정했다. 실제로 내준 특허도 그렇게 바뀌었을까?", "특권에서 특허로 · 1624년 독점법 전후", "ppm", "ko/metrics/a3_1624.html"),
+        ("『광해군일기』를 중초본에서 정초본으로 옮기면서 글은 얼마나 깎였을까?", "실록 메트릭스 · 『광해군일기』 산삭률", "skm", "ko/metrics/gwanghae_deletion.html"),
+        ("소빙기라고들 하는 때, 실록에 적힌 여름 서리·눈 기록도 늘었을까?", "실록 메트릭스 · 여름 서리·눈·우박", "skm", "ko/metrics/summer_cold.html"),
+        ("『고려사』가 관측했다고 적은 일식은 계산해 보면 정말 개경에서 보였을까?", "실록 메트릭스 · 사료별 일식 일치율", "skm", "ko/metrics/g1_solar_match.html"),
+        ("뉴욕 필하모닉 공연 기록에서 베토벤 작품의 몫은 1842–43 시즌부터 어떻게 달라졌을까?", "서양 고전 음악 메트릭스 · 베토벤 점유율", "cmm", "ko/metrics/beethoven_share.html"),
+        ("뉴욕 필하모닉 공연 기록에서 성별이 확인된 작곡가만 세면, 2020년대 작품 연주 가운데 여성 작곡가의 몫은 몇 퍼센트일까?", "서양 고전 음악 메트릭스 · 여성 작곡가 점유율", "cmm", "ko/metrics/women_share.html"),
+        ("물리 상수의 옛 권고값에 붙은 오차 막대는 2022년 값을 얼마나 자주 놓쳤을까?", "물리 상수 메트릭스 · 2022 판 기준 놓침률", "pcm", "ko/metrics/m3.html"),
+        ("옛 문인의 문집은 저자가 세상을 떠난 해와 몇 해쯤 떨어져 간행됐을까?", "문집 메트릭스 · 간행 시차", "mjm", "ko/metrics/d3_pub_lag.html"),
+        ("1980년대 후반의 「AI 겨울」은 숫자로도 보일까?", "논문으로 읽는 인공지능의 역사 · 겨울과 붐", "ahp", "ko/winters.html"),
+        ("「보이지 않는 손」은 『국부론』에 몇 번 나올까?", "원전으로 읽는 경제사상사 · 보이지 않는 손", "eco", "ko/smith-invisible-hand.html"),
+        ("아이돌 「1세대」 「2세대」를 출처들은 몇 년부터 몇 년까지로 볼까?", "가요 차트 100년 · 아이돌 세대 구분", "kmc", "ko/ch6.html"),
+        ("조선에서 해마다 책이 몇 종 찍혔는지 알 수 있을까?", "책 출간의 역사 · 조선의 책판과 남은 책", "bph", "ko/ch3.html"),
+        ("『경국대전』 조문 가운데 1865년 『대전회통』에 같은 글로 남은 것은 몇 개일까?", "조선 법전 계보 · 『대전회통』의 네 층", "jcl", "ko/ch6.html"),
+        ("이 사이트가 모은 예술의전당 교향악축제 기록에는 지휘자가 몇 명 나올까?", "지휘의 계보 · 교향악축제", "cdl", "ko/festival.html"),
+        ("골턴은 1886년 논문에서 무엇을 「회귀」라고 불렀을까?", "원전으로 읽는 통계학사 · 골턴 1886", "sto", "ko/galton.html"),
+        ("「세계 최초의 저작권법」이라고들 하는 1710년 앤 여왕법에는 「copyright」라는 말이 나올까?", "원전으로 읽는 지식재산 제도사 · 앤 여왕법", "ipo", "ko/anne-1710.html"),
+        ("1493년 『악학궤범』에 그려진 악기 가운데 지금도 연주되는 것은 몇 가지일까?", "악기의 계보 · 『악학궤범』", "iln", "ko/akhak.html"),
+        ("동물 연구 보도 문장 37개 가운데 논문이 보인 범위 안에 머문 것은 몇 개일까?", "동물의 신호, 어디까지 알았나 · 보도와 논문, 나란히", "ans", "press.html?lang=ko"),
     ],
     en=[
         ("On days the rain gauge measured rain, did the Seungjeongwon Ilgi's weather cell say so too?", "Sillok Metrics · the weather-cell metric", "skm", "en/metrics/f2_routine.html"),
         ("Songs that held No. 1 on Gayo Top 10 week after week: in which week did they give it up?", "Korean Music Charts · Gayo Top 10 runs", "kmc", "en/ch3.html#five-week-rule"),
         ("England's Statute of Monopolies of 1624 set a maximum term of 14 years for future patents on new inventions. Did the grants actually change?", "From Privilege to Patent · before and after 1624", "ppm", "en/metrics/a3_1624.html"),
+        ("When the Daily Records of Gwanghaegun went from the second draft to the final draft, how much was cut?", "Sillok Metrics · deletions in the Gwanghaegun records", "skm", "en/metrics/gwanghae_deletion.html"),
+        ("In what is often called the Little Ice Age, did the Sillok record more summer frost and snow?", "Sillok Metrics · summer frost, snow and hail", "skm", "en/metrics/summer_cold.html"),
+        ("The Goryeosa reports solar eclipses as observed. By calculation, could they have been seen from Gaegyeong (Gaeseong)?", "Sillok Metrics · eclipse reports matched by computation", "skm", "en/metrics/g1_solar_match.html"),
+        ("In the New York Philharmonic's performance archive, how has Beethoven's share changed since the 1842–43 season?", "Classical Music Metrics · Beethoven share", "cmm", "en/metrics/beethoven_share.html"),
+        ("In the New York Philharmonic's performance archive, counting only composers of known gender, what share of work performances in the 2020s were of pieces by women?", "Classical Music Metrics · women composers' share", "cmm", "en/metrics/women_share.html"),
+        ("How often did the error bars on older recommended values of the physical constants miss the 2022 values?", "Physical Constants Metrics · miss rate against 2022", "pcm", "en/metrics/m3.html"),
+        ("How many years usually separate an author's death from the printing of their literary collection (munjip)?", "Munjip Metrics · publication lag", "mjm", "en/metrics/d3_pub_lag.html"),
+        ("Does the 'AI winter' of the late 1980s show up in the numbers?", "AI History in Papers · winters and booms", "ahp", "en/winters.html"),
+        ("How many times does 'invisible hand' appear in The Wealth of Nations?", "Economic Classics in the Original · the invisible hand", "eco", "en/smith-invisible-hand.html"),
+        ("Which years do sources assign to the 'first' and 'second' generations of K-pop idols?", "Korean Music Charts · idol generations", "kmc", "en/ch6.html"),
+        ("Can we tell how many titles were printed in Joseon Korea each year?", "A History of Book Publishing · Joseon woodblocks", "bph", "en/ch3.html"),
+        ("How many provisions of the Gyeongguk daejeon kept the same wording in the 1865 Daejeon hoetong?", "Lineage of the Joseon Codes · four layers of 1865", "jcl", "en/ch6.html"),
+        ("How many conductors appear in the records this site collected for the Seoul Arts Center's Orchestra Festival?", "Conductors' lineage · Orchestra Festival", "cdl", "en/festival.html"),
+        ("In his 1886 paper, what did Galton call 'regression'?", "Statistics in the Original · Galton 1886", "sto", "en/galton.html"),
+        ("The Statute of Anne of 1710 is often called the world's first copyright law. Does it use the word 'copyright'?", "Intellectual Property in the Original · Statute of Anne", "ipo", "en/anne-1710.html"),
+        ("Of the instruments pictured in the 1493 Akhak gwebeom, how many are still played?", "Lineages of instruments · Akhak gwebeom", "iln", "en/akhak.html"),
+        ("Of 37 sentences from coverage of animal research, how many stay within what the papers showed?", "Animal Signals · press and papers, side by side", "ans", "press.html?lang=en"),
     ],
 )
+
+# Shows three questions at random, each from a different site; the button draws three others.
+ASK_JS = "(function(){var ol=document.querySelector('.ask ol'),btn=document.querySelector('.ask .more');if(!ol||!btn)return;var all=[].slice.call(ol.children),last=[];function draw(){var li=all.filter(function(x){return last.indexOf(x)<0});if(li.length<3)li=all.slice();for(var i=li.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=li[i];li[i]=li[j];li[j]=t}var seen={},pick=[];li.forEach(function(x){var k=x.getAttribute('data-k');if(pick.length<3&&!seen[k]){seen[k]=1;pick.push(x)}});all.forEach(function(x){x.hidden=pick.indexOf(x)<0});pick.forEach(function(x){ol.appendChild(x)});last=pick}draw();btn.hidden=false;btn.addEventListener('click',draw)})();"
 
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 # Recent changes, newest first: the date the hub card changed, the collection, and what changed.
@@ -645,7 +684,7 @@ TEXT = dict(
         title="권보원의 실험실 — 생성형 AI와 함께 엮은 공개 자료", name="권보원", sub="Bowon Kwon", lab="실험실 · Lab",
         hero="생성형 AI와 함께 엮은 공개 자료",
         hero_lead="완성된 책이나 확정된 결론이 아니라, 생성형 AI와 함께 자료를 모으고 엮어 본 실험의 기록입니다. 판마다 원문과 대조했지만 아직 고쳐 가는 중이어서, 원문과 다른 서술·오탈자·끊어진 링크 등 무엇이든 각 저장소의 Issues로 알려 주시면 고치겠습니다.",
-        ask_h="질문 하나로 들어가기",
+        ask_h="질문 하나로 들어가기", ask_more="다른 질문 세 개",
         nav=[("#new", "최근"), ("#projects", "자료"), ("#talks", "발표·스터디"), ("#about", "일러두기")],
         new_h="최근 달라진 자료", new_sub="이 홈의 카드가 바뀐 날 기준 — 판별 자세한 내용은 각 사이트에", projects_h="자료", talks_h="발표·스터디", about_h="일러두기",
         site="사이트로", repo="저장소", more="전부 보기", contents="들어 있는 것", series="같은 시리즈", talk_one="한 편 골라 보기",
@@ -663,7 +702,7 @@ TEXT = dict(
         title="Bowon Kwon’s Lab — Public materials compiled with generative AI", name="Bowon Kwon", sub="권보원", lab="Lab · 실험실",
         hero="Public materials compiled with generative AI",
         hero_lead="These are not finished books or settled conclusions but a record of experiments: material gathered and put together with generative AI. Each release was checked against the originals, but the work is still being revised; anything wrong, whether a reading that departs from the original, a typo or a dead link, please report it via each repository's Issues.",
-        ask_h="Start from a question",
+        ask_h="Start from a question", ask_more="Three other questions",
         nav=[("#new", "Recent"), ("#projects", "Materials"), ("#talks", "Talks & study groups"), ("#about", "Notes")],
         new_h="Recent changes", new_sub="By the date the card on this page changed; edition details are on each site", projects_h="Materials", talks_h="Talks & study groups", about_h="Notes",
         site="Open site", repo="Repository", more="See all", contents="Inside", series="In the same series", talk_one="One to start with",
@@ -734,6 +773,7 @@ h2{font-family:var(--display);font-weight:600;font-size:1.45rem;line-height:1.3;
 .ask ol{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
 .ask a{display:block;padding:.65rem .9rem;border:1px solid var(--line);border-left:4px solid var(--accent2);border-radius:10px;background:var(--card);color:var(--fg);box-shadow:var(--shadow);transition:transform .15s,box-shadow .15s}
 .ask a:hover{text-decoration:none;transform:translateY(-1px);box-shadow:var(--shadow2)}
+.ask li[hidden]{display:none}.ask .more{margin:.55rem 0 0;padding:.3rem .8rem;font:inherit;font-size:.82rem;color:var(--fg2);background:none;border:1px solid var(--line);border-radius:999px;cursor:pointer}.ask .more:hover{color:var(--fg)}
 .ask b{display:block;font-weight:500;font-size:.98rem;line-height:1.5;word-break:keep-all}.ask small{display:block;color:var(--fg2);font-size:.82rem;margin-top:.15rem}
 .chip{display:inline-flex;align-items:center;gap:.5rem;padding:.4rem .95rem .4rem .7rem;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);font-size:.92rem;box-shadow:var(--shadow);transition:transform .15s,box-shadow .15s,border-color .15s}
 .chip i{width:9px;height:9px;border-radius:50%;background:var(--c);flex:none}
@@ -1012,7 +1052,7 @@ def page(lang):
         y, m, dd = (int(x) for x in d.split("-"))
         return f"{y}. {m}. {dd}." if lang == "ko" else f"{dd} {MONTHS[m - 1]} {y}"
     changes = "".join(f"<li style='--c:var(--{pk[k]['color']})'><time datetime='{d}'>{fmt(d)}</time><a href='#{k}'>{esc(pk[k][lang]['title'])}</a><span>{esc(what)}</span></li>" for d, k, what in CHANGES[lang])
-    asks = "".join(f"<li><a href='{site[k] + path}'><b>{esc(q)}</b><small>{esc(where)} <span class='ar'>→</span></small></a></li>" for q, where, k, path in ASK[lang])
+    asks = "".join(f"<li data-k='{k}'{'' if i < 3 else ' hidden'}><a href='{site[k] + path}'><b>{esc(q)}</b><small>{esc(where)} <span class='ar'>→</span></small></a></li>" for i, (q, where, k, path) in enumerate(ASK[lang]))
     def talk(a, b, u, feat, nxt):
         h = f"<li><a class='repo' href='{u}'><span class='gh'>GitHub</span><b>{esc(a)}</b><small>{esc(b)}</small></a>"
         if feat:
@@ -1035,7 +1075,7 @@ def page(lang):
 <div class="right"><a class="lang" href="{ll[0]}" aria-label="{ll[1]}"><span class="lf">{ll[1]}</span><span class="ls" aria-hidden="true">{'EN' if lang == 'ko' else 'KO'}</span></a><button class="theme" aria-label="{esc(T['theme']['auto'])}">◑</button></div></header>
 <main>
 <div class="hero"><div><div class="who">{esc(T['lab'])}</div><h1>{esc(T['hero'])}</h1><p class="lead">{esc(T['hero_lead'])}</p>
-<div class="ask"><p class="h">{esc(T['ask_h'])}</p><ol>{asks}</ol></div>
+<div class="ask"><p class="h">{esc(T['ask_h'])}</p><ol>{asks}</ol><button type="button" class="more" hidden>{esc(T['ask_more'])}</button></div>
 <div class="cta">{chips}</div></div>
 <div class="mosaic" aria-hidden="true">{mosaic}</div></div>
 <div class="sec" id="new"><div class="sec-head"><span class="no">01</span><h2>{esc(T['new_h'])}</h2><p>{esc(T['new_sub'])}</p></div>
@@ -1049,6 +1089,7 @@ def page(lang):
 <div class="about">{about}</div></div>
 </main>
 <footer><div class="dots">{dots}</div><br>{esc(T['foot'])} · <a href="{GH}">GitHub</a></footer>
+<script>{ASK_JS}</script>
 <script>var THEME_LABELS={json.dumps(T['theme'], ensure_ascii=False)};{TOGGLE_JS}</script>
 </body></html>
 """
