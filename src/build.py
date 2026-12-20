@@ -580,24 +580,24 @@ PROJECTS = [
 # (footer edition; verification wording from each site's method/limits page or README, 2026-12-14).
 STATUS = dict(
     ko={"llh": "대외판 1.0–1.2 · 책마다 독립 AI 검토", "aih": "한국어판 1.0.1–2.1.1 · 원문 대조 여러 차례",
-        "ahp": "판 1.1.9 · 논문 선정 기준을 목록보다 먼저 등록", "eco": "판 1.0.3 · 원자료만 받은 독립 검토",
+        "ahp": "판 1.1.10 · 논문 선정 기준을 목록보다 먼저 등록", "eco": "판 1.0.3 · 원자료만 받은 독립 검토",
         "sto": "판 1.0.1 · 독립 재계산과 원문 대조", "ipo": "판 1.1 · 원자료만 받은 검토자가 다시 대조",
         "cmm": "판 1.23 · 엮은이가 원자료와 대조, 서울시향 작곡가 귀속은 블라인드 교차 검증 세 차례",
         "cdl": "탐색판 0.2.1 · 관계마다 출처, 독립 검증은 아직", "iln": "탐색판 0.2.1 · 독립 검증 거침",
         "kmc": "판 0.2.1 · 1위 목록은 당대 자료와 대조한 행에만 1차 출처", "ans": "판 1.0.2 · 등급 기준 전부 공개",
-        "pcm": "판 1.3.9 · 1969–2022년 권고값 전부를 원 논문·NIST 별도 조판본과 대조", "ppm": "판 1.1.4 · 독립 검증 반영",
+        "pcm": "판 1.3.9 · 1969–2022년 권고값 전부를 원 논문·NIST 별도 조판본과 대조", "ppm": "판 1.1.5 · 독립 검증 반영",
         "bph": "판 1.0.7 · 독립 재계수와 맞대 봄", "skm": "판 1.2.14 · 블라인드 검증 세 차례 반영",
-        "mjm": "판 1.0.9 · 파싱·연결 정밀도를 표본으로 잼", "jcl": "판 1.1.3 · 다른 검토자가 같은 원천에서 다시 셈",
+        "mjm": "판 1.0.10 · 파싱·연결 정밀도를 표본으로 잼", "jcl": "판 1.1.3 · 다른 검토자가 같은 원천에서 다시 셈",
         "cmh": "판 0.1 · 원자료만 받은 블라인드 검토 여섯 차례 반영"},
     en={"llh": "Public editions 1.0–1.2 · independent AI review for each book", "aih": "Korean editions 1.0.1–2.1.1 by book · several rounds of checking against sources",
-        "ahp": "Edition 1.1.9 · selection rules registered before the list", "eco": "Edition 1.0.3 · independent review from the sources only",
+        "ahp": "Edition 1.1.10 · selection rules registered before the list", "eco": "Edition 1.0.3 · independent review from the sources only",
         "sto": "Edition 1.0.1 · independent recomputation and checks against the text", "ipo": "Edition 1.1 · checked again by a reviewer given only the sources",
         "cmm": "Edition 1.23 · checked by the editor against sources; Seoul Philharmonic composer attributions blind-checked three times",
         "cdl": "Exploratory edition 0.2.1 · a source for every relation; independent check not yet done", "iln": "Exploratory edition 0.2.1 · checked independently",
         "kmc": "Edition 0.2.1 · primary sources only on No. 1 rows checked against period records", "ans": "Edition 1.0.2 · grading criteria published in full",
-        "pcm": "Edition 1.3.9 · every 1969–2022 recommended value checked against the original papers or separately typeset NIST tables", "ppm": "Edition 1.1.4 · independent check incorporated",
+        "pcm": "Edition 1.3.9 · every 1969–2022 recommended value checked against the original papers or separately typeset NIST tables", "ppm": "Edition 1.1.5 · independent check incorporated",
         "bph": "Edition 1.0.7 · set against an independent recount", "skm": "Edition 1.2.14 · three rounds of blind checking incorporated",
-        "mjm": "Edition 1.0.9 · parsing and linkage precision measured on samples", "jcl": "Edition 1.1.3 · recounted from the same source by a separate reviewer",
+        "mjm": "Edition 1.0.10 · parsing and linkage precision measured on samples", "jcl": "Edition 1.1.3 · recounted from the same source by a separate reviewer",
         "cmh": "Edition 0.1 · six rounds of blind review from the sources only incorporated"},
 )
 assert sorted(STATUS["ko"]) == sorted(STATUS["en"]) == sorted(p["key"] for p in PROJECTS)
@@ -700,24 +700,24 @@ MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 # Dates come from the hub's own commit history (git log); keep the edition detail on each site.
 CHANGES = dict(
     ko=[
+        ("2026-12-20", "ppm", "1.1.5 낱말 풀이 — 허여·parte·칙허·독점법 등을 처음 나오는 곳에서 풀고, 여백 날짜 설명을 바로잡음"),
+        ("2026-12-20", "mjm", "1.0.10 문집 면 낱말 풀이 — 방목 연결·피장자·백분위 같은 말을 그 자리에서 풂"),
+        ("2026-12-20", "ahp", "1.1.10 약어·용어 16개(VC 차원·PAC·RAG 등)를 처음 나오는 곳에서 풂"),
         ("2026-12-19", "cmm", "1.23 「공연장: 카네기홀」 면 — 공연 기록 64,855건을 10년 단위로, 1891~2026"),
         ("2026-12-18", "cmh", "첫 공개 — 파랑과 빨강의 재료 스물네 가지, 재료가 확인된 그림 43점"),
         ("2026-12-04", "eco", "첫 공개 — 경제학 고전 열일곱 대목, 원문과 맞댄 통념 70줄"),
         ("2026-12-04", "ipo", "첫 공개 — 특허·저작권의 첫 원전 아홉, 원문과 맞댄 통념 21줄"),
         ("2026-12-02", "sto", "첫 공개 — 확률과 통계의 원전 열한 편을 여덟 면에서, 통념 25가지"),
-        ("2026-11-24", "cdl", "탐색판 0.2 — 출처를 밝힌 관계 854개에서 952개로, 사람 1,010명에서 1,058명으로"),
-        ("2026-11-23", "kmc", "6장 아이돌 세대 구분을 더해 일곱 장, CSV 13개"),
-        ("2026-11-21", "iln", "첫 공개 — 3장 『악학궤범』"),
     ],
     en=[
+        ("2026-12-20", "ppm", "1.1.5 terms explained where they first appear (grant, parte, the Stationers' charter, the Statute of Monopolies); the margin date of Woodcroft's list described correctly"),
+        ("2026-12-20", "mjm", "1.0.10 collection pages explain their terms (roster linkage, the person commemorated, percentiles) where they appear"),
+        ("2026-12-20", "ahp", "1.1.10 sixteen abbreviations and terms (VC dimension, PAC, RAG and others) explained at first appearance"),
         ("2026-12-19", "cmm", "1.23 a page on Carnegie Hall: 64,855 events counted by decade, 1891–2026"),
         ("2026-12-18", "cmh", "First release: twenty-four materials for blue and red, 43 paintings whose materials have been identified"),
         ("2026-12-04", "eco", "First release: seventeen passages from the classics of economics, 70 common claims set against the text"),
         ("2026-12-04", "ipo", "First release: nine founding texts of patent and copyright law, 21 received views set against the text"),
         ("2026-12-02", "sto", "First release: eleven original texts of probability and statistics on eight pages, 25 claims"),
-        ("2026-11-24", "cdl", "Exploratory edition 0.2: sourced relations from 854 to 952, people from 1,010 to 1,058"),
-        ("2026-11-23", "kmc", "Chapter 6 on idol generations added (seven chapters), thirteen CSV files"),
-        ("2026-11-21", "iln", "First release: Chapter 3, Akhak gwebeom"),
     ],
 )
 
