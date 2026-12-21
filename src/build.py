@@ -586,7 +586,7 @@ STATUS = dict(
         "cdl": "탐색판 0.2.1 · 관계마다 출처, 독립 검증은 아직", "iln": "탐색판 0.2.1 · 독립 검증 거침",
         "kmc": "판 0.2.1 · 1위 목록은 당대 자료와 대조한 행에만 1차 출처", "ans": "판 1.0.2 · 등급 기준 전부 공개",
         "pcm": "판 1.3.9 · 1969–2022년 권고값 전부를 원 논문·NIST 별도 조판본과 대조", "ppm": "판 1.1.5 · 독립 검증 반영",
-        "bph": "판 1.0.7 · 독립 재계수와 맞대 봄", "skm": "판 1.2.14 · 블라인드 검증 세 차례 반영",
+        "bph": "판 1.0.7 · 독립 재계수와 맞대 봄", "skm": "판 1.2.15 · 블라인드 검증 세 차례 반영",
         "mjm": "판 1.0.10 · 파싱·연결 정밀도를 표본으로 잼", "jcl": "판 1.1.3 · 다른 검토자가 같은 원천에서 다시 셈",
         "cmh": "판 0.1 · 원자료만 받은 블라인드 검토 여섯 차례 반영"},
     en={"llh": "Public editions 1.0–1.2 · independent AI review for each book", "aih": "Korean editions 1.0.1–2.1.1 by book · several rounds of checking against sources",
@@ -596,7 +596,7 @@ STATUS = dict(
         "cdl": "Exploratory edition 0.2.1 · a source for every relation; independent check not yet done", "iln": "Exploratory edition 0.2.1 · checked independently",
         "kmc": "Edition 0.2.1 · primary sources only on No. 1 rows checked against period records", "ans": "Edition 1.0.2 · grading criteria published in full",
         "pcm": "Edition 1.3.9 · every 1969–2022 recommended value checked against the original papers or separately typeset NIST tables", "ppm": "Edition 1.1.5 · independent check incorporated",
-        "bph": "Edition 1.0.7 · set against an independent recount", "skm": "Edition 1.2.14 · three rounds of blind checking incorporated",
+        "bph": "Edition 1.0.7 · set against an independent recount", "skm": "Edition 1.2.15 · three rounds of blind checking incorporated",
         "mjm": "Edition 1.0.10 · parsing and linkage precision measured on samples", "jcl": "Edition 1.1.3 · recounted from the same source by a separate reviewer",
         "cmh": "Edition 0.1 · six rounds of blind review from the sources only incorporated"},
 )
@@ -700,6 +700,7 @@ MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 # Dates come from the hub's own commit history (git log); keep the edition detail on each site.
 CHANGES = dict(
     ko=[
+        ("2026-12-21", "skm", "1.2.15 낱말 풀이 — JD·DE406·내합·능범·객성 같은 약어와 천문 용어를 그 낱말이 나오는 면에서 풀고, 금성 면의 위상 서술을 실제 계산대로 바로잡음"),
         ("2026-12-21", "eco", "1.0.4 낱말 풀이 — 표제면·판권면·전거 같은 서지 용어와 로그 눈금·내생적 성장 등을 처음 나오는 곳에서 풂"),
         ("2026-12-20", "ppm", "1.1.5 낱말 풀이 — 허여·parte·칙허·독점법 등을 처음 나오는 곳에서 풀고, 여백 날짜 설명을 바로잡음"),
         ("2026-12-20", "mjm", "1.0.10 문집 면 낱말 풀이 — 방목 연결·피장자·백분위 같은 말을 그 자리에서 풂"),
@@ -710,6 +711,7 @@ CHANGES = dict(
         ("2026-12-04", "ipo", "첫 공개 — 특허·저작권의 첫 원전 아홉, 원문과 맞댄 통념 21줄"),
     ],
     en=[
+        ("2026-12-21", "skm", "1.2.15 abbreviations and astronomical terms (JD, DE406, inferior conjunction, 犯, 客星 and others) explained on the pages that use them; the Venus page states the phase as it is computed"),
         ("2026-12-21", "eco", "1.0.4 terms explained where they first appear (title page, copyright page, authority records, log scale, endogenous growth and others)"),
         ("2026-12-20", "ppm", "1.1.5 terms explained where they first appear (grant, parte, the Stationers' charter, the Statute of Monopolies); the margin date of Woodcroft's list described correctly"),
         ("2026-12-20", "mjm", "1.0.10 collection pages explain their terms (roster linkage, the person commemorated, percentiles) where they appear"),
