@@ -698,26 +698,19 @@ ASK_JS = "(function(){var ol=document.querySelector('.ask ol'),btn=document.quer
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 # Recent changes, newest first: the date the hub card changed, the collection, and what changed.
 # Dates come from the hub's own commit history (git log); keep the edition detail on each site.
+# Keep four lines per language: drop the oldest when a new one is added.
 CHANGES = dict(
     ko=[
+        ("2026-12-21", "llh", "곁가지 연구 「한글로 적으면 무엇이 남고 무엇이 빠지나」 1.1.1 낱말 풀이 — PHOIBLE · WALS 같은 자료 이름과 활음 · 성조 · K_c 같은 용어를 면마다 끝에서 풂"),
         ("2026-12-21", "ipo", "1.1.1 낱말 풀이 — 허여·명세서·표제 기탁·양수인·LQR·21 Jac. I c. 3 같은 약어와 법률·서지 용어를 처음 나오는 곳에서 풀고, 용어 상자를 15개로 늘림"),
         ("2026-12-21", "iln", "0.2.2 낱말 풀이 — 『악학궤범』 면의 내사기·간기·영인·판권지·60년 주기 해 이름·12율·60조·팔음 등을 그 자리에서 풂"),
         ("2026-12-21", "cmm", "1.24.1 낱말 풀이 — 근음·종지·국소 조·반음계·코다·표준편차·순위 상관 등을 그 말을 쓰는 면에서 풂(12-20 에는 1.23·1.24 카네기홀 면)"),
-        ("2026-12-21", "skm", "1.2.15 낱말 풀이 — JD·DE406·내합·능범·객성 같은 약어와 천문 용어를 그 낱말이 나오는 면에서 풀고, 금성 면의 위상 서술을 실제 계산대로 바로잡음"),
-        ("2026-12-21", "eco", "1.0.4 낱말 풀이 — 표제면·판권면·전거 같은 서지 용어와 로그 눈금·내생적 성장 등을 처음 나오는 곳에서 풂"),
-        ("2026-12-20", "ppm", "1.1.5 낱말 풀이 — 허여·parte·칙허·독점법 등을 처음 나오는 곳에서 풀고, 여백 날짜 설명을 바로잡음"),
-        ("2026-12-20", "mjm", "1.0.10 문집 면 낱말 풀이 — 방목 연결·피장자·백분위 같은 말을 그 자리에서 풂"),
-        ("2026-12-20", "ahp", "1.1.10 약어·용어 16개(VC 차원·PAC·RAG 등)를 처음 나오는 곳에서 풂"),
     ],
     en=[
+        ("2026-12-21", "llh", "Side study \"What Hangul writes and what it misses\" 1.1.1: each page ends with a glossary of the dataset names (PHOIBLE, WALS and others) and terms (glide, tone, K_c and others) it uses"),
         ("2026-12-21", "ipo", "1.1.1 abbreviations and legal and bibliographic terms (grant, specification, deposit of the title, assignee, LQR, 21 Jac. I c. 3 and others) explained where they first appear; the term box now has 15 entries"),
         ("2026-12-21", "iln", "0.2.2 terms on the Akhak gwebeom page explained where they appear (gift note, printing note, facsimile, colophon, sixty-year cycle, the twelve pitches, sixty modes, the eight materials)"),
         ("2026-12-21", "cmm", "1.24.1 terms explained on the pages that use them (chord root, cadence, local key, chromatic, coda, standard deviation, rank correlation and others); 1.23–1.24 on Dec 20 added the Carnegie Hall page"),
-        ("2026-12-21", "skm", "1.2.15 abbreviations and astronomical terms (JD, DE406, inferior conjunction, 犯, 客星 and others) explained on the pages that use them; the Venus page states the phase as it is computed"),
-        ("2026-12-21", "eco", "1.0.4 terms explained where they first appear (title page, copyright page, authority records, log scale, endogenous growth and others)"),
-        ("2026-12-20", "ppm", "1.1.5 terms explained where they first appear (grant, parte, the Stationers' charter, the Statute of Monopolies); the margin date of Woodcroft's list described correctly"),
-        ("2026-12-20", "mjm", "1.0.10 collection pages explain their terms (roster linkage, the person commemorated, percentiles) where they appear"),
-        ("2026-12-20", "ahp", "1.1.10 sixteen abbreviations and terms (VC dimension, PAC, RAG and others) explained at first appearance"),
     ],
 )
 
@@ -1099,7 +1092,7 @@ def page(lang):
     pk = {p["key"]: p for p in PROJECTS}
     def fmt(d):
         y, m, dd = (int(x) for x in d.split("-"))
-        return f"{y}. {m}. {dd}." if lang == "ko" else f"{dd} {MONTHS[m - 1]} {y}"
+        return f"{y}. {m}." if lang == "ko" else f"{MONTHS[m - 1]} {y}"   # month only on screen; the full date stays in datetime
     changes = "".join(f"<li style='--c:var(--{pk[k]['color']})'><time datetime='{d}'>{fmt(d)}</time><a href='#{k}'>{esc(pk[k][lang]['title'])}</a><span>{esc(what)}</span></li>" for d, k, what in CHANGES[lang])
     asks = "".join(f"<li data-k='{k}'{'' if i < 3 else ' hidden'}><a href='{site[k] + path}'><b>{esc(q)}</b><small>{esc(where)} <span class='ar'>→</span></small></a></li>" for i, (q, where, k, path) in enumerate(ASK[lang]))
     def talk(a, b, u, feat, nxt):
