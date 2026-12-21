@@ -708,7 +708,6 @@ CHANGES = dict(
         ("2026-12-20", "cmm", "1.23·1.24 「공연장: 카네기홀」 면 — 공연 기록 64,855건을 10년 단위로(1891~2026), 1.24 에서 공연장 방 셋과 주최별 절을 더함"),
         ("2026-12-18", "cmh", "첫 공개 — 파랑과 빨강의 재료 스물네 가지, 재료가 확인된 그림 43점"),
         ("2026-12-04", "eco", "첫 공개 — 경제학 고전 열일곱 대목, 원문과 맞댄 통념 70줄"),
-        ("2026-12-04", "ipo", "첫 공개 — 특허·저작권의 첫 원전 아홉, 원문과 맞댄 통념 21줄"),
     ],
     en=[
         ("2026-12-21", "skm", "1.2.15 abbreviations and astronomical terms (JD, DE406, inferior conjunction, 犯, 客星 and others) explained on the pages that use them; the Venus page states the phase as it is computed"),
@@ -719,7 +718,6 @@ CHANGES = dict(
         ("2026-12-20", "cmm", "1.23–1.24 a page on Carnegie Hall: 64,855 events counted by decade, 1891–2026; 1.24 adds a section by room and by presenter"),
         ("2026-12-18", "cmh", "First release: twenty-four materials for blue and red, 43 paintings whose materials have been identified"),
         ("2026-12-04", "eco", "First release: seventeen passages from the classics of economics, 70 common claims set against the text"),
-        ("2026-12-04", "ipo", "First release: nine founding texts of patent and copyright law, 21 received views set against the text"),
     ],
 )
 
