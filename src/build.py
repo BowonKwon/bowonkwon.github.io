@@ -581,7 +581,7 @@ PROJECTS = [
 STATUS = dict(
     ko={"llh": "대외판 1.0–1.2 · 책마다 독립 AI 검토", "aih": "한국어판 1.0.1–2.1.1 · 원문 대조 여러 차례",
         "ahp": "판 1.1.10 · 논문 선정 기준을 목록보다 먼저 등록", "eco": "판 1.0.4 · 원자료만 받은 독립 검토",
-        "sto": "판 1.0.1 · 독립 재계산과 원문 대조", "ipo": "판 1.1 · 원자료만 받은 검토자가 다시 대조",
+        "sto": "판 1.0.1 · 독립 재계산과 원문 대조", "ipo": "판 1.1.1 · 원자료만 받은 검토자가 다시 대조",
         "cmm": "판 1.24.1 · 엮은이가 원자료와 대조, 서울시향 작곡가 귀속은 블라인드 교차 검증 세 차례",
         "cdl": "탐색판 0.2.1 · 관계마다 출처, 독립 검증은 아직", "iln": "탐색판 0.2.2 · 독립 검증 거침",
         "kmc": "판 0.2.1 · 1위 목록은 당대 자료와 대조한 행에만 1차 출처", "ans": "판 1.0.2 · 등급 기준 전부 공개",
@@ -591,7 +591,7 @@ STATUS = dict(
         "cmh": "판 0.1 · 원자료만 받은 블라인드 검토 여섯 차례 반영"},
     en={"llh": "Public editions 1.0–1.2 · independent AI review for each book", "aih": "Korean editions 1.0.1–2.1.1 by book · several rounds of checking against sources",
         "ahp": "Edition 1.1.10 · selection rules registered before the list", "eco": "Edition 1.0.4 · independent review from the sources only",
-        "sto": "Edition 1.0.1 · independent recomputation and checks against the text", "ipo": "Edition 1.1 · checked again by a reviewer given only the sources",
+        "sto": "Edition 1.0.1 · independent recomputation and checks against the text", "ipo": "Edition 1.1.1 · checked again by a reviewer given only the sources",
         "cmm": "Edition 1.24.1 · checked by the editor against sources; Seoul Philharmonic composer attributions blind-checked three times",
         "cdl": "Exploratory edition 0.2.1 · a source for every relation; independent check not yet done", "iln": "Exploratory edition 0.2.2 · checked independently",
         "kmc": "Edition 0.2.1 · primary sources only on No. 1 rows checked against period records", "ans": "Edition 1.0.2 · grading criteria published in full",
@@ -700,6 +700,7 @@ MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 # Dates come from the hub's own commit history (git log); keep the edition detail on each site.
 CHANGES = dict(
     ko=[
+        ("2026-12-21", "ipo", "1.1.1 낱말 풀이 — 허여·명세서·표제 기탁·양수인·LQR·21 Jac. I c. 3 같은 약어와 법률·서지 용어를 처음 나오는 곳에서 풀고, 용어 상자를 15개로 늘림"),
         ("2026-12-21", "iln", "0.2.2 낱말 풀이 — 『악학궤범』 면의 내사기·간기·영인·판권지·60년 주기 해 이름·12율·60조·팔음 등을 그 자리에서 풂"),
         ("2026-12-21", "cmm", "1.24.1 낱말 풀이 — 근음·종지·국소 조·반음계·코다·표준편차·순위 상관 등을 그 말을 쓰는 면에서 풂(12-20 에는 1.23·1.24 카네기홀 면)"),
         ("2026-12-21", "skm", "1.2.15 낱말 풀이 — JD·DE406·내합·능범·객성 같은 약어와 천문 용어를 그 낱말이 나오는 면에서 풀고, 금성 면의 위상 서술을 실제 계산대로 바로잡음"),
@@ -707,9 +708,9 @@ CHANGES = dict(
         ("2026-12-20", "ppm", "1.1.5 낱말 풀이 — 허여·parte·칙허·독점법 등을 처음 나오는 곳에서 풀고, 여백 날짜 설명을 바로잡음"),
         ("2026-12-20", "mjm", "1.0.10 문집 면 낱말 풀이 — 방목 연결·피장자·백분위 같은 말을 그 자리에서 풂"),
         ("2026-12-20", "ahp", "1.1.10 약어·용어 16개(VC 차원·PAC·RAG 등)를 처음 나오는 곳에서 풂"),
-        ("2026-12-18", "cmh", "첫 공개 — 파랑과 빨강의 재료 스물네 가지, 재료가 확인된 그림 43점"),
     ],
     en=[
+        ("2026-12-21", "ipo", "1.1.1 abbreviations and legal and bibliographic terms (grant, specification, deposit of the title, assignee, LQR, 21 Jac. I c. 3 and others) explained where they first appear; the term box now has 15 entries"),
         ("2026-12-21", "iln", "0.2.2 terms on the Akhak gwebeom page explained where they appear (gift note, printing note, facsimile, colophon, sixty-year cycle, the twelve pitches, sixty modes, the eight materials)"),
         ("2026-12-21", "cmm", "1.24.1 terms explained on the pages that use them (chord root, cadence, local key, chromatic, coda, standard deviation, rank correlation and others); 1.23–1.24 on Dec 20 added the Carnegie Hall page"),
         ("2026-12-21", "skm", "1.2.15 abbreviations and astronomical terms (JD, DE406, inferior conjunction, 犯, 客星 and others) explained on the pages that use them; the Venus page states the phase as it is computed"),
@@ -717,7 +718,6 @@ CHANGES = dict(
         ("2026-12-20", "ppm", "1.1.5 terms explained where they first appear (grant, parte, the Stationers' charter, the Statute of Monopolies); the margin date of Woodcroft's list described correctly"),
         ("2026-12-20", "mjm", "1.0.10 collection pages explain their terms (roster linkage, the person commemorated, percentiles) where they appear"),
         ("2026-12-20", "ahp", "1.1.10 sixteen abbreviations and terms (VC dimension, PAC, RAG and others) explained at first appearance"),
-        ("2026-12-18", "cmh", "First release: twenty-four materials for blue and red, 43 paintings whose materials have been identified"),
     ],
 )
 
