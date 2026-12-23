@@ -60,7 +60,7 @@ PROJECTS = [
             ],
             extra=[("곁가지 연구", "세종의 글자로 보는 외래어 표기", "훈민정음의 글자로 외국어 소리를 적는 보조 표기와 그 근거(스페인어·러시아어·중국어)", "sejong/"),
                    ("곁가지 연구", "한글로 적으면 무엇이 남고 무엇이 빠지나", "그 표기 규약으로 적을 때 소리가 합쳐지는 자리와 글자가 없는 자리를 3,886개 언어 단위마다 센 형식 조건표(탐색판 1)", "https://bowonkwon.github.io/Hangul-Notation-Conditions/")],
-            facts=[("15", "언어판"), ("1.0–1.2", "대외판"), ("3", "꼴 — 화면본·PDF·Anki")],
+            facts=[("15", "언어판"), ("1.1–1.2", "대외판"), ("3", "꼴 — 화면본·PDF·Anki")],
         ),
         en=dict(
             tag="Legal languages", title="Legal Language Handbooks", en_title="",
@@ -84,7 +84,7 @@ PROJECTS = [
             ],
             extra=[("Side study", "Foreign sounds in Sejong's letters", "An auxiliary transcription of foreign sounds using the letters of Hunminjeongeum, with its evidence (Spanish, Russian, Chinese)", "sejong/"),
                    ("Side study", "What Hangul writes and what it misses", "A formal-condition table that counts, for 3,886 language units, where sounds merge and where there is no letter under that notation (exploratory edition 1)", "https://bowonkwon.github.io/Hangul-Notation-Conditions/en/")],
-            facts=[("15", "languages"), ("1.0–1.2", "public editions"), ("3", "formats — web, PDF, Anki")],
+            facts=[("15", "languages"), ("1.1–1.2", "public editions"), ("3", "formats — web, PDF, Anki")],
         ),
     ),
     dict(
@@ -645,7 +645,7 @@ PROJECTS = [
 # Edition and how far it was checked, one line per card, in the site's own terms
 # (footer edition; verification wording from each site's method/limits page or README, 2026-12-14).
 STATUS = dict(
-    ko={"llh": "대외판 1.0–1.2 · 책마다 독립 AI 검토", "aih": "한국어판 1.0.1–2.1.1 · 원문 대조 여러 차례",
+    ko={"llh": "대외판 1.1–1.2 · 책마다 독립 AI 검토", "aih": "한국어판 1.0.1–2.1.1 · 원문 대조 여러 차례",
         "ahp": "판 1.1.10 · 논문 선정 기준을 목록보다 먼저 등록", "eco": "판 1.0.4 · 원자료만 받은 독립 검토",
         "sto": "판 1.0.1 · 독립 재계산과 원문 대조", "ipo": "판 1.1.1 · 원자료만 받은 검토자가 다시 대조",
         "cmm": "판 1.24.1 · 엮은이가 원자료와 대조, 서울시향 작곡가 귀속은 블라인드 교차 검증 세 차례",
@@ -657,7 +657,7 @@ STATUS = dict(
         "cmh": "판 0.1.2 · 원자료만 받은 블라인드 검토 반영",
         "lhe": "판 1.0 · 원자료만 받은 블라인드 검토 여러 차례 반영",
         "usm": "판 0.1.1 · 작성에 쓰지 않은 AI의 검토 일곱 차례 반영, 장 배치의 절반 남짓은 추정"},
-    en={"llh": "Public editions 1.0–1.2 · independent AI review for each book", "aih": "Korean editions 1.0.1–2.1.1 by book · several rounds of checking against sources",
+    en={"llh": "Public editions 1.1–1.2 · independent AI review for each book", "aih": "Korean editions 1.0.1–2.1.1 by book · several rounds of checking against sources",
         "ahp": "Edition 1.1.10 · selection rules registered before the list", "eco": "Edition 1.0.4 · independent review from the sources only",
         "sto": "Edition 1.0.1 · independent recomputation and checks against the text", "ipo": "Edition 1.1.1 · checked again by a reviewer given only the sources",
         "cmm": "Edition 1.24.1 · checked by the editor against sources; Seoul Philharmonic composer attributions blind-checked three times",
