@@ -587,7 +587,7 @@ PROJECTS = [
                 ("팽창과 민주주의", "1801–1848 · 루이지애나 매입에서 멕시코 전쟁까지", "?lang=ko#C1"),
                 ("분열과 내전", "1848–1865 · 1850년 타협에서 링컨 암살까지", "?lang=ko#D1"),
                 ("재건과 도금 시대", "1865–1896 · 재건, 철도, 1896년 선거", "?lang=ko#E1"),
-                ("혁신주의에서 1920년대까지", "1896–1929 · 미국·스페인 전쟁, 참전, 수정 제19조", "?lang=ko#F1"),
+                ("혁신주의에서 1920년대까지", "1897–1929 · 미국·스페인 전쟁, 참전, 수정 제19조", "?lang=ko#F1"),
                 ("대공황과 2차 대전", "1929–1945 · 주가 폭락에서 종전까지", "?lang=ko#G1"),
             ],
             extra=None,
@@ -602,7 +602,7 @@ PROJECTS = [
                 ("Expansion and Democracy", "1801–1848 · from the Louisiana Purchase to the Mexican–American War", "?lang=en#C1"),
                 ("Division and Civil War", "1848–1865 · from the Compromise of 1850 to Lincoln's assassination", "?lang=en#D1"),
                 ("Reconstruction and the Gilded Age", "1865–1896 · Reconstruction, railroads, the election of 1896", "?lang=en#E1"),
-                ("Progressive Era to the 1920s", "1896–1929 · the Spanish–American War, entry into the First World War, the Nineteenth Amendment", "?lang=en#F1"),
+                ("Progressive Era to the 1920s", "1897–1929 · the Spanish–American War, entry into the First World War, the Nineteenth Amendment", "?lang=en#F1"),
                 ("Depression and Second World War", "1929–1945 · from the stock market crash to the end of the war", "?lang=en#G1"),
             ],
             extra=None,
@@ -656,7 +656,7 @@ STATUS = dict(
         "mjm": "판 1.0.10 · 파싱·연결 정밀도를 표본으로 잼", "jcl": "판 1.1.3 · 다른 검토자가 같은 원천에서 다시 셈",
         "cmh": "판 0.1.2 · 원자료만 받은 블라인드 검토 반영",
         "lhe": "판 1.0 · 원자료만 받은 블라인드 검토 여러 차례 반영",
-        "usm": "판 0.1 · 작성에 쓰지 않은 AI의 검토 여섯 차례 반영, 장 배치의 절반 남짓은 추정"},
+        "usm": "판 0.1.1 · 작성에 쓰지 않은 AI의 검토 일곱 차례 반영, 장 배치의 절반 남짓은 추정"},
     en={"llh": "Public editions 1.0–1.2 · independent AI review for each book", "aih": "Korean editions 1.0.1–2.1.1 by book · several rounds of checking against sources",
         "ahp": "Edition 1.1.10 · selection rules registered before the list", "eco": "Edition 1.0.4 · independent review from the sources only",
         "sto": "Edition 1.0.1 · independent recomputation and checks against the text", "ipo": "Edition 1.1.1 · checked again by a reviewer given only the sources",
@@ -668,7 +668,7 @@ STATUS = dict(
         "mjm": "Edition 1.0.10 · parsing and linkage precision measured on samples", "jcl": "Edition 1.1.3 · recounted from the same source by a separate reviewer",
         "cmh": "Edition 0.1.2 · blind review from the sources only incorporated",
         "lhe": "Edition 1.0 · several rounds of blind review from the sources only incorporated",
-        "usm": "Edition 0.1 · six rounds of review by a separate AI incorporated; just over half the placements are estimates"},
+        "usm": "Edition 0.1.1 · seven rounds of review by a separate AI incorporated; just over half the placements are estimates"},
 )
 assert sorted(STATUS["ko"]) == sorted(STATUS["en"]) == sorted(p["key"] for p in PROJECTS)
 
