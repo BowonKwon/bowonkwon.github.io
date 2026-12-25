@@ -1368,7 +1368,26 @@ def main():
     (ROOT / "en").mkdir(exist_ok=True)
     (ROOT / "en" / "index.html").write_text(page("en"), encoding="utf-8")
     (ROOT / ".nojekyll").write_text("", encoding="utf-8")
+    write_sitemap()
     print("built", TODAY)
+
+
+SITE = "https://bowonkwon.github.io/"
+
+
+def write_sitemap():
+    """robots.txt + sitemap.xml for the whole domain: the hub and every page it links to."""
+    import re
+    urls = {SITE, SITE + "en/"}
+    for f in (ROOT / "index.html", ROOT / "en" / "index.html"):
+        for u in re.findall(r"https://bowonkwon\.github\.io/[^\"'#?<>&\s]*", f.read_text(encoding="utf-8")):
+            urls.add(u[:-len("index.html")] if u.endswith("/index.html") else u)
+    body = "".join(f"  <url><loc>{u}</loc></url>\n" for u in sorted(urls))
+    (ROOT / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + body + "</urlset>\n",
+        encoding="utf-8")
+    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
