@@ -34,6 +34,7 @@ USM = "https://bowonkwon.github.io/American-History-Reading-Map/"
 LHE = "https://bowonkwon.github.io/Law-and-Economics-History/"
 DTL = "https://bowonkwon.github.io/Deep-Time-Ladder/"
 RRM = "https://bowonkwon.github.io/Roman-History-Reading-Map/"
+CCL = "https://bowonkwon.github.io/Civil-Code-Lineage/"
 GH = "https://github.com/BowonKwon/"
 
 PROJECTS = [
@@ -702,6 +703,37 @@ PROJECTS = [
             facts=[("75", "periods between 753 BC and AD 565"), ("26", "Roman lives from Plutarch"), ("881", "links to public-domain texts and translations")],
         ),
     ),
+    dict(
+        key="ccl", color="s23", site=CCL, repo=GH + "Civil-Code-Lineage",
+        ko=dict(
+            tag="법제사·민법", title="조문 하나의 족보", en_title="Lineage of a Civil Code Article",
+            lead="한국 민법의 조문 스무 개를 골라, 한 조문이 어떤 글들과 이어져 있는지를 원문으로 따라가는 사이트. 한국 국회의 심의록, 일본 민법과 그 입법 자료, 독일·스위스·프랑스·중화민국·만주국의 법전, 로마법이 나온다. 연결마다 누가 어디에 그렇게 적었는지를 밝혔고, 적은 사람이 없으면 이 사이트가 나란히 놓은 것이라고 적었다. 어느 조문이 어디서 나왔는지는 판정하지 않는다.",
+            items=[
+                ("스무 조문을 한눈에", "조문마다 누가 어느 나라의 법을 들었나", "ko/index.html#overview"),
+                ("점유와 소유권", "192·204·213·214조", "ko/index.html#g0"),
+                ("채무불이행과 계약", "390·393·531·543·544조", "ko/index.html#g1"),
+                ("매매의 담보책임", "569·570·575·580·581·582조", "ko/index.html#g2"),
+                ("불법행위", "750·751·752·756·758조", "ko/index.html#g3"),
+                ("견주어 보기", "한국과 일본의 문언, 초안과 공포본의 문언", "ko/compare.html"),
+            ],
+            extra=None,
+            facts=[("20", "한국 민법의 조문"), ("435", "법전·초안·입법 자료·로마법의 글"), ("509", "연결. 18개는 대응하는 조문이 없다는 표시")],
+        ),
+        en=dict(
+            tag="Legal history · civil law", title="Lineage of a Civil Code Article", en_title="",
+            lead="This site takes twenty articles of the Korean Civil Code and follows, in the original texts, what each is linked with: the record of the Korean National Assembly, the Japanese Civil Code and its drafting papers, the German, Swiss, French, Chinese and Manchukuo codes, and Roman law. Each link says who stated it and where; where nobody did, it says that this site set the two side by side. The site does not decide where an article came from.",
+            items=[
+                ("The twenty articles at a glance", "For each article, who cited which country's law", "en/index.html#overview"),
+                ("Possession and ownership", "Articles 192, 204, 213, 214", "en/index.html#g0"),
+                ("Non-performance and contracts", "Articles 390, 393, 531, 543, 544", "en/index.html#g1"),
+                ("Warranty in sales", "Articles 569, 570, 575, 580, 581, 582", "en/index.html#g2"),
+                ("Tort", "Articles 750, 751, 752, 756, 758", "en/index.html#g3"),
+                ("Compare", "The wording of the Korean and Japanese articles, and of the Korean draft and the enacted text", "en/compare.html"),
+            ],
+            extra=None,
+            facts=[("20", "articles of the Korean Civil Code"), ("435", "texts from codes, drafts, drafting papers and Roman law"), ("509", "links; 18 mark a missing counterpart")],
+        ),
+    ),
 ]
 
 # Edition and how far it was checked, one line per card, in the site's own terms
@@ -720,7 +752,8 @@ STATUS = dict(
         "lhe": "판 1.0 · 원자료만 받은 블라인드 검토 여러 차례 반영",
         "usm": "판 0.1.1 · 작성에 쓰지 않은 AI의 검토 일곱 차례 반영, 장 배치의 절반 남짓은 추정",
         "dtl": "판 0.1 · 원자료만 받은 블라인드 검토 여러 차례 반영, 일부 논문은 초록 등으로만 확인",
-        "rrm": "판 0.1 · 작성에 쓰지 않은 AI의 검토 여섯 차례 반영, 일부 장 배치는 추정"},
+        "rrm": "판 0.1 · 작성에 쓰지 않은 AI의 검토 여섯 차례 반영, 일부 장 배치는 추정",
+        "ccl": "판 0.1 · 원자료만 받은 블라인드 검토 반영(원문과 연결 세 차례, 면 문장 두 차례)"},
     en={"llh": "Public editions 1.1–1.2 · independent AI review for each book", "aih": "Korean editions 1.0.1–2.1.1 by book · several rounds of checking against sources",
         "ahp": "Edition 1.1.10 · selection rules registered before the list", "eco": "Edition 1.0.4 · independent review from the sources only",
         "sto": "Edition 1.0.1 · independent recomputation and checks against the text", "ipo": "Edition 1.1.1 · checked again by a reviewer given only the sources",
@@ -734,13 +767,14 @@ STATUS = dict(
         "lhe": "Edition 1.0 · several rounds of blind review from the sources only incorporated",
         "usm": "Edition 0.1.1 · seven rounds of review by a separate AI incorporated; just over half the placements are estimates",
         "dtl": "Edition 0.1 · several rounds of blind review from the sources only incorporated; some papers checked only through abstracts or quotations",
-        "rrm": "Edition 0.1 · six rounds of review by a separate AI incorporated; some chapter placements are estimates"},
+        "rrm": "Edition 0.1 · six rounds of review by a separate AI incorporated; some chapter placements are estimates",
+        "ccl": "Edition 0.1 · blind review from the sources only incorporated: three rounds on the texts and links, two on the page text"},
 )
 assert sorted(STATUS["ko"]) == sorted(STATUS["en"]) == sorted(p["key"] for p in PROJECTS)
 
 # The three "... in the Original" sites form one series; each card links to the other two.
 SERIES = ["eco", "sto", "ipo"]
-ORDER = ["llh", "aih", "ahp", "eco", "sto", "ipo", "lhe", "cmm", "cdl", "iln", "cmh", "usm", "rrm", "dtl", "kmc", "ans", "pcm", "ppm", "bph", "skm", "mjm", "jcl"]
+ORDER = ["llh", "aih", "ahp", "eco", "sto", "ipo", "lhe", "ccl", "cmm", "cdl", "iln", "cmh", "usm", "rrm", "dtl", "kmc", "ans", "pcm", "ppm", "bph", "skm", "mjm", "jcl"]
 assert sorted(ORDER) == sorted(p["key"] for p in PROJECTS)
 PROJECTS.sort(key=lambda p: ORDER.index(p["key"]))
 
@@ -802,6 +836,9 @@ ASK = dict(
         ("법경제학 연표에서 가장 이른 줄은 몇 년에 나온 누구의 글일까?", "법경제학의 역사 · 연표", "lhe", "ko/timeline.html"),
         ("「코즈 정리」라는 이름은 누구의 몇 년 교과서에서 붙었다고 할까?", "법경제학의 역사 · 코즈 정리", "lhe", "ko/coase-theorem.html"),
         ("1969~2025년 노벨경제학상 수상자는 모두 몇 명일까?", "법경제학의 역사 · 노벨경제학상", "lhe", "ko/nobel.html"),
+        ("멀리 떨어진 사람끼리 맺는 계약은 승낙을 보낸 때 성립할까, 받은 때 성립할까?", "조문 하나의 족보 · 제531조", "ccl", "ko/531.html"),
+        ("민법 조문 스무 개에서, 1957년 국회 심의록이 가장 많이 든 외국의 법은 어느 나라 것일까?", "조문 하나의 족보 · 스무 조문을 한눈에", "ccl", "ko/index.html#overview"),
+        ("물건의 흠을 부주의로 모르고 산 사람을 뺀다는 말은 한국 민법 580조에 언제 들어갔을까?", "조문 하나의 족보 · 제580조", "ccl", "ko/580.html"),
         ("1925년에 나온 『위대한 개츠비』의 이야기는 어느 해 여름에 벌어질까?", "미국사 읽기 지도 · 1921–1924", "usm", "?lang=ko#F7"),
         ("프랭클린은 자서전 1부를 1771년에 썼다. 2부를 쓴 것은 몇 년일까?", "미국사 읽기 지도 · 1783–1786", "usm", "?lang=ko#B1"),
         ("1787년 필라델피아 헌법제정회의를 다루는 곳은 이 지도에 몇 군데일까?", "미국사 읽기 지도 · 1787년 5–9월", "usm", "?lang=ko#B3"),
@@ -840,6 +877,9 @@ ASK = dict(
         ("What is the earliest item on the law-and-economics timeline, and who wrote it?", "A History of Law and Economics · timeline", "lhe", "en/timeline.html"),
         ("In whose textbook, and in what year, did the 'Coase theorem' get its name, according to one study?", "A History of Law and Economics · Coase theorem", "lhe", "en/coase-theorem.html"),
         ("How many people won the Nobel Prize in economics from 1969 to 2025?", "A History of Law and Economics · the prize in economics", "lhe", "en/nobel.html"),
+        ("When two people far apart make a contract, is it formed when the acceptance is sent or when it arrives?", "Lineage of a Civil Code Article · Article 531", "ccl", "en/531.html"),
+        ("For twenty articles of the Korean Civil Code, which foreign code did the National Assembly's 1957 record cite most often?", "Lineage of a Civil Code Article · the twenty articles at a glance", "ccl", "en/index.html#overview"),
+        ("When were buyers who missed a defect through negligence excluded in Article 580 of the Korean Civil Code?", "Lineage of a Civil Code Article · Article 580", "ccl", "en/580.html"),
         ("The Great Gatsby came out in 1925. In the summer of which year is it set?", "American History Reading Map · 1921–1924", "usm", "?lang=en#F7"),
         ("Franklin wrote Part One of his Autobiography in 1771. In what year did he write Part Two?", "American History Reading Map · 1783–1786", "usm", "?lang=en#B1"),
         ("How many places to read on the Philadelphia Convention of 1787 does this map list?", "American History Reading Map · May–Sept 1787", "usm", "?lang=en#B3"),
@@ -863,16 +903,16 @@ MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 # Keep four lines per language: drop the oldest when a new one is added.
 CHANGES = dict(
     ko=[
+        ("2026-12-25", "ccl", "첫 공개 — 한국 민법 조문 스무 개를 둘러싼 글과 연결을 원문으로 따라감"),
         ("2026-12-25", "rrm", "첫 공개 — 『로마인 이야기』의 시기에 몸젠·기번·플루타르코스와 고대 사료의 권·장을 한 연표에"),
         ("2026-12-25", "dtl", "첫 공개 — 빅뱅부터 오늘까지 사건 72개를 여섯 단의 시간축에"),
         ("2026-12-23", "lhe", "첫 공개 — 연표 166줄, 쟁점 다섯, 법경제학 학술지 12종을 센 흐름 면"),
-        ("2026-12-23", "usm", "첫 공개 — 1763년부터 1945년까지 책·문서·소설·영화 435종을 한 연표에"),
     ],
     en=[
+        ("2026-12-25", "ccl", "First release: twenty articles of the Korean Civil Code, followed through the texts they are linked with"),
         ("2026-12-25", "rrm", "First release: the volumes and chapters of Mommsen, Gibbon, Plutarch and the ancient sources laid on the periods of Shiono's The Story of the Romans"),
         ("2026-12-25", "dtl", "First release: 72 events from the Big Bang to today on a ladder of six time axes"),
         ("2026-12-23", "lhe", "First release: a timeline of 166 items, five issues, and trend pages counting 12 law-and-economics journals"),
-        ("2026-12-23", "usm", "First release: 435 books, documents, novels and films, 1763–1945, on one timeline"),
     ],
 )
 
@@ -885,7 +925,7 @@ TEXT = dict(
         nav=[("#new", "최근"), ("#projects", "자료"), ("#talks", "발표·스터디"), ("#about", "일러두기")],
         new_h="최근 달라진 자료", new_sub="이 홈의 카드가 바뀐 날 기준 — 판별 자세한 내용은 각 사이트에", projects_h="자료", talks_h="발표·스터디", about_h="일러두기",
         site="사이트로", repo="저장소", more="전부 보기", contents="들어 있는 것", series="같은 시리즈", talk_one="한 편 골라 보기",
-        projects_sub="스물두 묶음 — 자세한 것은 각 사이트에", talks_sub="슬라이드는 GitHub 저장소에",
+        projects_sub="스물세 묶음 — 자세한 것은 각 사이트에", talks_sub="슬라이드는 GitHub 저장소에",
         about=[
             "<b>원문 대조</b> 조문·판결·원전·수치는 공식 원문이나 공개 데이터와 기계로 대조했고, 작성에 쓰지 않은 별도의 AI가 원자료만 보고 블라인드로 검토하는 것을 원칙으로 합니다. 탐색판(검토를 마치기 전에 살펴보라고 내놓는 판) 가운데는 그 검토가 끝나지 않은 것도 있어, 자료마다 제목 아래에 판 번호와 어디까지 확인했는지를 적었습니다. 그래도 틀린 서술이 남아 있을 수 있습니다.",
             "<b>이용 허락</b> 엮은이에게 권리가 있는 부분은 CC BY-NC 4.0(저작자표시-비영리) 또는 CC BY 4.0으로, 코드는 PolyForm Noncommercial 1.0.0 또는 MIT 등 각 저장소가 정한 조건으로 공개합니다. 인용한 법령·판결·원전·데이터는 각 권리자의 조건을 따릅니다. 자세한 조건은 저장소마다 적혀 있습니다.",
@@ -903,7 +943,7 @@ TEXT = dict(
         nav=[("#new", "Recent"), ("#projects", "Materials"), ("#talks", "Talks & study groups"), ("#about", "Notes")],
         new_h="Recent changes", new_sub="By the date the card on this page changed; edition details are on each site", projects_h="Materials", talks_h="Talks & study groups", about_h="Notes",
         site="Open site", repo="Repository", more="See all", contents="Inside", series="In the same series", talk_one="One to start with",
-        projects_sub="Twenty-two collections — details on each site", talks_sub="Slides live in the GitHub repositories",
+        projects_sub="Twenty-three collections — details on each site", talks_sub="Slides live in the GitHub repositories",
         about=[
             "<b>Checked against the originals</b> Statutes, judgments, source texts and figures were machine-checked against official texts or open datasets, and as a rule a separate AI reviewer that took no part in the writing reviews them blind, from the raw sources only. Exploratory editions are put out for a look before checking is complete, and some have not finished that review, so each collection shows its edition and how far it has been checked under its title. Errors may still remain.",
             "<b>Licence</b> To the extent the editor holds rights, texts are licensed under CC BY-NC 4.0 or CC BY 4.0, and code under the PolyForm Noncommercial 1.0.0, MIT or the terms stated in each repository. Quoted statutes, judgments, source texts and data remain subject to their own rights holders. Details are in each repository.",
@@ -920,7 +960,7 @@ CSS = """
 :root{color-scheme:light;
   --bg:#f8f7f4;--bg2:#efede8;--bg3:#e6e3db;--card:#ffffff;--line:#dedbd3;--line2:#ebe8e1;
   --fg:#1d1f24;--fg2:#5a5e68;--fg3:#8a8e98;--accent:#3f6a9e;--accent2:#b5833f;
-  --s1:#3a6fb0;--s2:#b5833f;--s3:#7f63ad;--s4:#4d8a5f;--s5:#2f7470;--s6:#8a4f5c;--s7:#9a4a32;--s8:#2e6b5e;--s9:#5b6a9c;--s10:#7d6b2e;--s11:#8e4f86;--s12:#6d5a45;--s13:#50565f;--s14:#2f5d78;--s15:#5c4b6e;--s16:#7a4a2a;--s17:#4f6b3a;--s18:#34478f;--s19:#a13e3a;--s20:#1f6f8b;--s21:#a03a68;--s22:#7a3b2e;--glow:13%;
+  --s1:#3a6fb0;--s2:#b5833f;--s3:#7f63ad;--s4:#4d8a5f;--s5:#2f7470;--s6:#8a4f5c;--s7:#9a4a32;--s8:#2e6b5e;--s9:#5b6a9c;--s10:#7d6b2e;--s11:#8e4f86;--s12:#6d5a45;--s13:#50565f;--s14:#2f5d78;--s15:#5c4b6e;--s16:#7a4a2a;--s17:#4f6b3a;--s18:#34478f;--s19:#a13e3a;--s20:#1f6f8b;--s21:#a03a68;--s22:#7a3b2e;--s23:#3b2a86;--glow:13%;
   --shadow:0 1px 2px rgba(30,32,40,.05),0 8px 24px rgba(30,32,40,.06);
   --shadow2:0 2px 4px rgba(30,32,40,.06),0 14px 32px rgba(30,32,40,.10);
   --display:"Noto Serif KR","Source Serif 4",Georgia,"Times New Roman",serif;
@@ -928,13 +968,13 @@ CSS = """
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
   --bg:#1b1c1f;--bg2:#222326;--bg3:#2a2b30;--card:#232428;--line:#34363c;--line2:#2b2d32;
   --fg:#ebe9e4;--fg2:#b3b1aa;--fg3:#80827f;--accent:#7ea4d6;--accent2:#d1a35f;
-  --s1:#5a8ccf;--s2:#b5863a;--s3:#9078c4;--s4:#6aa97c;--s5:#6fb0aa;--s6:#c08595;--s7:#d0866b;--s8:#6fb3a3;--s9:#8f9fd6;--s10:#b9a55c;--s11:#c487b9;--s12:#b39a7c;--s13:#8a92a0;--s14:#6fa3c2;--s15:#a995c4;--s16:#d49a6a;--s17:#9dbb7c;--s18:#8d9ce0;--s19:#e0908a;--s20:#62b0cc;--s21:#e08fb4;--s22:#d98b78;--glow:17%;
+  --s1:#5a8ccf;--s2:#b5863a;--s3:#9078c4;--s4:#6aa97c;--s5:#6fb0aa;--s6:#c08595;--s7:#d0866b;--s8:#6fb3a3;--s9:#8f9fd6;--s10:#b9a55c;--s11:#c487b9;--s12:#b39a7c;--s13:#8a92a0;--s14:#6fa3c2;--s15:#a995c4;--s16:#d49a6a;--s17:#9dbb7c;--s18:#8d9ce0;--s19:#e0908a;--s20:#62b0cc;--s21:#e08fb4;--s22:#d98b78;--s23:#8b7cf0;--glow:17%;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.28);
   --shadow2:0 2px 4px rgba(0,0,0,.35),0 14px 32px rgba(0,0,0,.4)}}
 :root[data-theme="dark"]{color-scheme:dark;
   --bg:#1b1c1f;--bg2:#222326;--bg3:#2a2b30;--card:#232428;--line:#34363c;--line2:#2b2d32;
   --fg:#ebe9e4;--fg2:#b3b1aa;--fg3:#80827f;--accent:#7ea4d6;--accent2:#d1a35f;
-  --s1:#5a8ccf;--s2:#b5863a;--s3:#9078c4;--s4:#6aa97c;--s5:#6fb0aa;--s6:#c08595;--s7:#d0866b;--s8:#6fb3a3;--s9:#8f9fd6;--s10:#b9a55c;--s11:#c487b9;--s12:#b39a7c;--s13:#8a92a0;--s14:#6fa3c2;--s15:#a995c4;--s16:#d49a6a;--s17:#9dbb7c;--s18:#8d9ce0;--s19:#e0908a;--s20:#62b0cc;--s21:#e08fb4;--s22:#d98b78;--glow:17%;
+  --s1:#5a8ccf;--s2:#b5863a;--s3:#9078c4;--s4:#6aa97c;--s5:#6fb0aa;--s6:#c08595;--s7:#d0866b;--s8:#6fb3a3;--s9:#8f9fd6;--s10:#b9a55c;--s11:#c487b9;--s12:#b39a7c;--s13:#8a92a0;--s14:#6fa3c2;--s15:#a995c4;--s16:#d49a6a;--s17:#9dbb7c;--s18:#8d9ce0;--s19:#e0908a;--s20:#62b0cc;--s21:#e08fb4;--s22:#d98b78;--s23:#8b7cf0;--glow:17%;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.28);
   --shadow2:0 2px 4px rgba(0,0,0,.35),0 14px 32px rgba(0,0,0,.4)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}html,body{max-width:100%;overflow-x:hidden}
@@ -976,7 +1016,7 @@ h2{font-family:var(--display);font-weight:600;font-size:1.45rem;line-height:1.3;
 .chip i{width:9px;height:9px;border-radius:50%;background:var(--c);flex:none}
 .chip:hover{text-decoration:none;transform:translateY(-1px);box-shadow:var(--shadow2);border-color:var(--c)}
 .mosaic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(86px,auto);gap:.6rem;
-  grid-template-areas:"L1 L1 L2 L2" "L1 L1 L2 L2" "S1 W1 W1 S2" "L3 L3 L4 L4" "L3 L3 L4 L4" "W2 W2 W3 W3" "S3 W4 W4 S4" "W5 W5 W6 W6" "W7 W7 W8 W8" "W9 W9 W10 W10" "W11 W11 W12 W12" "W13 W13 B1 B1"}
+  grid-template-areas:"L1 L1 L2 L2" "L1 L1 L2 L2" "S1 W1 W1 S2" "L3 L3 L4 L4" "L3 L3 L4 L4" "W2 W2 W3 W3" "S3 W4 W4 S4" "W5 W5 W6 W6" "W7 W7 W8 W8" "W9 W9 W10 W10" "W11 W11 W12 W12" "W13 W13 W14 W14" "B1 B1 B1 B1"}
 .mosaic a{border-radius:14px;padding:.85rem .9rem;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;position:relative;overflow:hidden;min-height:0;
   background:var(--motif) right -6% top -8%/auto 64% no-repeat,linear-gradient(160deg,color-mix(in srgb,var(--c) 92%,#fff),color-mix(in srgb,var(--c) 78%,#000));box-shadow:var(--shadow);transition:transform .18s,box-shadow .18s}
 .mosaic a.sz-W{background-size:auto 96%,auto;background-position:right -2% center,0 0}.mosaic a.sz-S{background-size:auto 58%,auto;background-position:right -16% top -12%,0 0}
@@ -1028,8 +1068,8 @@ html[lang="ko"] p,html[lang="ko"] small,html[lang="ko"] li{word-break:keep-all;o
 .about div{background:var(--bg2);border:1px solid var(--line2);border-radius:12px;padding:1rem 1.15rem;font-size:.93rem;line-height:1.65;color:var(--fg2)}
 .about div b{display:block;color:var(--fg);font-family:var(--display);font-size:1.02rem;margin-bottom:.3rem}
 footer{border-top:1px solid var(--line);color:var(--fg3);font-size:.82rem;padding:1.4rem 1.2rem;text-align:center}
-footer .dots{display:inline-flex;gap:.35rem;margin-bottom:.6rem}footer .dots i{width:8px;height:8px;border-radius:50%;display:inline-block}
-@media(max-width:860px){.hero{grid-template-columns:1fr;gap:1.6rem}.mosaic{max-width:520px;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"L1 L1" "L2 L2" "S1 S2" "W1 W1" "L3 L3" "L4 L4" "W2 W2" "W3 W3" "S3 S4" "W4 W4" "W5 W5" "W6 W6" "W7 W7" "W8 W8" "W9 W9" "W10 W10" "W11 W11" "W12 W12" "W13 W13" "B1 B1"}.mosaic a.sz-L{background-size:auto 82%,auto;min-height:124px}.mosaic .sz-S .n.long{font-size:clamp(1.5rem,2.6vw,2.1rem)}.proj{grid-template-columns:1fr}.proj .side{border-left:0;border-top:1px solid var(--line2)}}
+footer .dots{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:.35rem;margin-bottom:.6rem}footer .dots i{width:8px;height:8px;border-radius:50%;display:inline-block}
+@media(max-width:860px){.hero{grid-template-columns:1fr;gap:1.6rem}.mosaic{max-width:520px;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"L1 L1" "L2 L2" "S1 S2" "W1 W1" "L3 L3" "L4 L4" "W2 W2" "W3 W3" "S3 S4" "W4 W4" "W5 W5" "W6 W6" "W7 W7" "W8 W8" "W9 W9" "W10 W10" "W11 W11" "W12 W12" "W13 W13" "W14 W14" "B1 B1"}.mosaic a.sz-L{background-size:auto 82%,auto;min-height:124px}.mosaic .sz-S .n.long{font-size:clamp(1.5rem,2.6vw,2.1rem)}.proj{grid-template-columns:1fr}.proj .side{border-left:0;border-top:1px solid var(--line2)}}
 @media(max-width:520px){.facts{flex-wrap:wrap}.facts div{flex:1 1 40%;border:0}.proj .num{font-size:2.6rem}}
 header .lang .ls{display:none}
 @media(max-width:700px){html[lang="en"] header{gap:.35rem 1.1rem}html[lang="en"] header nav{order:3;flex-basis:100%}}
@@ -1059,7 +1099,7 @@ TOGGLE_JS = """(function(){var b=document.querySelector(".theme");function cur()
 # The collections with the most work and pages in them take the large tiles. Six-digit headline numbers
 # need a wide tile. Every tile shows the number with its unit (UNIT), then the title.
 SLOT = {"llh": "L1", "aih": "L2", "ahp": "L3", "cmm": "L4", "ppm": "W1", "bph": "W2", "skm": "W3", "mjm": "W4",
-        "kmc": "S1", "ans": "S2", "pcm": "S3", "jcl": "S4", "cdl": "W5", "iln": "W6", "eco": "W7", "sto": "W8", "ipo": "W9", "cmh": "W10", "usm": "W11", "lhe": "W12", "rrm": "W13", "dtl": "B1"}
+        "kmc": "S1", "ans": "S2", "pcm": "S3", "jcl": "S4", "cdl": "W5", "iln": "W6", "eco": "W7", "sto": "W8", "ipo": "W9", "cmh": "W10", "usm": "W11", "lhe": "W12", "rrm": "W13", "ccl": "W14", "dtl": "B1"}
 # Short unit shown with the headline number on every tile, so the number never stands alone
 # (a bare "122" or "10" said nothing about what was counted). The card's fact keeps the long label.
 UNIT = dict(  # (counter glued to the number, what was counted)
@@ -1068,17 +1108,17 @@ UNIT = dict(  # (counter glued to the number, what was counted)
         "kmc": ("개월", "월간 1위 기록"), "ans": ("개", "등급 매긴 주장"), "pcm": ("판", "물리 상수 권고값"),
         "jcl": ("개", "날짜 적힌 수교 문자열"), "cdl": ("개", "출처를 밝힌 스승·부지휘 관계"), "iln": ("개", "『악학궤범』 그림 조목"),
         "eco": ("개", "경제학 고전 대목"), "sto": ("편", "통계학 원전"), "ipo": ("편", "특허·저작권 원전"), "cmh": ("가지", "파랑·빨강의 재료"),
-        "usm": ("종", "책·문서·소설·영화"), "lhe": ("줄", "법경제학 연표"), "dtl": ("개", "빅뱅부터 오늘까지의 사건"), "rrm": ("개", "로마사를 나눈 시기")},
+        "usm": ("종", "책·문서·소설·영화"), "lhe": ("줄", "법경제학 연표"), "dtl": ("개", "빅뱅부터 오늘까지의 사건"), "rrm": ("개", "로마사를 나눈 시기"), "ccl": ("개", "한국 민법 조문")},
     en={"llh": ("", "languages"), "aih": ("", "handbooks"), "ahp": ("", "original papers"), "cmm": ("", "movements"),
         "ppm": ("", "English invention grants"), "bph": ("", "editions printed in German-speaking lands"), "skm": ("", "Sillok articles"),
         "mjm": ("", "works in literary collections"), "kmc": ("", "months of No. 1 records"), "ans": ("", "graded claims"),
         "pcm": ("", "editions of recommended values"), "jcl": ("", "dated royal-instruction strings"), "cdl": ("", "sourced teacher and assistant relations"),
         "iln": ("", "pictured entries, Akhak gwebeom"), "eco": ("", "passages from economic classics"), "sto": ("", "original texts of statistics"),
-        "ipo": ("", "founding texts of IP law"), "cmh": ("", "materials for blue and red"), "usm": ("", "books, documents and films"), "lhe": ("", "timeline items in law and economics"), "dtl": ("", "events from the Big Bang to today"), "rrm": ("", "periods of Roman history")},
+        "ipo": ("", "founding texts of IP law"), "cmh": ("", "materials for blue and red"), "usm": ("", "books, documents and films"), "lhe": ("", "timeline items in law and economics"), "dtl": ("", "events from the Big Bang to today"), "rrm": ("", "periods of Roman history"), "ccl": ("", "articles of the Korean Civil Code")},
 )
 # Motif by collection, drawn in white over the colour. One picture per tile, so no two tiles look alike.
 KIND = {"llh": "speech", "aih": "chip", "ahp": "network", "cmm": "staff", "kmc": "record", "ans": "waves",
-        "pcm": "atom", "ppm": "seal", "bph": "book", "skm": "columns", "mjm": "bound", "jcl": "lineage", "cdl": "tree", "iln": "zither", "sto": "bell", "ipo": "charter", "eco": "cross", "cmh": "swatch", "usm": "timeline", "lhe": "scales", "dtl": "ladder", "rrm": "columns"}
+        "pcm": "atom", "ppm": "seal", "bph": "book", "skm": "columns", "mjm": "bound", "jcl": "lineage", "cdl": "tree", "iln": "zither", "sto": "bell", "ipo": "charter", "eco": "cross", "cmh": "swatch", "usm": "timeline", "lhe": "scales", "dtl": "ladder", "rrm": "columns", "ccl": "pedigree"}
 
 
 def _svg(body: str) -> str:
@@ -1191,6 +1231,12 @@ MOTIF = {
                      + "".join(f"<line x1='{x}' y1='14' x2='{x}' y2='88'/>" for x in (14, 32, 50, 68, 86)) + "</g>"
                      "<g fill='#fff' fill-opacity='.24'>"
                      + "".join(f"<rect x='{x}' y='{y}' width='{w}' height='9' rx='2.5'/>" for x, y, w in ((14, 20, 36), (32, 34, 54), (14, 48, 18), (50, 48, 36), (32, 62, 36), (68, 76, 18))) + "</g>"),
+    # Lineage of a Civil Code Article: one article on top, the texts it is linked with in the rows below
+    "pedigree": _svg(f"<g fill='none' {_S}><path d='M50 26 C50 36 20 34 20 44'/><path d='M50 26 V44'/><path d='M50 26 C50 36 80 34 80 44'/>"
+                     "<path d='M20 58 C20 68 34 66 34 76'/><path d='M50 58 C50 68 34 66 34 76'/><path d='M80 58 C80 68 68 66 68 76' stroke-dasharray='4 4'/></g>"
+                     f"<g fill='#fff' fill-opacity='.12' {_S}>"
+                     + "".join(f"<rect x='{x}' y='{y}' width='{w}' height='14' rx='2'/>" for x, y, w in ((34, 12, 32), (8, 44, 24), (38, 44, 24), (68, 44, 24), (22, 76, 24), (56, 76, 24)))
+                     + "</g><rect x='34' y='12' width='32' height='14' rx='2' fill='#fff' fill-opacity='.24'/>"),
     # Lineages of instruments: a long zither with strings and movable bridges
     "zither": _svg(f"<g fill='#fff' fill-opacity='.1' {_S}><path d='M10 70 L80 18 a8 8 0 0 1 11 3 l2 3 a8 8 0 0 1 -3 11 L20 86 a8 8 0 0 1 -11 -3 l-2 -3 a8 8 0 0 1 3 -11z'/></g>"
                    "<g stroke='#fff' stroke-opacity='.3' stroke-width='1.4'>"
@@ -1207,7 +1253,7 @@ def esc(s):
 # Keep the hub's language on the target site. Each site's root otherwise picks
 # a language from the browser (or its own saved choice), so a Korean-language
 # browser landed on Korean pages even from the English hub.
-SPLIT = {"ahp", "kmc", "cmm", "pcm", "skm", "ppm", "bph", "mjm", "jcl", "cdl", "iln", "sto", "ipo", "eco", "cmh", "lhe"}  # ko/ and en/ folders
+SPLIT = {"ahp", "kmc", "cmm", "pcm", "skm", "ppm", "bph", "mjm", "jcl", "cdl", "iln", "sto", "ipo", "eco", "cmh", "lhe", "ccl"}  # ko/ and en/ folders
 QUERY = {"aih", "ans", "llh", "usm"}  # one page per language switch; honour ?lang= (the legal-language hub is Korean only and shows a note for English readers on ?lang=en)
 
 
