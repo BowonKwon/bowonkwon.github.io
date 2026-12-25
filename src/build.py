@@ -583,7 +583,7 @@ PROJECTS = [
         key="usm", color="s19", site=USM, repo=GH + "American-History-Reading-Map",
         ko=dict(
             tag="미국사·읽기", title="미국사 읽기 지도", en_title="American History Reading Map",
-            lead="1763년부터 1945년까지 미국사를 다룬 책과 문서, 소설, 영화를 한 연표에 놓은 지도. 시기를 고르면 그때 읽을 장이 모이고, 막대를 누르면 한국어판과 원서 정보, 주의할 점이 나온다. ≈ 가 붙은 배치는 추정이다.",
+            lead="1763년부터 1945년까지 미국사를 다룬 책과 문서, 소설, 영화를 한 연표에 나란히 놓은 읽기 안내. 시기를 고르면 그때 읽을 장이 모이고, 막대를 누르면 한국어판과 원서 정보, 주의할 점이 나온다. ≈ 가 붙은 배치는 추정이다.",
             items=[
                 ("혁명", "1763–1783 · 인지세법 위기에서 파리 조약까지", "?lang=ko#A1"),
                 ("건국", "1783–1801 · 헌법제정회의, 비준 논쟁, 새 정부", "?lang=ko#B1"),
@@ -678,7 +678,7 @@ PROJECTS = [
         key="rrm", color="s22", site=RRM, repo=GH + "Roman-History-Reading-Map",
         ko=dict(
             tag="로마사·읽기", title="로마사 읽기 지도", en_title="A Reading Map of Roman History",
-            lead="시오노 나나미 『로마인 이야기』가 다루는 BC 753년부터 AD 565년까지를 다섯 시대로 나누고, 같은 시기를 쓴 몸젠·기번·플루타르코스와 고대 사료의 권·장을 한 연표에 놓은 지도. 시기 제목을 누르면 그때 읽을 곳이 모이고, 막대를 누르면 그 책의 판과 주의할 점이 나온다. ≈ 는 사건으로 잡은 추정이다.",
+            lead="시오노 나나미 『로마인 이야기』가 다루는 BC 753년부터 AD 565년까지를 다섯 시대로 나누고, 같은 시기를 쓴 몸젠·기번·플루타르코스와 고대 사료의 권·장을 한 연표에 나란히 놓은 읽기 안내. 시기 제목을 누르면 그때 읽을 곳이 모이고, 막대를 누르면 그 책의 판과 주의할 점이 나온다. ≈ 는 사건으로 잡은 추정이다.",
             items=[
                 ("왕정·공화정 전기", "BC 753–134 · 건국에서 한니발 전쟁, 카르타고 멸망까지", "#A"),
                 ("공화정 말기", "BC 133–30 · 그라쿠스 형제에서 악티움까지", "#B"),
@@ -691,7 +691,7 @@ PROJECTS = [
         ),
         en=dict(
             tag="Roman history · reading", title="A Reading Map of Roman History", en_title="",
-            lead="Shiono Nanami's The Story of the Romans spans 753 BC to AD 565. This map divides that span into five eras and lays the volumes and chapters of Mommsen, Gibbon, Plutarch and the ancient sources on one timeline. Click a period heading to gather everything to read for it, or a bar for that book's edition and notes. ≈ marks a date inferred from events.",
+            lead="Shiono Nanami's The Story of the Romans spans 753 BC to AD 565. This reading guide divides that span into five eras and lays the volumes and chapters of Mommsen, Gibbon, Plutarch and the ancient sources on one timeline. Click a period heading to gather everything to read for it, or a bar for that book's edition and notes. ≈ marks a date inferred from events.",
             items=[
                 ("Monarchy and early Republic", "753–134 BC · from the founding to the Hannibalic War and the fall of Carthage", "en/#A"),
                 ("Late Republic", "133–30 BC · from the Gracchi to Actium", "en/#B"),
