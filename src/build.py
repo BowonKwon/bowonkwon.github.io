@@ -689,7 +689,7 @@ PROJECTS = [
                 ("후기 제국과 로마 세계의 끝", "AD 284–565 · 디오클레티아누스에서 유스티니아누스까지", "#E"),
             ],
             extra=None,
-            facts=[("75", "BC 753–AD 565를 나눈 시기"), ("26", "플루타르코스 『영웅전』의 로마인 전기"), ("881", "퍼블릭 도메인 원문·영역으로 가는 링크")],
+            facts=[("75", "BC 753–AD 565를 나눈 시기"), ("26", "플루타르코스 『영웅전』의 로마인 전기"), ("897", "퍼블릭 도메인 원문·영역으로 가는 링크")],
         ),
         en=dict(
             tag="Roman history · reading", title="A Reading Map of Roman History", en_title="",
@@ -702,7 +702,7 @@ PROJECTS = [
                 ("Late Empire and the end of the Roman world", "AD 284–565 · from Diocletian to Justinian", "en/#E"),
             ],
             extra=None,
-            facts=[("75", "periods between 753 BC and AD 565"), ("26", "Roman lives from Plutarch"), ("881", "links to public-domain texts and translations")],
+            facts=[("75", "periods between 753 BC and AD 565"), ("26", "Roman lives from Plutarch"), ("897", "links to public-domain texts and translations")],
         ),
     ),
     dict(
@@ -754,7 +754,7 @@ STATUS = dict(
         "lhe": "판 1.0 · 원자료만 받은 블라인드 검토 여러 차례 반영",
         "usm": "판 0.1.1 · 작성에 쓰지 않은 AI의 검토 일곱 차례 반영, 장 배치의 절반 남짓은 추정",
         "dtl": "판 0.1 · 원자료만 받은 블라인드 검토 여러 차례 반영, 일부 논문은 초록 등으로만 확인",
-        "rrm": "판 0.1 · 작성에 쓰지 않은 AI의 검토 여섯 차례 반영, 일부 장 배치는 추정",
+        "rrm": "판 0.2 · 작성에 쓰지 않은 AI의 검토 아홉 차례 반영, 일부 장 배치는 추정",
         "ccl": "판 0.1 · 원자료만 받은 블라인드 검토 반영(원문과 연결 세 차례, 면 문장 두 차례)"},
     en={"llh": "Public editions 1.1–1.2 · independent AI review for each book", "aih": "Korean editions 1.0.1–2.1.1 by book · several rounds of checking against sources",
         "ahp": "Edition 1.1.10 · selection rules registered before the list", "eco": "Edition 1.0.4 · independent review from the sources only",
@@ -769,7 +769,7 @@ STATUS = dict(
         "lhe": "Edition 1.0 · several rounds of blind review from the sources only incorporated",
         "usm": "Edition 0.1.1 · seven rounds of review by a separate AI incorporated; just over half the placements are estimates",
         "dtl": "Edition 0.1 · several rounds of blind review from the sources only incorporated; some papers checked only through abstracts or quotations",
-        "rrm": "Edition 0.1 · six rounds of review by a separate AI incorporated; some chapter placements are estimates",
+        "rrm": "Edition 0.2 · nine rounds of review by a separate AI incorporated; some chapter placements are estimates",
         "ccl": "Edition 0.1 · blind review from the sources only incorporated: three rounds on the texts and links, two on the page text"},
 )
 assert sorted(STATUS["ko"]) == sorted(STATUS["en"]) == sorted(p["key"] for p in PROJECTS)
@@ -847,7 +847,7 @@ ASK = dict(
         ("1787년 필라델피아 헌법제정회의 무렵을 읽을 때 펼쳐 볼 책과 기록에는 어떤 것들이 있을까?", "미국사 읽기 지도 · 1787년 5–9월", "usm", "?lang=ko#B3"),
         ("몸젠 『로마사』의 서술은 어느 전투에서 끝날까?", "로마사 읽기 지도 · BC 49–45", "rrm", "#B15"),
         ("리비우스 『로마사』 11–20권은 본문 대신 무엇으로 읽을까?", "로마사 읽기 지도 · 왕정·공화정 전기", "rrm", "#A"),
-        ("기번 『로마제국 쇠망사』가 연대순 서술을 시작하는 해는?", "로마사 읽기 지도 · AD 180–192", "rrm", "#D6"),
+        ("칼리굴라를 직접 만난 사람이 남긴 기록은?", "로마사 읽기 지도 · AD 37–41", "rrm", "#C8"),
         ("우주의 나이를 한 해로 줄이면, 농경의 이른 증거는 12월 31일 몇 시에 놓일까?", "시간의 사다리 · 우주 달력", "dtl", "calendar.html"),
         ("페름기 말 대멸종을 사이에 두고, 화석 기록으로 센 바다 동물의 속은 몇 개에서 몇 개로 줄었을까?", "시간의 사다리 · 4장 동물의 시대", "dtl", "ch4.html"),
         ("사람과 침팬지의 계통은 언제 갈라졌을까? 세 연구는 저마다 뭐라고 할까?", "시간의 사다리 · 6장 사람족과 사람", "dtl", "ch6.html"),
@@ -889,7 +889,7 @@ ASK = dict(
         ("Which books and records can you open for the summer of the 1787 Philadelphia Convention?", "American History Reading Map · May–Sept 1787", "usm", "?lang=en#B3"),
         ("At which battle does Mommsen's History of Rome end its narrative?", "A Reading Map of Roman History · 49–45 BC", "rrm", "en/#B15"),
         ("Livy's Books 11–20 are lost. What do readers use in their place?", "A Reading Map of Roman History · Monarchy and early Republic", "rrm", "en/#A"),
-        ("In what year does Gibbon's Decline and Fall begin its year-by-year narrative?", "A Reading Map of Roman History · AD 180–192", "rrm", "en/#D6"),
+        ("Who met Caligula in person and left an account of it?", "A Reading Map of Roman History · AD 37–41", "rrm", "en/#C8"),
         ("If the age of the universe were one year, at what time on December 31 would the early evidence of farming fall?", "Deep Time Ladder · cosmic calendar", "dtl", "en/calendar.html"),
         ("Across the end-Permian extinction, from how many to how many did the marine animal genera counted from the fossil record fall?", "Deep Time Ladder · chapter 4, the age of animals", "dtl", "en/ch4.html"),
         ("When did the human and chimpanzee lines split? What does each of three studies say?", "Deep Time Ladder · chapter 6, hominins and humans", "dtl", "en/ch6.html"),
@@ -907,15 +907,15 @@ MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 # Keep four lines per language: drop the oldest when a new one is added.
 CHANGES = dict(
     ko=[
+        ("2026-12-26", "rrm", "판 0.2 — 칼리굴라 시대를 직접 겪은 필론의 기록과 요세푸스 『유대 고대사』를 더함"),
         ("2026-12-26", "cmm", "판 1.25 — 작곡가 순위 목록 아홉 개를 만든 방식별로 나란히 놓은 면 「누가 어떤 작곡가를 골랐나」"),
         ("2026-12-25", "ccl", "첫 공개 — 한국 민법 조문 스무 개를 둘러싼 글과 연결을 원문으로 따라감"),
-        ("2026-12-25", "rrm", "첫 공개 — 『로마인 이야기』의 시기에 몸젠·기번·플루타르코스와 고대 사료의 권·장을 한 연표에"),
         ("2026-12-25", "dtl", "첫 공개 — 빅뱅부터 오늘까지 사건 72개를 여섯 단의 시간축에"),
     ],
     en=[
+        ("2026-12-26", "rrm", "Edition 0.2 adds Philo's first-hand account of Caligula's reign and Josephus' Jewish Antiquities"),
         ("2026-12-26", "cmm", "Edition 1.25: a new page, Who picked which composers, sets nine ranked lists of composers side by side by how they were made"),
         ("2026-12-25", "ccl", "First release: twenty articles of the Korean Civil Code, followed through the texts they are linked with"),
-        ("2026-12-25", "rrm", "First release: the volumes and chapters of Mommsen, Gibbon, Plutarch and the ancient sources laid on the periods of Shiono's The Story of the Romans"),
         ("2026-12-25", "dtl", "First release: 72 events from the Big Bang to today on a ladder of six time axes"),
     ],
 )
