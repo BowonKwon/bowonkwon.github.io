@@ -691,7 +691,7 @@ PROJECTS = [
                 ("후기 제국과 로마 세계의 끝", "AD 284–565 · 디오클레티아누스에서 유스티니아누스까지", "#E"),
             ],
             extra=None,
-            facts=[("75", "BC 753–AD 565를 나눈 시기"), ("26", "플루타르코스 『영웅전』의 로마인 전기"), ("897", "퍼블릭 도메인 원문·영역으로 가는 링크")],
+            facts=[("75", "BC 753–AD 565를 나눈 시기"), ("26", "플루타르코스 『영웅전』의 로마인 전기"), ("937", "퍼블릭 도메인 원문·영역으로 가는 링크")],
         ),
         en=dict(
             tag="Roman history · reading", title="A Reading Map of Roman History", en_title="",
@@ -704,7 +704,7 @@ PROJECTS = [
                 ("Late Empire and the end of the Roman world", "AD 284–565 · from Diocletian to Justinian", "en/#E"),
             ],
             extra=None,
-            facts=[("75", "periods between 753 BC and AD 565"), ("26", "Roman lives from Plutarch"), ("897", "links to public-domain texts and translations")],
+            facts=[("75", "periods between 753 BC and AD 565"), ("26", "Roman lives from Plutarch"), ("937", "links to public-domain texts and translations")],
         ),
     ),
     dict(
@@ -756,7 +756,7 @@ STATUS = dict(
         "lhe": "판 1.0 · 원자료만 받은 블라인드 검토 여러 차례 반영",
         "usm": "판 0.1.1 · 작성에 쓰지 않은 AI의 검토 일곱 차례 반영, 장 배치의 절반 남짓은 추정",
         "dtl": "판 0.1 · 원자료만 받은 블라인드 검토 여러 차례 반영, 일부 논문은 초록 등으로만 확인",
-        "rrm": "판 0.2 · 작성에 쓰지 않은 AI의 검토 아홉 차례 반영, 일부 장 배치는 추정",
+        "rrm": "판 0.3 · 작성에 쓰지 않은 AI의 검토 열네 차례 반영, 일부 장 배치는 추정",
         "ccl": "판 0.1 · 원자료만 받은 블라인드 검토 반영(원문과 연결 세 차례, 면 문장 두 차례)"},
     en={"llh": "Public editions 1.1–1.2 · independent AI review for each book", "aih": "Korean editions 1.0–2.1.1 by book · several rounds of checking against sources",
         "ahp": "Edition 1.1.10 · selection rules registered before the list", "eco": "Edition 1.0.4 · independent review from the sources only",
@@ -771,7 +771,7 @@ STATUS = dict(
         "lhe": "Edition 1.0 · several rounds of blind review from the sources only incorporated",
         "usm": "Edition 0.1.1 · seven rounds of review by a separate AI incorporated; just over half the placements are estimates",
         "dtl": "Edition 0.1 · several rounds of blind review from the sources only incorporated; some papers checked only through abstracts or quotations",
-        "rrm": "Edition 0.2 · nine rounds of review by a separate AI incorporated; some chapter placements are estimates",
+        "rrm": "Edition 0.3 · fourteen rounds of review by a separate AI incorporated; some chapter placements are estimates",
         "ccl": "Edition 0.1 · blind review from the sources only incorporated: three rounds on the texts and links, two on the page text"},
 )
 assert sorted(STATUS["ko"]) == sorted(STATUS["en"]) == sorted(p["key"] for p in PROJECTS)
@@ -913,13 +913,13 @@ MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 # Keep four lines per language: drop the oldest when a new one is added.
 CHANGES = dict(
     ko=[
-        ("2026-12-26", "rrm", "판 0.2 — 칼리굴라 시대를 직접 겪은 필론의 기록과 요세푸스 『유대 고대사』를 더함"),
+        ("2026-12-27", "rrm", "판 0.3 — 헤로데 시대를 다룬 요세푸스의 두 책과 필론 『플라쿠스 반박』을 더하고, 카시우스 디오의 권·장 범위를 바로잡음"),
         ("2026-12-26", "cmm", "판 1.25 — 작곡가 순위 목록 아홉 개를 만든 방식별로 나란히 놓은 면 「누가 어떤 작곡가를 골랐나」"),
         ("2026-12-25", "ccl", "첫 공개 — 한국 민법 조문 스무 개를 둘러싼 글과 연결을 원문으로 따라감"),
         ("2026-12-25", "dtl", "첫 공개 — 빅뱅부터 오늘까지 사건 72개를 여섯 단의 시간축에"),
     ],
     en=[
-        ("2026-12-26", "rrm", "Edition 0.2 adds Philo's first-hand account of Caligula's reign and Josephus' Jewish Antiquities"),
+        ("2026-12-27", "rrm", "Edition 0.3 adds Josephus' two works on the age of Herod and Philo's Against Flaccus, and corrects the book and chapter ranges for Cassius Dio"),
         ("2026-12-26", "cmm", "Edition 1.25: a new page, Who picked which composers, sets nine ranked lists of composers side by side by how they were made"),
         ("2026-12-25", "ccl", "First release: twenty articles of the Korean Civil Code, followed through the texts they are linked with"),
         ("2026-12-25", "dtl", "First release: 72 events from the Big Bang to today on a ladder of six time axes"),
