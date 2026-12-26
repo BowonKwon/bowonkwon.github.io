@@ -192,6 +192,7 @@ PROJECTS = [
                 ("작곡가와 장르", "30명의 생애에 걸친 장르 흐름", "ko/genres.html"),
                 ("악단 비교", "뉴욕 필·카네기홀·게반트하우스·서울시향, 국내 교향악단 네 곳", "ko/orchestras.html"),
                 ("공연장: 카네기홀", "공연 64,855건을 10년 단위로, 1891~2026", "ko/carnegie.html"),
+                ("누가 어떤 작곡가를 골랐나", "작곡가 순위 목록 아홉 개를 만든 방식별로 나란히", "ko/rankings.html"),
                 ("읽기용 판", "숫자가 말하는 것을 한 편의 글로", "ko/reading.html"),
                 ("데이터", "CSV 내려받기와 라이선스", "ko/data.html"),
                 ("방법·출처", "자료원·코드·장기 과제", "ko/method.html"),
@@ -214,6 +215,7 @@ PROJECTS = [
                 ("Composers and genres", "Genres across the lives of 30 composers", "en/genres.html"),
                 ("Orchestras", "NY Phil, Carnegie Hall, Gewandhaus, Seoul Phil, four Korean orchestras", "en/orchestras.html"),
                 ("A concert hall: Carnegie Hall", "64,855 events by decade, 1891–2026", "en/carnegie.html"),
+                ("Who picked which composers", "Nine ranked lists of composers, side by side by how they were made", "en/rankings.html"),
                 ("Reading edition", "What the numbers say, as one essay", "en/reading.html"),
                 ("Data", "CSV downloads and licenses", "en/data.html"),
                 ("Method & sources", "Datasets, code, long-term tasks", "en/method.html"),
@@ -742,7 +744,7 @@ STATUS = dict(
     ko={"llh": "대외판 1.1–1.2 · 책마다 독립 AI 검토", "aih": "한국어판 1.0.1–2.1.1 · 원문 대조 여러 차례",
         "ahp": "판 1.1.10 · 논문 선정 기준을 목록보다 먼저 등록", "eco": "판 1.0.4 · 원자료만 받은 독립 검토",
         "sto": "판 1.0.1 · 독립 재계산과 원문 대조", "ipo": "판 1.1.1 · 원자료만 받은 검토자가 다시 대조",
-        "cmm": "판 1.24.1 · 엮은이가 원자료와 대조, 서울시향 작곡가 귀속은 블라인드 교차 검증 세 차례",
+        "cmm": "판 1.25 · 엮은이가 원자료와 대조, 서울시향 작곡가 귀속은 블라인드 교차 검증 세 차례",
         "cdl": "탐색판 0.2.1 · 관계마다 출처, 독립 검증은 아직", "iln": "탐색판 0.2.2 · 독립 검증 거침",
         "kmc": "판 0.2.1 · 1위 목록은 당대 자료와 대조한 행에만 1차 출처", "ans": "판 1.0.2 · 등급 기준 전부 공개",
         "pcm": "판 1.3.9 · 1969–2022년 권고값 전부를 원 논문·NIST 별도 조판본과 대조", "ppm": "판 1.1.5 · 독립 검증 반영",
@@ -757,7 +759,7 @@ STATUS = dict(
     en={"llh": "Public editions 1.1–1.2 · independent AI review for each book", "aih": "Korean editions 1.0.1–2.1.1 by book · several rounds of checking against sources",
         "ahp": "Edition 1.1.10 · selection rules registered before the list", "eco": "Edition 1.0.4 · independent review from the sources only",
         "sto": "Edition 1.0.1 · independent recomputation and checks against the text", "ipo": "Edition 1.1.1 · checked again by a reviewer given only the sources",
-        "cmm": "Edition 1.24.1 · checked by the editor against sources; Seoul Philharmonic composer attributions blind-checked three times",
+        "cmm": "Edition 1.25 · checked by the editor against sources; Seoul Philharmonic composer attributions blind-checked three times",
         "cdl": "Exploratory edition 0.2.1 · a source for every relation; independent check not yet done", "iln": "Exploratory edition 0.2.2 · checked independently",
         "kmc": "Edition 0.2.1 · primary sources only on No. 1 rows checked against period records", "ans": "Edition 1.0.2 · grading criteria published in full",
         "pcm": "Edition 1.3.9 · every 1969–2022 recommended value checked against the original papers or separately typeset NIST tables", "ppm": "Edition 1.1.5 · independent check incorporated",
@@ -819,6 +821,7 @@ ASK = dict(
         ("『고려사』가 관측했다고 적은 일식은 계산해 보면 정말 개경에서 보였을까?", "실록 메트릭스 · 사료별 일식 일치율", "skm", "ko/metrics/g1_solar_match.html"),
         ("뉴욕 필하모닉 공연 기록에서 베토벤 작품의 몫은 1842–43 시즌부터 어떻게 달라졌을까?", "서양 고전 음악 메트릭스 · 베토벤 점유율", "cmm", "ko/metrics/beethoven_share.html"),
         ("뉴욕 필하모닉 공연 기록에서 성별이 확인된 작곡가만 세면, 2020년대 작품 연주 가운데 여성 작곡가의 몫은 몇 퍼센트일까?", "서양 고전 음악 메트릭스 · 여성 작곡가 점유율", "cmm", "ko/metrics/women_share.html"),
+        ("작곡가 174명이 뽑은 열 명 가운데, 뉴욕 필하모닉이 가장 많이 연주한 열 명에도 드는 사람은 몇 명일까?", "서양 고전 음악 메트릭스 · 누가 어떤 작곡가를 골랐나", "cmm", "ko/rankings.html"),
         ("물리 상수의 옛 권고값에 붙은 오차 막대는 2022년 값을 얼마나 자주 놓쳤을까?", "물리 상수 메트릭스 · 2022 판 기준 놓침률", "pcm", "ko/metrics/m3.html"),
         ("옛 문인의 문집은 저자가 세상을 떠난 해와 몇 해쯤 떨어져 간행됐을까?", "문집 메트릭스 · 간행 시차", "mjm", "ko/metrics/d3_pub_lag.html"),
         ("1980년대 후반의 「AI 겨울」은 숫자로도 보일까?", "논문으로 읽는 인공지능의 역사 · 겨울과 붐", "ahp", "ko/winters.html"),
@@ -860,6 +863,7 @@ ASK = dict(
         ("The Goryeosa reports solar eclipses as observed. By calculation, could they have been seen from Gaegyeong (Gaeseong)?", "Sillok Metrics · eclipse reports matched by computation", "skm", "en/metrics/g1_solar_match.html"),
         ("In the New York Philharmonic's performance archive, how has Beethoven's share changed since the 1842–43 season?", "Classical Music Metrics · Beethoven share", "cmm", "en/metrics/beethoven_share.html"),
         ("In the New York Philharmonic's performance archive, counting only composers of known gender, what share of work performances in the 2020s were of pieces by women?", "Classical Music Metrics · women composers' share", "cmm", "en/metrics/women_share.html"),
+        ("Of the ten composers chosen by 174 composers, how many are also among the ten the New York Philharmonic has played most?", "Classical Music Metrics · Who picked which composers", "cmm", "en/rankings.html"),
         ("How often did the error bars on older recommended values of the physical constants miss the 2022 values?", "Physical Constants Metrics · miss rate against 2022", "pcm", "en/metrics/m3.html"),
         ("How many years usually separate an author's death from the printing of their literary collection (munjip)?", "Munjip Metrics · publication lag", "mjm", "en/metrics/d3_pub_lag.html"),
         ("Does the 'AI winter' of the late 1980s show up in the numbers?", "AI History in Papers · winters and booms", "ahp", "en/winters.html"),
@@ -903,16 +907,16 @@ MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 # Keep four lines per language: drop the oldest when a new one is added.
 CHANGES = dict(
     ko=[
+        ("2026-12-26", "cmm", "판 1.25 — 작곡가 순위 목록 아홉 개를 만든 방식별로 나란히 놓은 면 「누가 어떤 작곡가를 골랐나」"),
         ("2026-12-25", "ccl", "첫 공개 — 한국 민법 조문 스무 개를 둘러싼 글과 연결을 원문으로 따라감"),
         ("2026-12-25", "rrm", "첫 공개 — 『로마인 이야기』의 시기에 몸젠·기번·플루타르코스와 고대 사료의 권·장을 한 연표에"),
         ("2026-12-25", "dtl", "첫 공개 — 빅뱅부터 오늘까지 사건 72개를 여섯 단의 시간축에"),
-        ("2026-12-23", "lhe", "첫 공개 — 연표 166줄, 쟁점 다섯, 법경제학 학술지 12종을 센 흐름 면"),
     ],
     en=[
+        ("2026-12-26", "cmm", "Edition 1.25: a new page, Who picked which composers, sets nine ranked lists of composers side by side by how they were made"),
         ("2026-12-25", "ccl", "First release: twenty articles of the Korean Civil Code, followed through the texts they are linked with"),
         ("2026-12-25", "rrm", "First release: the volumes and chapters of Mommsen, Gibbon, Plutarch and the ancient sources laid on the periods of Shiono's The Story of the Romans"),
         ("2026-12-25", "dtl", "First release: 72 events from the Big Bang to today on a ladder of six time axes"),
-        ("2026-12-23", "lhe", "First release: a timeline of 166 items, five issues, and trend pages counting 12 law-and-economics journals"),
     ],
 )
 
