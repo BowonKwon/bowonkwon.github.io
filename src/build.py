@@ -94,7 +94,7 @@ PROJECTS = [
         key="aih", color="s3", site=AIH, repo=GH + "AI-Assisted-Handbooks",
         ko=dict(
             tag="AI·반도체·블록체인", title="AI·테크 자습서", en_title="AI-Assisted Handbooks",
-            lead="생성형 AI와 함께 엮은 자습서. Agentic AI 논문 읽기와 그 실전편, AI 인프라와 반도체, 법률가를 위한 LLM 위키, 법률가를 위한 블록체인, 법률가를 위한 인공지능 코딩 자습서.",
+            lead="생성형 AI와 함께 엮은 자습서. Agentic AI 논문 읽기와 그 실전편, AI 인프라와 반도체, 법률가를 위한 LLM 위키, 법률가를 위한 블록체인, 법률가를 위한 인공지능 코딩 자습서와 그 후속편.",
             items=[
                 ("생각하고, 행동하고, 고쳐 쓰는 기계", "ReAct에서 LLM Wiki까지, Agentic AI 논문 읽기", "agentic-ai-reading/"),
                 ("고삐를 쥐고 기계에게 일을 맡기는 법", "Claude Code·Codex로 내 일을 대신할 에이전트 짓기", "agentic-ai-practice/"),
@@ -102,13 +102,14 @@ PROJECTS = [
                 ("읽은 것이 사라지지 않는 서재", "법률가를 위한 LLM 위키 자습서", "llm-wiki/"),
                 ("법률가를 위한 블록체인", "기술과 경제학으로 읽기", "blockchain-for-lawyers/"),
                 ("법률가를 위한 인공지능 코딩 자습서", "코딩 경험이 없는 분부터 딥러닝을 직접 구현하려는 분까지", "ai-coding-for-lawyers/"),
+                ("딥러닝 구현 자습서", "만든 것이 맞는지 재어 확인하기", "deep-learning-implementation/"),
             ],
             extra=None,
-            facts=[("6", "자습서"), ("6", "영어판 병행"), ("PDF", "인쇄본 함께")],
+            facts=[("7", "자습서"), ("6", "영어판 병행"), ("PDF", "인쇄본 함께")],
         ),
         en=dict(
             tag="AI · semiconductors · blockchain", title="AI-Assisted Handbooks", en_title="",
-            lead="Study handbooks compiled with generative AI: reading agentic-AI papers and its hands-on companion, AI infrastructure and semiconductors, an LLM wiki guide for lawyers, blockchain for lawyers, and AI coding for lawyers.",
+            lead="Study handbooks compiled with generative AI: reading agentic-AI papers and its hands-on companion, AI infrastructure and semiconductors, an LLM wiki guide for lawyers, blockchain for lawyers, and AI coding for lawyers with its sequel.",
             items=[
                 ("Machines That Think, Act, and Revise", "Reading agentic-AI papers, from ReAct to LLM Wiki", "agentic-ai-reading/en/"),
                 ("Harness in Hand", "Building AI agents with Claude Code and Codex", "agentic-ai-practice/en/"),
@@ -116,9 +117,10 @@ PROJECTS = [
                 ("A Library That Remembers What You Read", "Building an LLM wiki — a guide for lawyers", "llm-wiki/en/"),
                 ("Blockchain for Lawyers", "A reading through technology and economics", "blockchain-for-lawyers/en/"),
                 ("AI Coding for Lawyers", "A self-study guide, with 59 Colab notebooks", "ai-coding-for-lawyers/en/"),
+                ("Implementing Deep Learning", "Measuring whether what you built works (in Korean)", "deep-learning-implementation/"),
             ],
             extra=None,
-            facts=[("6", "handbooks"), ("6", "with English editions"), ("PDF", "print editions included")],
+            facts=[("7", "handbooks"), ("6", "with English editions"), ("PDF", "print editions included")],
         ),
     ),
     dict(
@@ -741,7 +743,7 @@ PROJECTS = [
 # Edition and how far it was checked, one line per card, in the site's own terms
 # (footer edition; verification wording from each site's method/limits page or README, 2026-12-14).
 STATUS = dict(
-    ko={"llh": "대외판 1.1–1.2 · 책마다 독립 AI 검토", "aih": "한국어판 1.0.1–2.1.1 · 원문 대조 여러 차례",
+    ko={"llh": "대외판 1.1–1.2 · 책마다 독립 AI 검토", "aih": "한국어판 1.0–2.1.1 · 원문 대조 여러 차례",
         "ahp": "판 1.1.10 · 논문 선정 기준을 목록보다 먼저 등록", "eco": "판 1.0.4 · 원자료만 받은 독립 검토",
         "sto": "판 1.0.1 · 독립 재계산과 원문 대조", "ipo": "판 1.1.1 · 원자료만 받은 검토자가 다시 대조",
         "cmm": "판 1.25.1 · 엮은이가 원자료와 대조, 서울시향 작곡가 귀속은 블라인드 교차 검증 세 차례",
@@ -756,7 +758,7 @@ STATUS = dict(
         "dtl": "판 0.1 · 원자료만 받은 블라인드 검토 여러 차례 반영, 일부 논문은 초록 등으로만 확인",
         "rrm": "판 0.2 · 작성에 쓰지 않은 AI의 검토 아홉 차례 반영, 일부 장 배치는 추정",
         "ccl": "판 0.1 · 원자료만 받은 블라인드 검토 반영(원문과 연결 세 차례, 면 문장 두 차례)"},
-    en={"llh": "Public editions 1.1–1.2 · independent AI review for each book", "aih": "Korean editions 1.0.1–2.1.1 by book · several rounds of checking against sources",
+    en={"llh": "Public editions 1.1–1.2 · independent AI review for each book", "aih": "Korean editions 1.0–2.1.1 by book · several rounds of checking against sources",
         "ahp": "Edition 1.1.10 · selection rules registered before the list", "eco": "Edition 1.0.4 · independent review from the sources only",
         "sto": "Edition 1.0.1 · independent recomputation and checks against the text", "ipo": "Edition 1.1.1 · checked again by a reviewer given only the sources",
         "cmm": "Edition 1.25.1 · checked by the editor against sources; Seoul Philharmonic composer attributions blind-checked three times",
@@ -853,6 +855,8 @@ ASK = dict(
         ("사람과 침팬지의 계통은 언제 갈라졌을까? 세 연구는 저마다 뭐라고 할까?", "시간의 사다리 · 6장 사람족과 사람", "dtl", "ch6.html"),
         ("유스티니아누스의 『법학제요』는 정의를 무엇이라고 풀이하는 문장으로 시작할까?", "법률 외국어 자습서 · 라틴어 18장", "llh", "suum-cuique/#ch18"),
         ("동물 연구 보도 문장 37개 가운데 논문이 보인 범위 안에 머문 것은 몇 개일까?", "동물의 신호, 어디까지 알았나 · 보도와 논문, 나란히", "ans", "press.html?lang=ko"),
+        ("불량을 하나도 못 잡는 모델의 정확도가 95%일 수 있을까?", "딥러닝 구현 자습서 · 정확도의 한계", "aih", "deep-learning-implementation/#c6-68-정확도의-한계"),
+        ("AI가 색칠해 보여 준 문장이 정말 판단의 이유일까?", "딥러닝 구현 자습서 · 어텐션 가중치", "aih", "deep-learning-implementation/#c9-심화-915-어텐션-가중치는-판단-근거가-아니다"),
     ],
     en=[
         ("On days the rain gauge measured rain, did the Seungjeongwon Ilgi's weather cell say so too?", "Sillok Metrics · the weather-cell metric", "skm", "en/metrics/f2_routine.html"),
@@ -895,6 +899,8 @@ ASK = dict(
         ("When did the human and chimpanzee lines split? What does each of three studies say?", "Deep Time Ladder · chapter 6, hominins and humans", "dtl", "en/ch6.html"),
         ("Justinian's Institutes opens with a sentence defining justice. What does it say justice is?", "Legal Language Handbooks · Latin, ch. 18 (in Korean)", "llh", "suum-cuique/#ch18"),
         ("Of 37 sentences from coverage of animal research, how many stay within what the papers showed?", "Animal Signals · press and papers, side by side", "ans", "press.html?lang=en"),
+        ("Can a model that catches none of the defects still be 95% accurate?", "Implementing Deep Learning · the limits of accuracy (in Korean)", "aih", "deep-learning-implementation/#c6-68-정확도의-한계"),
+        ("When an AI highlights a sentence, is that sentence really the reason for its answer?", "Implementing Deep Learning · attention weights (in Korean)", "aih", "deep-learning-implementation/#c9-심화-915-어텐션-가중치는-판단-근거가-아니다"),
     ],
 )
 
