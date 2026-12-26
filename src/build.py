@@ -770,8 +770,8 @@ PROJECTS = [
 # (footer edition; verification wording from each site's method/limits page or README, 2026-12-14).
 STATUS = dict(
     ko={"llh": "대외판 1.1–1.2 · 책마다 독립 AI 검토", "aih": "한국어판 1.0–2.1.1 · 원문 대조 여러 차례",
-        "ahp": "판 1.1.10 · 논문 선정 기준을 목록보다 먼저 등록", "eco": "판 1.0.4 · 원자료만 받은 독립 검토",
-        "sto": "판 1.0.1 · 독립 재계산과 원문 대조", "ipo": "판 1.1.1 · 원자료만 받은 검토자가 다시 대조", "fed": "판 1.0 · 원문은 판면 그림에서 세운 전사본",
+        "ahp": "판 1.1.10 · 논문 선정 기준을 목록보다 먼저 등록", "eco": "판 1.0.5 · 원자료만 받은 독립 검토",
+        "sto": "판 1.0.2 · 독립 재계산과 원문 대조", "ipo": "판 1.1.3 · 원자료만 받은 검토자가 다시 대조", "fed": "판 1.0 · 원문은 판면 그림에서 세운 전사본",
         "cmm": "판 1.25.2 · 엮은이가 원자료와 대조, 서울시향 작곡가 귀속은 블라인드 교차 검증 세 차례",
         "cdl": "탐색판 0.2.1 · 관계마다 출처, 독립 검증은 아직", "iln": "탐색판 0.2.2 · 독립 검증 거침",
         "kmc": "판 0.2.1 · 1위 목록은 당대 자료와 대조한 행에만 1차 출처", "ans": "판 1.0.2 · 등급 기준 전부 공개",
@@ -785,8 +785,8 @@ STATUS = dict(
         "rrm": "판 0.3 · 작성에 쓰지 않은 AI의 검토 열네 차례 반영, 일부 장 배치는 추정",
         "ccl": "판 0.1 · 원자료만 받은 블라인드 검토 반영(원문과 연결 세 차례, 면 문장 두 차례)"},
     en={"llh": "Public editions 1.1–1.2 · independent AI review for each book", "aih": "Korean editions 1.0–2.1.1 by book · several rounds of checking against sources",
-        "ahp": "Edition 1.1.10 · selection rules registered before the list", "eco": "Edition 1.0.4 · independent review from the sources only",
-        "sto": "Edition 1.0.1 · independent recomputation and checks against the text", "ipo": "Edition 1.1.1 · checked again by a reviewer given only the sources", "fed": "Edition 1.0 · text transcribed from images of the 1788 pages",
+        "ahp": "Edition 1.1.10 · selection rules registered before the list", "eco": "Edition 1.0.5 · independent review from the sources only",
+        "sto": "Edition 1.0.2 · independent recomputation and checks against the text", "ipo": "Edition 1.1.3 · checked again by a reviewer given only the sources", "fed": "Edition 1.0 · text transcribed from images of the 1788 pages",
         "cmm": "Edition 1.25.2 · checked by the editor against sources; Seoul Philharmonic composer attributions blind-checked three times",
         "cdl": "Exploratory edition 0.2.1 · a source for every relation; independent check not yet done", "iln": "Exploratory edition 0.2.2 · checked independently",
         "kmc": "Edition 0.2.1 · primary sources only on No. 1 rows checked against period records", "ans": "Edition 1.0.2 · grading criteria published in full",
