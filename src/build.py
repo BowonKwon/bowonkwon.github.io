@@ -1019,18 +1019,24 @@ h2{font-family:var(--display);font-weight:600;font-size:1.45rem;line-height:1.3;
 .chip{display:inline-flex;align-items:center;gap:.5rem;padding:.4rem .95rem .4rem .7rem;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);font-size:.92rem;box-shadow:var(--shadow);transition:transform .15s,box-shadow .15s,border-color .15s}
 .chip i{width:9px;height:9px;border-radius:50%;background:var(--c);flex:none}
 .chip:hover{text-decoration:none;transform:translateY(-1px);box-shadow:var(--shadow2);border-color:var(--c)}
-.mosaic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(86px,auto);gap:.6rem;
-  grid-template-areas:"L1 L1 L2 L2" "L1 L1 L2 L2" "S1 W1 W1 S2" "L3 L3 L4 L4" "L3 L3 L4 L4" "W2 W2 W3 W3" "S3 W4 W4 S4" "W5 W5 W6 W6" "W7 W7 W8 W8" "W9 W9 W10 W10" "W11 W11 W12 W12" "W13 W13 W14 W14" "B1 B1 B1 B1"}
-.mosaic a{border-radius:14px;padding:.85rem .9rem;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;position:relative;overflow:hidden;min-height:0;
-  background:var(--motif) right -6% top -8%/auto 64% no-repeat,linear-gradient(160deg,color-mix(in srgb,var(--c) 92%,#fff),color-mix(in srgb,var(--c) 78%,#000));box-shadow:var(--shadow);transition:transform .18s,box-shadow .18s}
-.mosaic a.sz-W{background-size:auto 96%,auto;background-position:right -2% center,0 0}.mosaic a.sz-S{background-size:auto 58%,auto;background-position:right -16% top -12%,0 0}
-.mosaic a.sz-T{background-size:96% auto,auto;background-position:right -12% top -4%,0 0}
-.mosaic a.sz-B{background-size:auto 92%,auto;background-position:right 3% center,0 0}.mosaic .sz-B small{max-width:70%}
+.cta-h{font-size:.76rem;letter-spacing:.1em;color:var(--fg3);text-transform:uppercase;margin:1.3rem 0 0}.hero .cta-h+.cta{margin-top:.55rem}
+button.chip{font-family:inherit;cursor:pointer}.chip .cn{color:var(--fg3);font-size:.8rem;font-variant-numeric:tabular-nums}
+.chip[aria-pressed="true"]{border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c),var(--shadow)}
+.mosaic{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.6rem;align-content:start}
+.mosaic a{grid-column:span 2;border-radius:14px;padding:.85rem .9rem;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;position:relative;overflow:hidden;min-height:86px;
+  background:var(--motif) right -16% top -12%/auto 58% no-repeat,linear-gradient(160deg,color-mix(in srgb,var(--c) 92%,#fff),color-mix(in srgb,var(--c) 78%,#000));box-shadow:var(--shadow);transition:transform .18s,box-shadow .18s,opacity .2s,filter .2s}
+.mosaic a.w3{grid-column:span 4;background-size:auto 96%,auto;background-position:right -2% center,0 0}
+.mosaic a.sz-F{grid-column:span 3;min-height:148px;background-size:auto 64%,auto;background-position:right -6% top -8%,0 0}
+.mosaic .brk{grid-column:1/-1;height:.1rem}
 .mosaic a:hover{text-decoration:none;transform:translateY(-2px);box-shadow:var(--shadow2)}
+.mosaic a.off{opacity:.22;filter:saturate(.3)}
+.mosaic.filt{grid-auto-flow:row dense}.mosaic.filt .brk{display:none;order:1}.mosaic.filt .brk:first-of-type{display:block}
+.mosaic.filt a.sz-F{grid-column:1/-1;min-height:86px;background-size:auto 96%,auto;background-position:right -2% center,0 0}
+.mosaic.filt a.off{order:2;grid-column:span 2;background-size:auto 58%,auto;background-position:right -16% top -12%,0 0}.mosaic.filt a.off .n{font-size:clamp(1.05rem,1.75vw,1.45rem)}.mosaic.filt a.off small{font-size:.74rem;max-width:none}
 .mosaic .n{font-family:var(--display);font-size:clamp(1.5rem,2.6vw,2.1rem);font-weight:600;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;position:relative}
-.mosaic .n{white-space:nowrap}.mosaic .n .u{font-size:.62em;margin-left:.08em;letter-spacing:0}.mosaic .sz-L .n{font-size:clamp(1.9rem,3.4vw,2.7rem)}.mosaic .sz-S .n.long{font-size:clamp(1.05rem,1.75vw,1.45rem)}
-.mosaic small{font-size:.78rem;line-height:1.35;opacity:.94;margin-top:.3rem;position:relative;text-shadow:0 1px 2px rgba(0,0,0,.18)}
-.mosaic small{overflow-wrap:normal;word-break:keep-all;hyphens:auto}.mosaic .sz-S small,.mosaic .sz-T small{font-size:.74rem}.mosaic .sz-W small{max-width:84%}
+.mosaic .n{white-space:nowrap}.mosaic .n .u{font-size:.62em;margin-left:.08em;letter-spacing:0}.mosaic .sz-F .n{font-size:clamp(1.9rem,3.4vw,2.7rem)}.mosaic .long .n{font-size:clamp(1.05rem,1.75vw,1.45rem)}
+.mosaic small{font-size:.74rem;line-height:1.35;opacity:.94;margin-top:.3rem;position:relative;text-shadow:0 1px 2px rgba(0,0,0,.18)}
+.mosaic small{overflow-wrap:normal;word-break:keep-all;hyphens:auto}.mosaic .w3 small,.mosaic .sz-F small{font-size:.78rem}.mosaic .w3 small{max-width:76%}
 .proj{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:1.3rem 0;box-shadow:var(--shadow);position:relative;overflow:hidden;
   display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:0}
 .proj::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--c)}
@@ -1073,7 +1079,7 @@ html[lang="ko"] p,html[lang="ko"] small,html[lang="ko"] li{word-break:keep-all;o
 .about div b{display:block;color:var(--fg);font-family:var(--display);font-size:1.02rem;margin-bottom:.3rem}
 footer{border-top:1px solid var(--line);color:var(--fg3);font-size:.82rem;padding:1.4rem 1.2rem;text-align:center}
 footer .dots{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:.35rem;margin-bottom:.6rem}footer .dots i{width:8px;height:8px;border-radius:50%;display:inline-block}
-@media(max-width:860px){.hero{grid-template-columns:1fr;gap:1.6rem}.mosaic{max-width:520px;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"L1 L1" "L2 L2" "S1 S2" "W1 W1" "L3 L3" "L4 L4" "W2 W2" "W3 W3" "S3 S4" "W4 W4" "W5 W5" "W6 W6" "W7 W7" "W8 W8" "W9 W9" "W10 W10" "W11 W11" "W12 W12" "W13 W13" "W14 W14" "B1 B1"}.mosaic a.sz-L{background-size:auto 82%,auto;min-height:124px}.mosaic .sz-S .n.long{font-size:clamp(1.5rem,2.6vw,2.1rem)}.proj{grid-template-columns:1fr}.proj .side{border-left:0;border-top:1px solid var(--line2)}}
+@media(max-width:860px){.hero{grid-template-columns:1fr;gap:0}.hero>div:first-child{display:contents}.hero>div:first-child>*{min-width:0}.hero .who{margin-bottom:0}.hero .ask{order:1}.hero .cta-h{order:2;margin-top:1.6rem}.hero .cta{order:3}.mosaic{order:4;margin-top:.8rem;max-width:520px;grid-template-columns:repeat(2,minmax(0,1fr))}.mosaic a,.mosaic a.w3,.mosaic a.sz-F,.mosaic.filt a.off{grid-column:auto}.mosaic a.w3{background-size:auto 58%,auto;background-position:right -16% top -12%,0 0}.mosaic a.w2{grid-column:span 2;background-size:auto 96%,auto;background-position:right -2% center,0 0}.mosaic a.sz-F{min-height:124px}.mosaic .long .n,.mosaic.filt a.off .n{font-size:clamp(1.5rem,2.6vw,2.1rem)}.mosaic .w3 small{max-width:none}.mosaic .w2 small{max-width:76%}.proj{grid-template-columns:1fr}.proj .side{border-left:0;border-top:1px solid var(--line2)}}
 @media(max-width:520px){.facts{flex-wrap:wrap}.facts div{flex:1 1 40%;border:0}.proj .num{font-size:2.6rem}}
 header .lang .ls{display:none}
 @media(max-width:700px){html[lang="en"] header{gap:.35rem 1.1rem}html[lang="en"] header nav{order:3;flex-basis:100%}}
@@ -1081,29 +1087,38 @@ header .lang .ls{display:none}
 header{padding:.5rem .9rem;gap:.35rem .7rem}header .brand{white-space:nowrap}header .brand i{display:none}html[lang="en"] header nav{order:3;flex-basis:100%}header .lang{white-space:nowrap}
 header nav{gap:.75rem;flex-wrap:nowrap}html[lang="en"] header nav{flex-wrap:wrap;row-gap:.1rem}header nav a{font-size:.86rem;white-space:nowrap}
 header .right{gap:.4rem}header .lang{font-size:.8rem;padding:.12rem .6rem}header .lang .lf{display:none}header .lang .ls{display:inline}.theme{width:28px;height:28px}
-main{padding:1.3rem 1rem 3rem}.hero{padding:1rem 0 1.6rem;gap:1.2rem;grid-template-columns:minmax(0,1fr)}.hero>*{min-width:0}.hero .lead{font-size:1rem;line-height:1.75}
-.hero .cta{flex-wrap:nowrap;overflow-x:auto;margin:1.1rem -1rem 0;padding:.2rem 1rem .5rem;gap:.45rem;scrollbar-width:none;
-  -webkit-mask-image:linear-gradient(90deg,#000 84%,transparent);mask-image:linear-gradient(90deg,#000 84%,transparent)}
-.hero .cta::-webkit-scrollbar{display:none}
+main{padding:1.3rem 1rem 3rem}.hero{padding:1rem 0 1.6rem;grid-template-columns:minmax(0,1fr)}.hero>*{min-width:0}.hero .lead{font-size:1rem;line-height:1.75}
+.hero .cta{gap:.45rem}.hero .cta-h{margin-top:1.3rem}
 .chip{flex:none;font-size:.86rem;padding:.3rem .8rem .3rem .6rem;box-shadow:none}
-.mosaic{max-width:none;grid-template-areas:none;grid-auto-rows:92px;gap:.5rem}
-.mosaic a[class^="sz-"]{grid-area:auto!important;min-height:0;padding:.65rem .75rem;border-radius:12px;background-size:auto 64%,auto;background-position:right -8% top -12%,0 0}
-.mosaic .n,.mosaic .sz-L .n,.mosaic .sz-S .n.long{font-size:1.45rem}
-.mosaic small,.mosaic .sz-W small,.mosaic .sz-S small{font-size:.75rem;max-width:none;margin-top:.25rem}
-.mosaic{grid-auto-rows:minmax(92px,auto)}
+.mosaic{max-width:none;gap:.5rem}.mosaic a{min-height:88px;padding:.65rem .75rem;border-radius:12px}.mosaic a.sz-F{min-height:112px}
+.mosaic .n,.mosaic .long .n,.mosaic.filt a.off .n{font-size:1.45rem}.mosaic .sz-F .n{font-size:1.7rem}
+.mosaic small,.mosaic .w3 small,.mosaic .sz-F small{font-size:.75rem;margin-top:.25rem}
 .sec{margin-top:2.6rem}.sec-head p{margin-left:0;flex-basis:100%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 """
 
+# Field buttons: pressing one brings that field's tiles to the top and dims the rest; pressing it again clears it.
+# The tile area keeps the height it had, so the text beside it does not move. ?f=music opens with one pressed.
+FIELD_JS = """(function(){var m=document.querySelector(".mosaic"),bs=[].slice.call(document.querySelectorAll(".cta .chip")),ts=[].slice.call(m.querySelectorAll("a"));function hold(){m.classList.remove("filt");m.style.minHeight="";var h=m.offsetHeight;m.classList.add("filt");m.style.minHeight=h+"px"}function set(f){if(f){hold()}else{m.classList.remove("filt");m.style.minHeight=""}bs.forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-f")===f))});ts.forEach(function(t){t.classList.toggle("off",!!f&&t.getAttribute("data-f")!==f)})}bs.forEach(function(b){b.addEventListener("click",function(){set(b.getAttribute("aria-pressed")==="true"?"":b.getAttribute("data-f"))})});var w=window.innerWidth;window.addEventListener("resize",function(){if(window.innerWidth!==w){w=window.innerWidth;if(m.classList.contains("filt"))hold()}});var f=new URLSearchParams(location.search).get("f");if(bs.some(function(b){return b.getAttribute("data-f")===f}))set(f)})();"""
 THEME_JS = """(function(){var q=new URLSearchParams(location.search).get("theme");if(q==="light"||q==="dark"){localStorage.setItem("hub-theme",q)}else if(q==="auto"){localStorage.removeItem("hub-theme")}var v=localStorage.getItem("hub-theme");if(v)document.documentElement.setAttribute("data-theme",v)})();"""
 TOGGLE_JS = """(function(){var b=document.querySelector(".theme");function cur(){return localStorage.getItem("hub-theme")||"auto"}function show(){b.textContent={auto:"\\u25d1",light:"\\u2600",dark:"\\u263e"}[cur()];var t=THEME_LABELS[cur()];b.title=t;b.setAttribute("aria-label",t)}b.addEventListener("click",function(){var n={auto:"light",light:"dark",dark:"auto"}[cur()];if(n==="auto"){localStorage.removeItem("hub-theme");document.documentElement.removeAttribute("data-theme")}else{localStorage.setItem("hub-theme",n);document.documentElement.setAttribute("data-theme",n)}show()});show()})();"""
 
 
-# Hero mosaic: a 4 x 8 bento grid (areas in the .mosaic CSS). L = 2x2, W = 2x1 wide, S = 1x1.
-# The collections with the most work and pages in them take the large tiles. Six-digit headline numbers
-# need a wide tile. Every tile shows the number with its unit (UNIT), then the title.
-SLOT = {"llh": "L1", "aih": "L2", "ahp": "L3", "cmm": "L4", "ppm": "W1", "bph": "W2", "skm": "W3", "mjm": "W4",
-        "kmc": "S1", "ans": "S2", "pcm": "S3", "jcl": "S4", "cdl": "W5", "iln": "W6", "eco": "W7", "sto": "W8", "ipo": "W9", "cmh": "W10", "usm": "W11", "lhe": "W12", "rrm": "W13", "ccl": "W14", "dtl": "B1"}
+# Hero mosaic: two large tiles on top, then the collections by field on a three-column grid (six tracks,
+# so the two on top can each take half). A tile is one column wide, or two if it is in WIDE: six-digit headline
+# numbers and long labels need the width. tile order and WIDE together must fill whole rows; page() checks that.
+# Every tile shows the number with its unit (UNIT), then the title, and keeps its collection's own colour.
+# The field shows in the placing and in the field buttons: pressing one brings that field's tiles to the top.
+FEATURED = ("llh", "aih")
+FIELDS = [  # (key, Korean, English, collections in tile order; a FEATURED one sits on top instead)
+    ("law", "법·언어", "Law and language", ["llh", "ppm", "lhe", "ccl", "jcl"]),
+    ("orig", "원전 강독", "Original texts", ["eco", "sto", "ipo"]),
+    ("hist", "역사", "History", ["skm", "usm", "rrm", "mjm", "bph", "dtl"]),
+    ("music", "음악", "Music", ["cmm", "iln", "kmc", "cdl"]),
+    ("sci", "과학·AI", "Science and AI", ["aih", "ahp", "pcm", "cmh", "ans"]),
+]
+WIDE = {"ppm", "jcl", "skm", "mjm", "bph", "cmm", "cdl", "ahp", "ans"}
+FIELD_H = {"ko": "분야별로 보기", "en": "By field"}
 # Short unit shown with the headline number on every tile, so the number never stands alone
 # (a bare "122" or "10" said nothing about what was counted). The card's fact keeps the long label.
 UNIT = dict(  # (counter glued to the number, what was counted)
@@ -1122,7 +1137,7 @@ UNIT = dict(  # (counter glued to the number, what was counted)
 )
 # Motif by collection, drawn in white over the colour. One picture per tile, so no two tiles look alike.
 KIND = {"llh": "speech", "aih": "chip", "ahp": "network", "cmm": "staff", "kmc": "record", "ans": "waves",
-        "pcm": "atom", "ppm": "seal", "bph": "book", "skm": "columns", "mjm": "bound", "jcl": "lineage", "cdl": "tree", "iln": "zither", "sto": "bell", "ipo": "charter", "eco": "cross", "cmh": "swatch", "usm": "timeline", "lhe": "scales", "dtl": "ladder", "rrm": "columns", "ccl": "pedigree"}
+        "pcm": "atom", "ppm": "seal", "bph": "book", "skm": "leaf", "mjm": "bound", "jcl": "lineage", "cdl": "tree", "iln": "zither", "sto": "bell", "ipo": "quill", "eco": "cross", "cmh": "swatch", "usm": "timeline", "lhe": "scales", "dtl": "ladder", "rrm": "temple", "ccl": "pedigree"}
 
 
 def _svg(body: str) -> str:
@@ -1162,10 +1177,10 @@ MOTIF = {
     "record": _svg("<circle cx='52' cy='50' r='42' fill='#fff' fill-opacity='.1' stroke='#fff' stroke-opacity='.3' stroke-width='2.2'/>"
                    "<g fill='none' stroke='#fff' stroke-opacity='.2' stroke-width='1.8'><circle cx='52' cy='50' r='33'/><circle cx='52' cy='50' r='25'/></g>"
                    "<circle cx='52' cy='50' r='14' fill='#fff' fill-opacity='.2'/><circle cx='52' cy='50' r='3' fill='#fff' fill-opacity='.45'/>"),
-    # animal signals: a call spreading out
-    "waves": _svg("<g fill='none' stroke='#fff' stroke-opacity='.28' stroke-width='2.4' stroke-linecap='round'>"
-                  "<path d='M30 74 a16 16 0 0 1 0 -32'/><path d='M44 84 a30 30 0 0 1 0 -52'/><path d='M58 94 a44 44 0 0 1 0 -72'/><path d='M72 104 a58 58 0 0 1 0 -92'/></g>"
-                  "<circle cx='22' cy='58' r='6' fill='#fff' fill-opacity='.25'/>"),
+    # animal signals: a call spreading out, even rings from one source
+    "waves": _svg("<g fill='none' stroke='#fff' stroke-opacity='.3' stroke-width='2.6' stroke-linecap='round'>"
+                  "<path d='M30.7 38.1 A16 16 0 0 1 30.7 61.9'/><path d='M40.7 27.0 A31 31 0 0 1 40.7 73.0'/><path d='M50.8 15.8 A46 46 0 0 1 50.8 84.2'/><path d='M60.8 4.7 A61 61 0 0 1 60.8 95.3'/></g>"
+                  "<circle cx='20' cy='50' r='6.5' fill='#fff' fill-opacity='.3'/>"),
     # physical constants: an atom
     "atom": _svg(f"<g fill='none' {_S}><ellipse cx='52' cy='50' rx='42' ry='15'/><ellipse cx='52' cy='50' rx='42' ry='15' transform='rotate(60 52 50)'/>"
                  "<ellipse cx='52' cy='50' rx='42' ry='15' transform='rotate(120 52 50)'/></g>"
@@ -1180,11 +1195,17 @@ MOTIF = {
     "book": _svg(f"<g fill='#fff' fill-opacity='.09' {_S}><path d='M50 28C40 19 22 18 8 22v56c14-4 32-3 42 6z'/><path d='M50 28c10-9 28-10 42-6v56c-14-4-32-3-42 6z'/></g>"
                  f"<g fill='none' {_S}><path d='M17 36c9-2 17-1 25 3'/><path d='M17 49c9-2 17-1 25 3'/><path d='M17 62c9-2 17-1 25 3'/>"
                  "<path d='M83 36c-9-2-17-1-25 3'/><path d='M83 49c-9-2-17-1-25 3'/><path d='M83 62c-9-2-17-1-25 3'/></g>"),
-    # Veritable Records: a page ruled in columns, written top to bottom
-    "columns": _svg(f"<g fill='#fff' fill-opacity='.09' {_S}><rect x='14' y='8' width='72' height='84' rx='3'/></g>"
-                    "<g stroke='#fff' stroke-opacity='.22' stroke-width='1.6'><line x1='32' y1='8' x2='32' y2='92'/><line x1='50' y1='8' x2='50' y2='92'/><line x1='68' y1='8' x2='68' y2='92'/></g>"
-                    "<g stroke='#fff' stroke-opacity='.32' stroke-width='5' stroke-dasharray='7 5'>"
-                    "<line x1='77' y1='16' x2='77' y2='86'/><line x1='59' y1='16' x2='59' y2='74'/><line x1='41' y1='16' x2='41' y2='86'/><line x1='23' y1='16' x2='23' y2='50'/></g>"),
+    # Veritable Records: an opened leaf written top to bottom, with the centre strip and its fishtail marks
+    "leaf": _svg(f"<g fill='#fff' fill-opacity='.09' {_S}><rect x='6' y='12' width='88' height='76' rx='3'/></g>"
+                 "<g stroke='#fff' stroke-opacity='.3' stroke-width='1.6'><line x1='45' y1='12' x2='45' y2='88'/><line x1='55' y1='12' x2='55' y2='88'/></g>"
+                 "<g fill='#fff' fill-opacity='.34'><path d='M45 26 L55 26 L50 33z'/><path d='M45 74 L55 74 L50 67z'/></g>"
+                 "<g stroke='#fff' stroke-opacity='.3' stroke-width='3.2' stroke-linecap='round'>"
+                 + "".join(f"<line x1='{x}' y1='20' x2='{x}' y2='{y2}'/>" for x, y2 in ((86, 80), (78, 80), (70, 62), (62, 80), (38, 80), (30, 46), (22, 80), (14, 70))) + "</g>"),
+    # Roman History Reading Map: a temple front
+    "temple": _svg(f"<g fill='#fff' fill-opacity='.1' {_S}><path d='M10 32 L50 9 L90 32z'/><rect x='13' y='32' width='74' height='7' rx='1'/>"
+                   "<rect x='11' y='80' width='78' height='6' rx='1'/><rect x='6' y='86' width='88' height='6' rx='1'/></g>"
+                   "<g fill='#fff' fill-opacity='.26'>" + "".join(f"<rect x='{x}' y='41' width='8' height='37' rx='1.5'/>" for x in (19, 37, 55, 73)) + "</g>"
+                   "<circle cx='50' cy='23' r='3.2' fill='#fff' fill-opacity='.3'/>"),
     # literary collections: thread-bound books, one on another
     "bound": _svg(f"<g fill='#fff' fill-opacity='.08' {_S}><rect x='34' y='6' width='52' height='74' rx='2' transform='rotate(7 60 43)'/></g>"
                   f"<g fill='#fff' fill-opacity='.12' {_S}><rect x='18' y='16' width='52' height='76' rx='2'/></g>"
@@ -1199,11 +1220,12 @@ MOTIF = {
                  "<circle cx='14' cy='78' r='6'/><circle cx='40' cy='78' r='6'/><circle cx='60' cy='78' r='6'/><circle cx='86' cy='78' r='6'/></g>"),
     # Joseon codes: four codes as closed books, each laid on the one before (Gyeongguk daejeon at the bottom)
     "lineage": _svg(f"<g fill='#fff' fill-opacity='.09' {_S}><rect x='10' y='72' width='80' height='16' rx='2'/><rect x='17' y='56' width='70' height='16' rx='2'/><rect x='8' y='40' width='76' height='16' rx='2'/><rect x='20' y='24' width='64' height='16' rx='2'/></g><g fill='#fff' fill-opacity='.24'><rect x='19' y='77' width='13' height='6' rx='1'/><rect x='26' y='61' width='13' height='6' rx='1'/><rect x='17' y='45' width='13' height='6' rx='1'/><rect x='29' y='29' width='13' height='6' rx='1'/></g><g stroke='#fff' stroke-opacity='.2' stroke-width='1.4'><line x1='84' y1='75' x2='84' y2='85'/><line x1='81' y1='59' x2='81' y2='69'/><line x1='78' y1='43' x2='78' y2='53'/><line x1='78' y1='27' x2='78' y2='37'/></g>"),
-    # Intellectual Property in the Original: a written page with a hanging seal on a cord
-    "charter": _svg(f"<g fill='#fff' fill-opacity='.09' {_S}><rect x='14' y='8' width='58' height='70' rx='3'/></g>"
-                    "<g stroke='#fff' stroke-opacity='.24' stroke-width='2.2' stroke-linecap='round'>"
-                    + "".join(f"<line x1='22' y1='{y}' x2='{64 if i % 3 else 52}' y2='{y}'/>" for i, y in enumerate(range(20, 64, 8)))
-                    + f"</g><g fill='none' {_S}><path d='M60 78 C62 84 70 84 74 82'/></g><g fill='#fff' fill-opacity='.2' {_S}><circle cx='80' cy='84' r='9'/></g>"),
+    # Intellectual Property in the Original: a written page and a quill
+    "quill": _svg(f"<g fill='#fff' fill-opacity='.09' {_S}><rect x='12' y='14' width='52' height='74' rx='3'/></g>"
+                  "<g stroke='#fff' stroke-opacity='.24' stroke-width='2.2' stroke-linecap='round'>"
+                  + "".join(f"<line x1='20' y1='{y}' x2='{54 if i % 3 else 44}' y2='{y}'/>" for i, y in enumerate(range(26, 66, 8))) + "</g>"
+                  f"<g fill='#fff' fill-opacity='.2' {_S}><path d='M92 8 C74 12 60 26 54 46 L50 60 L62 54 C78 46 90 30 92 8z'/></g>"
+                  f"<g fill='none' {_S}><path d='M84 18 L42 78'/><path d='M40 80 q6 6 14 2'/></g>"),
     # Economic Classics in the Original: two curves crossing between a pair of axes
     "cross": _svg(f"<g fill='none' {_S}><path d='M14 10 V88 H94'/></g>"
                   "<g fill='none' stroke='#fff' stroke-opacity='.3' stroke-width='3' stroke-linecap='round'>"
@@ -1306,20 +1328,35 @@ def page(lang):
     T = TEXT[lang]
     nav = "".join(f"<a href='{h}'>{esc(l)}</a>" for h, l in T["nav"])
     projs = "\n".join(project(p, i + 1, lang) for i, p in enumerate(PROJECTS))
-    chips = "".join(f"<a class='chip' href='#{p['key']}' style='--c:var(--{p['color']})'><i></i>{esc(p[lang]['title'])}</a>" for p in PROJECTS)
-    def tile(p):
-        slot = SLOT[p["key"]]
-        size = slot[0]
+    pk = {p["key"]: p for p in PROJECTS}
+    assert sorted(k for f in FIELDS for k in f[3]) == sorted(pk), "every collection sits in exactly one field"
+    chips = "".join(f"<button type='button' class='chip' data-f='{fk}' aria-pressed='false' style='--c:var(--{pk[keys[0]]['color']})'><i></i>{esc(ko if lang == 'ko' else en)}"
+                    f"<span class='cn'>{len(keys)}</span></button>" for fk, ko, en, keys in FIELDS)
+    def tile(key, fk, cls):
+        p = pk[key]
         fact, label = p[lang]["facts"][0]
-        counter, noun = UNIT[lang][p["key"]]
+        counter, noun = UNIT[lang][key]
         cnt = f"<span class='u'>{esc(counter)}</span>" if counter else ""
         text = f"<span class='lab'>{esc(noun)} · </span>{esc(p[lang]['title'])}"
-        ncls = "n long" if size == "S" and len(fact) + len(counter) >= 5 else "n"  # a one-column tile holds about four characters at full size
-        return (f"<a class='sz-{size}' href='#{p['key']}' title='{esc(fact)} {esc(label)} · {esc(p[lang]['title'])}' "
-                f"style='grid-area:{slot};--c:var(--{p['color']});--motif:{MOTIF[KIND[p['key']]]}'><span class='{ncls}'>{esc(fact)}{cnt}</span><small>{text}</small></a>")
-    mosaic = "".join(tile(p) for p in PROJECTS)
+        width = sum(.3 if ch in ",." else .56 for ch in fact) + .62 * len(counter)   # of the number with its counter, in em
+        if "w3" not in cls and cls != "sz-F" and width > 2.9:   # more than a one-column tile holds at full size
+            cls = (cls + " long").strip()
+        return (f"<a{' class=' + repr(cls) if cls else ''} data-f='{fk}' href='#{key}' title='{esc(fact)} {esc(label)} · {esc(p[lang]['title'])}' "
+                f"style='--c:var(--{p['color']});--motif:{MOTIF[KIND[key]]}'><span class='n'>{esc(fact)}{cnt}</span><small>{text}</small></a>")
+    field_of = {k: fk for fk, _ko, _en, keys in FIELDS for k in keys}
+    rows = ["".join(tile(k, field_of[k], "sz-F") for k in FEATURED)]
+    for fk, _ko, _en, keys in FIELDS:
+        rest = [k for k in keys if k not in FEATURED]
+        left = 0   # cells still free in the current row of three
+        for k in rest:
+            need = 2 if k in WIDE else 1
+            assert need <= (left or 3), f"{k} would leave a gap in the {fk} rows"
+            left = (left or 3) - need
+        assert left == 0, f"the {fk} tiles do not fill whole rows"
+        # w3: two of three columns. w2: both columns of the narrow-screen layout, for the first tile of an odd count.
+        rows.append("".join(tile(k, fk, " ".join(c for c, on in (("w3", k in WIDE), ("w2", i == 0 and len(rest) % 2)) if on)) for i, k in enumerate(rest)))
+    mosaic = "<i class='brk'></i>".join(rows)
     site = {p["key"]: p["site"] for p in PROJECTS}
-    pk = {p["key"]: p for p in PROJECTS}
     def fmt(d):
         y, m, dd = (int(x) for x in d.split("-"))
         return f"{y}. {m}." if lang == "ko" else f"{MONTHS[m - 1]} {y}"   # month only on screen; the full date stays in datetime
@@ -1347,9 +1384,9 @@ def page(lang):
 <div class="right"><button class="theme" aria-label="{esc(T['theme']['auto'])}">◑</button><a class="lang" href="{ll[0]}" aria-label="{ll[1]}"><span class="lf">{ll[1]}</span><span class="ls" aria-hidden="true">{'EN' if lang == 'ko' else 'KO'}</span></a></div></header>
 <main>
 <div class="hero"><div><div class="who">{esc(T['lab'])}</div><h1>{esc(T['hero'])}</h1><p class="lead">{esc(T['hero_lead'])}</p>
-<div class="ask"><p class="h">{esc(T['ask_h'])}</p><ol>{asks}</ol><button type="button" class="more" hidden>{esc(T['ask_more'])}</button></div>
-<div class="cta">{chips}</div></div>
-<div class="mosaic" aria-hidden="true">{mosaic}</div></div>
+<p class="cta-h">{FIELD_H[lang]}</p><div class="cta">{chips}</div>
+<div class="ask"><p class="h">{esc(T['ask_h'])}</p><ol>{asks}</ol><button type="button" class="more" hidden>{esc(T['ask_more'])}</button></div></div>
+<div class="mosaic">{mosaic}</div></div>
 <div class="sec" id="new"><div class="sec-head"><span class="no">01</span><h2>{esc(T['new_h'])}</h2><p>{esc(T['new_sub'])}</p></div>
 <ul class="changes">{changes}</ul></div>
 <div class="sec" id="projects"><div class="sec-head"><span class="no">02</span><h2>{esc(T['projects_h'])}</h2><p>{esc(T['projects_sub'])}</p></div>
@@ -1362,6 +1399,7 @@ def page(lang):
 </main>
 <footer><div class="dots">{dots}</div><br>{esc(T['foot'])} · <a href="{GH}">GitHub</a></footer>
 <script>{ASK_JS}</script>
+<script>{FIELD_JS}</script>
 <script>var THEME_LABELS={json.dumps(T['theme'], ensure_ascii=False)};{TOGGLE_JS}</script>
 </body></html>
 """
