@@ -746,7 +746,7 @@ STATUS = dict(
     ko={"llh": "대외판 1.1–1.2 · 책마다 독립 AI 검토", "aih": "한국어판 1.0–2.1.1 · 원문 대조 여러 차례",
         "ahp": "판 1.1.10 · 논문 선정 기준을 목록보다 먼저 등록", "eco": "판 1.0.4 · 원자료만 받은 독립 검토",
         "sto": "판 1.0.1 · 독립 재계산과 원문 대조", "ipo": "판 1.1.1 · 원자료만 받은 검토자가 다시 대조",
-        "cmm": "판 1.25.1 · 엮은이가 원자료와 대조, 서울시향 작곡가 귀속은 블라인드 교차 검증 세 차례",
+        "cmm": "판 1.25.2 · 엮은이가 원자료와 대조, 서울시향 작곡가 귀속은 블라인드 교차 검증 세 차례",
         "cdl": "탐색판 0.2.1 · 관계마다 출처, 독립 검증은 아직", "iln": "탐색판 0.2.2 · 독립 검증 거침",
         "kmc": "판 0.2.1 · 1위 목록은 당대 자료와 대조한 행에만 1차 출처", "ans": "판 1.0.2 · 등급 기준 전부 공개",
         "pcm": "판 1.3.9 · 1969–2022년 권고값 전부를 원 논문·NIST 별도 조판본과 대조", "ppm": "판 1.1.5 · 독립 검증 반영",
@@ -761,7 +761,7 @@ STATUS = dict(
     en={"llh": "Public editions 1.1–1.2 · independent AI review for each book", "aih": "Korean editions 1.0–2.1.1 by book · several rounds of checking against sources",
         "ahp": "Edition 1.1.10 · selection rules registered before the list", "eco": "Edition 1.0.4 · independent review from the sources only",
         "sto": "Edition 1.0.1 · independent recomputation and checks against the text", "ipo": "Edition 1.1.1 · checked again by a reviewer given only the sources",
-        "cmm": "Edition 1.25.1 · checked by the editor against sources; Seoul Philharmonic composer attributions blind-checked three times",
+        "cmm": "Edition 1.25.2 · checked by the editor against sources; Seoul Philharmonic composer attributions blind-checked three times",
         "cdl": "Exploratory edition 0.2.1 · a source for every relation; independent check not yet done", "iln": "Exploratory edition 0.2.2 · checked independently",
         "kmc": "Edition 0.2.1 · primary sources only on No. 1 rows checked against period records", "ans": "Edition 1.0.2 · grading criteria published in full",
         "pcm": "Edition 1.3.9 · every 1969–2022 recommended value checked against the original papers or separately typeset NIST tables", "ppm": "Edition 1.1.5 · independent check incorporated",
@@ -1011,7 +1011,7 @@ h2{font-family:var(--display);font-weight:600;font-size:1.45rem;line-height:1.3;
 .sec{margin-top:3.4rem}.sec-head{display:flex;align-items:baseline;gap:1rem;padding-bottom:.6rem;margin-bottom:1.3rem;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .sec-head .no{font-family:var(--display);font-size:.9rem;color:var(--fg3);letter-spacing:.12em}
 .sec-head p{margin:0;color:var(--fg2);font-size:.92rem;margin-left:auto}
-.hero{padding:2.2rem 0 2.4rem;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:2.5rem;align-items:center}
+.hero{padding:2.2rem 0 2.4rem;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:2.5rem;align-items:start}
 .hero .who{color:var(--fg3);font-size:.86rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.3rem}
 .lead{word-break:keep-all;color:var(--fg2);font-size:1.1rem;max-width:62ch;margin:0}
 .hero .lead{font-size:1.14rem}
@@ -1105,7 +1105,7 @@ main{padding:1.3rem 1rem 3rem}.hero{padding:1rem 0 1.6rem;grid-template-columns:
 
 # Field buttons: pressing one brings that field's tiles to the top and dims the rest; pressing it again clears it.
 # The tile area keeps the height it had, so the text beside it does not move. ?f=music opens with one pressed.
-FIELD_JS = """(function(){var m=document.querySelector(".mosaic"),bs=[].slice.call(document.querySelectorAll(".cta .chip")),ts=[].slice.call(m.querySelectorAll("a"));function hold(){m.classList.remove("filt");m.style.minHeight="";var h=m.offsetHeight;m.classList.add("filt");m.style.minHeight=h+"px"}function set(f){if(f){hold()}else{m.classList.remove("filt");m.style.minHeight=""}bs.forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-f")===f))});ts.forEach(function(t){t.classList.toggle("off",!!f&&t.getAttribute("data-f")!==f)})}bs.forEach(function(b){b.addEventListener("click",function(){set(b.getAttribute("aria-pressed")==="true"?"":b.getAttribute("data-f"))})});var w=window.innerWidth;window.addEventListener("resize",function(){if(window.innerWidth!==w){w=window.innerWidth;if(m.classList.contains("filt"))hold()}});var f=new URLSearchParams(location.search).get("f");if(bs.some(function(b){return b.getAttribute("data-f")===f}))set(f)})();"""
+FIELD_JS = """(function(){var m=document.querySelector(".mosaic"),bs=[].slice.call(document.querySelectorAll(".cta .chip")),ts=[].slice.call(m.querySelectorAll("a"));function hold(){m.classList.remove("filt");m.style.minHeight="";var h=m.offsetHeight;m.classList.add("filt");m.style.minHeight=h+"px"}function up(){var h=document.querySelector("header"),t=m.getBoundingClientRect().top-(h?h.offsetHeight:0)-12;if(t<0)window.scrollBy({top:t,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}function set(f,u){if(f){hold();if(u)up()}else{m.classList.remove("filt");m.style.minHeight=""}bs.forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-f")===f))});ts.forEach(function(t){t.classList.toggle("off",!!f&&t.getAttribute("data-f")!==f)})}bs.forEach(function(b){b.addEventListener("click",function(){set(b.getAttribute("aria-pressed")==="true"?"":b.getAttribute("data-f"),1)})});var w=window.innerWidth;window.addEventListener("resize",function(){if(window.innerWidth!==w){w=window.innerWidth;if(m.classList.contains("filt"))hold()}});var f=new URLSearchParams(location.search).get("f");if(bs.some(function(b){return b.getAttribute("data-f")===f}))set(f)})();"""
 THEME_JS = """(function(){var q=new URLSearchParams(location.search).get("theme");if(q==="light"||q==="dark"){localStorage.setItem("hub-theme",q)}else if(q==="auto"){localStorage.removeItem("hub-theme")}var v=localStorage.getItem("hub-theme");if(v)document.documentElement.setAttribute("data-theme",v)})();"""
 TOGGLE_JS = """(function(){var b=document.querySelector(".theme");function cur(){return localStorage.getItem("hub-theme")||"auto"}function show(){b.textContent={auto:"\\u25d1",light:"\\u2600",dark:"\\u263e"}[cur()];var t=THEME_LABELS[cur()];b.title=t;b.setAttribute("aria-label",t)}b.addEventListener("click",function(){var n={auto:"light",light:"dark",dark:"auto"}[cur()];if(n==="auto"){localStorage.removeItem("hub-theme");document.documentElement.removeAttribute("data-theme")}else{localStorage.setItem("hub-theme",n);document.documentElement.setAttribute("data-theme",n)}show()});show()})();"""
 
