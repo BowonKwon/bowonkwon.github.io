@@ -1344,7 +1344,7 @@ def page(lang):
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600&display=swap" rel="stylesheet">
 <style>{CSS}</style></head><body>
 <header><a class="brand" href="#"><i></i>{esc(T['name'])}</a><nav>{nav}</nav>
-<div class="right"><a class="lang" href="{ll[0]}" aria-label="{ll[1]}"><span class="lf">{ll[1]}</span><span class="ls" aria-hidden="true">{'EN' if lang == 'ko' else 'KO'}</span></a><button class="theme" aria-label="{esc(T['theme']['auto'])}">◑</button></div></header>
+<div class="right"><button class="theme" aria-label="{esc(T['theme']['auto'])}">◑</button><a class="lang" href="{ll[0]}" aria-label="{ll[1]}"><span class="lf">{ll[1]}</span><span class="ls" aria-hidden="true">{'EN' if lang == 'ko' else 'KO'}</span></a></div></header>
 <main>
 <div class="hero"><div><div class="who">{esc(T['lab'])}</div><h1>{esc(T['hero'])}</h1><p class="lead">{esc(T['hero_lead'])}</p>
 <div class="ask"><p class="h">{esc(T['ask_h'])}</p><ol>{asks}</ol><button type="button" class="more" hidden>{esc(T['ask_more'])}</button></div>
