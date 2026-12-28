@@ -785,7 +785,7 @@ STATUS = dict(
         "usm": "판 0.1.1 · 작성에 쓰지 않은 AI의 검토 일곱 차례 반영, 장 배치의 절반 남짓은 추정",
         "dtl": "판 0.1 · 원자료만 받은 블라인드 검토 여러 차례 반영, 일부 논문은 초록 등으로만 확인",
         "rrm": "판 0.3 · 작성에 쓰지 않은 AI의 검토 열네 차례 반영, 일부 장 배치는 추정",
-        "ccl": "판 0.1 · 원자료만 받은 블라인드 검토 반영(원문과 연결 세 차례, 면 문장 두 차례)"},
+        "ccl": "판 0.1.1 · 원자료만 받은 블라인드 검토 반영(원문과 연결 세 차례, 면 문장 두 차례, 말풀이 두 차례)"},
     en={"llh": "Public editions 1.0–1.2 · independent AI review for each book", "aih": "Korean editions 1.0–2.1.1 by book · several rounds of checking against sources",
         "ahp": "Edition 1.1.10 · selection rules registered before the list", "eco": "Edition 1.0.5 · independent review from the sources only",
         "sto": "Edition 1.0.2 · independent recomputation and checks against the text", "ipo": "Edition 1.1.3 · checked again by a reviewer given only the sources", "fed": "Edition 1.0 · text transcribed from images of the 1788 pages",
@@ -800,7 +800,7 @@ STATUS = dict(
         "usm": "Edition 0.1.1 · seven rounds of review by a separate AI incorporated; just over half the placements are estimates",
         "dtl": "Edition 0.1 · several rounds of blind review from the sources only incorporated; some papers checked only through abstracts or quotations",
         "rrm": "Edition 0.3 · fourteen rounds of review by a separate AI incorporated; some chapter placements are estimates",
-        "ccl": "Edition 0.1 · blind review from the sources only incorporated: three rounds on the texts and links, two on the page text"},
+        "ccl": "Edition 0.1.1 · blind review from the sources only incorporated: three rounds on the texts and links, two on the page text, two on the glossary"},
 )
 assert sorted(STATUS["ko"]) == sorted(STATUS["en"]) == sorted(p["key"] for p in PROJECTS)
 
@@ -873,6 +873,7 @@ ASK = dict(
         ("멀리 떨어진 사람끼리 맺는 계약은 승낙을 보낸 때 성립할까, 받은 때 성립할까?", "조문 하나의 족보 · 제531조", "ccl", "ko/531.html"),
         ("민법 조문 스무 개에서, 1957년 국회 심의록이 가장 많이 든 외국의 법은 어느 나라 것일까?", "조문 하나의 족보 · 스무 조문을 한눈에", "ccl", "ko/index.html#overview"),
         ("물건의 흠을 부주의로 모르고 산 사람을 뺀다는 말은 한국 민법 580조에 언제 들어갔을까?", "조문 하나의 족보 · 제580조", "ccl", "ko/580.html"),
+        ("소작인의 노예들이 농가를 태웠을 때, 로마의 소작인은 그 노예를 넘겨줄 수 있었을까?", "조문 하나의 족보 · 제756조", "ccl", "ko/756.html"),
         ("1925년에 나온 『위대한 개츠비』의 이야기는 어느 해 여름에 벌어질까?", "미국사 읽기 지도 · 1921–1924", "usm", "?lang=ko#F7"),
         ("프랭클린은 자서전 1부를 1771년에 썼다. 2부를 쓴 것은 몇 년일까?", "미국사 읽기 지도 · 1783–1786", "usm", "?lang=ko#B1"),
         ("1787년 필라델피아 헌법제정회의 무렵을 읽을 때 펼쳐 볼 책과 기록에는 어떤 것들이 있을까?", "미국사 읽기 지도 · 1787년 5–9월", "usm", "?lang=ko#B3"),
@@ -923,6 +924,7 @@ ASK = dict(
         ("When two people far apart make a contract, is it formed when the acceptance is sent or when it arrives?", "Lineage of a Civil Code Article · Article 531", "ccl", "en/531.html"),
         ("For twenty articles of the Korean Civil Code, which foreign code did the National Assembly's 1957 record cite most often?", "Lineage of a Civil Code Article · the twenty articles at a glance", "ccl", "en/index.html#overview"),
         ("When were buyers who missed a defect through negligence excluded in Article 580 of the Korean Civil Code?", "Lineage of a Civil Code Article · Article 580", "ccl", "en/580.html"),
+        ("When a tenant farmer's slaves burned down the farmhouse, could the Roman tenant hand the slaves over?", "Lineage of a Civil Code Article · Article 756", "ccl", "en/756.html"),
         ("The Great Gatsby came out in 1925. In the summer of which year is it set?", "American History Reading Map · 1921–1924", "usm", "?lang=en#F7"),
         ("Franklin wrote Part One of his Autobiography in 1771. In what year did he write Part Two?", "American History Reading Map · 1783–1786", "usm", "?lang=en#B1"),
         ("Which books and records can you open for the summer of the 1787 Philadelphia Convention?", "American History Reading Map · May–Sept 1787", "usm", "?lang=en#B3"),
@@ -953,16 +955,16 @@ MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 # Keep four lines per language: drop the oldest when a new one is added.
 CHANGES = dict(
     ko=[
+        ("2026-12-28", "ccl", "판 0.1.1 — 말풀이를 117개로 넓히고, 조문 면마다 그 면에 나오는 법률 용어와 한자 약호의 풀이를 둠"),
         ("2026-12-28", "jcl", "판 1.2.0 — 『경국대전』이 1485년에 시행되기까지의 편찬 경과를 실록 기사로 따라간 절을 1장에 더함"),
         ("2026-12-28", "llh", "폴란드어판 첫 공개 — 폴란드 법령의 조문과 판결로 읽는 스무 장, 표제어 400개"),
         ("2026-12-27", "fed", "첫 공개 — 1788년 McLean판 『페더럴리스트』 85편의 원문·직역·해설과 강의안 30강"),
-        ("2026-12-27", "rrm", "판 0.3 — 헤로데 시대를 다룬 요세푸스의 두 책과 필론 『플라쿠스 반박』을 더하고, 카시우스 디오의 권·장 범위를 바로잡음"),
     ],
     en=[
+        ("2026-12-28", "ccl", "Edition 0.1.1: the glossary grows to 117 entries, and each article page now explains the legal terms and abbreviations it uses"),
         ("2026-12-28", "jcl", "Edition 1.2.0: Chapter 1 now follows the compilation of the Gyeongguk daejeon, up to its taking effect in 1485, through the Veritable Records"),
         ("2026-12-28", "llh", "First release of the Polish handbook: twenty chapters and 400 headwords, read through Polish statutes and judgments"),
         ("2026-12-27", "fed", "First release: the eighty-five Federalist papers in the 1788 McLean text, with six appendices in English"),
-        ("2026-12-27", "rrm", "Edition 0.3 adds Josephus' two works on the age of Herod and Philo's Against Flaccus, and corrects the book and chapter ranges for Cassius Dio"),
     ],
 )
 
