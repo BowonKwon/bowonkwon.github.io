@@ -781,7 +781,7 @@ STATUS = dict(
         "bph": "판 1.0.7 · 독립 재계수와 맞대 봄", "skm": "판 1.2.15 · 블라인드 검증 세 차례 반영",
         "mjm": "판 1.0.10 · 파싱·연결 정밀도를 표본으로 잼", "jcl": "판 1.2.0 · 다른 검토자가 같은 원천에서 다시 셈",
         "cmh": "판 0.1.2 · 원자료만 받은 블라인드 검토 반영",
-        "lhe": "판 1.0 · 원자료만 받은 블라인드 검토 여러 차례 반영",
+        "lhe": "판 1.0.1 · 원자료만 받은 블라인드 검토 여러 차례 반영",
         "usm": "판 0.1.1 · 작성에 쓰지 않은 AI의 검토 일곱 차례 반영, 장 배치의 절반 남짓은 추정",
         "dtl": "판 0.1 · 원자료만 받은 블라인드 검토 여러 차례 반영, 일부 논문은 초록 등으로만 확인",
         "rrm": "판 0.3 · 작성에 쓰지 않은 AI의 검토 열네 차례 반영, 일부 장 배치는 추정",
@@ -796,7 +796,7 @@ STATUS = dict(
         "bph": "Edition 1.0.7 · set against an independent recount", "skm": "Edition 1.2.15 · three rounds of blind checking incorporated",
         "mjm": "Edition 1.0.10 · parsing and linkage precision measured on samples", "jcl": "Edition 1.2.0 · recounted from the same source by a separate reviewer",
         "cmh": "Edition 0.1.2 · blind review from the sources only incorporated",
-        "lhe": "Edition 1.0 · several rounds of blind review from the sources only incorporated",
+        "lhe": "Edition 1.0.1 · several rounds of blind review from the sources only incorporated",
         "usm": "Edition 0.1.1 · seven rounds of review by a separate AI incorporated; just over half the placements are estimates",
         "dtl": "Edition 0.1 · several rounds of blind review from the sources only incorporated; some papers checked only through abstracts or quotations",
         "rrm": "Edition 0.3 · fourteen rounds of review by a separate AI incorporated; some chapter placements are estimates",
@@ -869,7 +869,7 @@ ASK = dict(
         ("합성 알리자린이 나온 뒤인 1881년, 그것으로 하는 염색은 천연 꼭두서니와 견주어 얼마나 쌌을까?", "색의 물질사 · 합성 알리자린", "cmh", "ko/red.html#alizarin"),
         ("법경제학 연표에서 가장 이른 줄은 몇 년에 나온 누구의 글일까?", "법경제학의 역사 · 연표", "lhe", "ko/timeline.html"),
         ("「코즈 정리」라는 이름은 누구의 몇 년 교과서에서 붙었다고 할까?", "법경제학의 역사 · 코즈 정리", "lhe", "ko/coase-theorem.html"),
-        ("1969~2025년 노벨경제학상 수상자는 모두 몇 명일까?", "법경제학의 역사 · 노벨경제학상", "lhe", "ko/nobel.html"),
+        ("미국 연방 판사를 위한 경제학 강좌를 처음 조직한 사람은 누구이고, 몇 년에 열었을까?", "법경제학의 역사 · 판사 교육과 판결", "lhe", "ko/judicial-education.html"),
         ("멀리 떨어진 사람끼리 맺는 계약은 승낙을 보낸 때 성립할까, 받은 때 성립할까?", "조문 하나의 족보 · 제531조", "ccl", "ko/531.html"),
         ("민법 조문 스무 개에서, 1957년 국회 심의록이 가장 많이 든 외국의 법은 어느 나라 것일까?", "조문 하나의 족보 · 스무 조문을 한눈에", "ccl", "ko/index.html#overview"),
         ("물건의 흠을 부주의로 모르고 산 사람을 뺀다는 말은 한국 민법 580조에 언제 들어갔을까?", "조문 하나의 족보 · 제580조", "ccl", "ko/580.html"),
@@ -920,7 +920,7 @@ ASK = dict(
         ("In 1881, after synthetic alizarin arrived, how much cheaper was dyeing with it than with natural madder?", "The Material History of Color · synthetic alizarin", "cmh", "en/red.html#alizarin"),
         ("What is the earliest item on the law-and-economics timeline, and who wrote it?", "A History of Law and Economics · timeline", "lhe", "en/timeline.html"),
         ("In whose textbook, and in what year, did the 'Coase theorem' get its name, according to one study?", "A History of Law and Economics · Coase theorem", "lhe", "en/coase-theorem.html"),
-        ("How many people won the Nobel Prize in economics from 1969 to 2025?", "A History of Law and Economics · the prize in economics", "lhe", "en/nobel.html"),
+        ("Who organized the economics course for U.S. federal judges, and in what year did it begin?", "A History of Law and Economics · judicial education", "lhe", "en/judicial-education.html"),
         ("When two people far apart make a contract, is it formed when the acceptance is sent or when it arrives?", "Lineage of a Civil Code Article · Article 531", "ccl", "en/531.html"),
         ("For twenty articles of the Korean Civil Code, which foreign code did the National Assembly's 1957 record cite most often?", "Lineage of a Civil Code Article · the twenty articles at a glance", "ccl", "en/index.html#overview"),
         ("When were buyers who missed a defect through negligence excluded in Article 580 of the Korean Civil Code?", "Lineage of a Civil Code Article · Article 580", "ccl", "en/580.html"),
@@ -955,16 +955,16 @@ MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 # Keep four lines per language: drop the oldest when a new one is added.
 CHANGES = dict(
     ko=[
+        ("2026-12-28", "lhe", "판 1.0.1 — 판사 교육 면의 요약과 용어 풀이, 면 이름을 다듬음(자료와 센 값은 그대로)"),
         ("2026-12-28", "ccl", "판 0.1.1 — 말풀이를 117개로 넓히고, 조문 면마다 그 면에 나오는 법률 용어와 한자 약호의 풀이를 둠"),
         ("2026-12-28", "jcl", "판 1.2.0 — 『경국대전』이 1485년에 시행되기까지의 편찬 경과를 실록 기사로 따라간 절을 1장에 더함"),
         ("2026-12-28", "llh", "폴란드어판 첫 공개 — 폴란드 법령의 조문과 판결로 읽는 스무 장, 표제어 400개"),
-        ("2026-12-27", "fed", "첫 공개 — 1788년 McLean판 『페더럴리스트』 85편의 원문·직역·해설과 강의안 30강"),
     ],
     en=[
+        ("2026-12-28", "lhe", "Edition 1.0.1: clearer wording in the judicial education summary, the explanations of terms and the page names; data and counts unchanged"),
         ("2026-12-28", "ccl", "Edition 0.1.1: the glossary grows to 117 entries, and each article page now explains the legal terms and abbreviations it uses"),
         ("2026-12-28", "jcl", "Edition 1.2.0: Chapter 1 now follows the compilation of the Gyeongguk daejeon, up to its taking effect in 1485, through the Veritable Records"),
         ("2026-12-28", "llh", "First release of the Polish handbook: twenty chapters and 400 headwords, read through Polish statutes and judgments"),
-        ("2026-12-27", "fed", "First release: the eighty-five Federalist papers in the 1788 McLean text, with six appendices in English"),
     ],
 )
 
