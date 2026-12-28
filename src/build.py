@@ -6,7 +6,7 @@ from pathlib import Path
 import datetime as dt
 import json
 import re
-from urllib.parse import quote
+from urllib.parse import quote, urljoin
 
 ROOT = Path(__file__).resolve().parent.parent
 TODAY = dt.date.today().isoformat()
@@ -44,7 +44,7 @@ PROJECTS = [
         ko=dict(
             # 순서(소유자 2026-11-11, 두 칸씩 한 줄): 영·일 / 독·프 / 중·베 / 스·포 / 이·라 / 러·튀 / 네·스웨 / 인(2026-11-18 소유자 — 맨 끝) — 새 언어판은 이 자리에 끼운다(en 목록도 같게)
             tag="법률 외국어", title="법률 외국어 자습서", en_title="Legal Language Handbooks",
-            lead="한국 법률가가 외국 법령·판결·원전을 원문으로 읽고 외국 법률가와 말할 수 있게 하려고 엮은 자습서. 열다섯 개 언어, 각각 화면본·PDF·Anki 덱.",
+            lead="한국 법률가가 외국 법령·판결·원전을 원문으로 읽고 외국 법률가와 말할 수 있게 하려고 엮은 자습서. 열여섯 개 언어, 각각 화면본·PDF·Anki 덱.",
             items=[
                 ("Objection!", "법률 영어 첫걸음", "objection/"),
                 ("異議あり", "조문과 판례로 배우는 일본어", "igiari/"),
@@ -61,14 +61,15 @@ PROJECTS = [
                 ("Recht doende", "조문으로 읽는 법률 네덜란드어", "https://bowonkwon.github.io/recht-doende/"),
                 ("Domslut", "조문으로 읽는 법률 스웨덴어", "https://bowonkwon.github.io/domslut/"),
                 ("Mengadili", "조문으로 읽는 법률 인도네시아어", "https://bowonkwon.github.io/mengadili/"),
+                ("Sąd zważył, co następuje", "조문으로 읽는 법률 폴란드어", "https://bowonkwon.github.io/sad-zwazyl/"),
             ],
             extra=[("곁가지 연구", "세종의 글자로 보는 외래어 표기", "훈민정음의 글자로 외국어 소리를 적는 보조 표기와 그 근거(스페인어·러시아어·중국어)", "sejong/"),
                    ("곁가지 연구", "한글로 적으면 무엇이 남고 무엇이 빠지나", "그 표기 규약으로 적을 때 소리가 합쳐지는 자리와 글자가 없는 자리를 3,886개 언어 단위마다 센 형식 조건표(탐색판 1)", "https://bowonkwon.github.io/Hangul-Notation-Conditions/")],
-            facts=[("15", "언어판"), ("1.1–1.2", "대외판"), ("3", "꼴 — 화면본·PDF·Anki")],
+            facts=[("16", "언어판"), ("1.0–1.2", "대외판"), ("3", "꼴 — 화면본·PDF·Anki")],
         ),
         en=dict(
             tag="Legal languages", title="Legal Language Handbooks", en_title="",
-            lead="Self-study handbooks for Korean lawyers who want to read statutes, judgments and classic texts in the original. Fifteen languages, each as a web edition, a PDF and an Anki deck.",
+            lead="Self-study handbooks for Korean lawyers who want to read statutes, judgments and classic texts in the original. Sixteen languages, each as a web edition, a PDF and an Anki deck.",
             items=[
                 ("Objection!", "First steps in legal English", "objection/"),
                 ("異議あり", "Japanese through statutes and case law", "igiari/"),
@@ -85,10 +86,11 @@ PROJECTS = [
                 ("Recht doende", "Legal Dutch through the statutes", "https://bowonkwon.github.io/recht-doende/"),
                 ("Domslut", "Legal Swedish through the statutes", "https://bowonkwon.github.io/domslut/"),
                 ("Mengadili", "Legal Indonesian through the statutes", "https://bowonkwon.github.io/mengadili/"),
+                ("Sąd zważył, co następuje", "Legal Polish through the statutes", "https://bowonkwon.github.io/sad-zwazyl/"),
             ],
             extra=[("Side study", "Foreign sounds in Sejong's letters", "An auxiliary transcription of foreign sounds using the letters of Hunminjeongeum, with its evidence (Spanish, Russian, Chinese)", "sejong/"),
                    ("Side study", "What Hangul writes and what it misses", "A formal-condition table that counts, for 3,886 language units, where sounds merge and where there is no letter under that notation (exploratory edition 1)", "https://bowonkwon.github.io/Hangul-Notation-Conditions/en/")],
-            facts=[("15", "languages"), ("1.1–1.2", "public editions"), ("3", "formats — web, PDF, Anki")],
+            facts=[("16", "languages"), ("1.0–1.2", "public editions"), ("3", "formats — web, PDF, Anki")],
         ),
     ),
     dict(
@@ -769,7 +771,7 @@ PROJECTS = [
 # Edition and how far it was checked, one line per card, in the site's own terms
 # (footer edition; verification wording from each site's method/limits page or README, 2026-12-14).
 STATUS = dict(
-    ko={"llh": "대외판 1.1–1.2 · 책마다 독립 AI 검토", "aih": "한국어판 1.0–2.1.1 · 원문 대조 여러 차례",
+    ko={"llh": "대외판 1.0–1.2 · 책마다 독립 AI 검토", "aih": "한국어판 1.0–2.1.1 · 원문 대조 여러 차례",
         "ahp": "판 1.1.10 · 논문 선정 기준을 목록보다 먼저 등록", "eco": "판 1.0.5 · 원자료만 받은 독립 검토",
         "sto": "판 1.0.2 · 독립 재계산과 원문 대조", "ipo": "판 1.1.3 · 원자료만 받은 검토자가 다시 대조", "fed": "판 1.0 · 원문은 판면 그림에서 세운 전사본",
         "cmm": "판 1.25.2 · 엮은이가 원자료와 대조, 서울시향 작곡가 귀속은 블라인드 교차 검증 세 차례",
@@ -784,7 +786,7 @@ STATUS = dict(
         "dtl": "판 0.1 · 원자료만 받은 블라인드 검토 여러 차례 반영, 일부 논문은 초록 등으로만 확인",
         "rrm": "판 0.3 · 작성에 쓰지 않은 AI의 검토 열네 차례 반영, 일부 장 배치는 추정",
         "ccl": "판 0.1 · 원자료만 받은 블라인드 검토 반영(원문과 연결 세 차례, 면 문장 두 차례)"},
-    en={"llh": "Public editions 1.1–1.2 · independent AI review for each book", "aih": "Korean editions 1.0–2.1.1 by book · several rounds of checking against sources",
+    en={"llh": "Public editions 1.0–1.2 · independent AI review for each book", "aih": "Korean editions 1.0–2.1.1 by book · several rounds of checking against sources",
         "ahp": "Edition 1.1.10 · selection rules registered before the list", "eco": "Edition 1.0.5 · independent review from the sources only",
         "sto": "Edition 1.0.2 · independent recomputation and checks against the text", "ipo": "Edition 1.1.3 · checked again by a reviewer given only the sources", "fed": "Edition 1.0 · text transcribed from images of the 1788 pages",
         "cmm": "Edition 1.25.2 · checked by the editor against sources; Seoul Philharmonic composer attributions blind-checked three times",
@@ -880,6 +882,8 @@ ASK = dict(
         ("페름기 말 대멸종을 사이에 두고, 화석 기록으로 센 바다 동물의 속은 몇 개에서 몇 개로 줄었을까?", "시간의 사다리 · 4장 동물의 시대", "dtl", "ch4.html"),
         ("사람과 침팬지의 계통은 언제 갈라졌을까? 세 연구는 저마다 뭐라고 할까?", "시간의 사다리 · 6장 사람족과 사람", "dtl", "ch6.html"),
         ("유스티니아누스의 『법학제요』는 정의를 무엇이라고 풀이하는 문장으로 시작할까?", "법률 외국어 자습서 · 라틴어 18장", "llh", "suum-cuique/#ch18"),
+        ("폴란드 판결문이 사실인정에서 법의 판단으로 넘어갈 때 쓰는 문장 가운데, 폴란드어 자습서의 제목이 된 것은 무엇일까?", "법률 외국어 자습서 · 폴란드어 16장", "llh", "../sad-zwazyl/#ch16"),
+        ("1933년 폴란드의 채무법전을 만든 것은 의회였을까, 대통령이었을까?", "법률 외국어 자습서 · 폴란드어 18장", "llh", "../sad-zwazyl/#ch18"),
         ("동물 연구 보도 문장 37개 가운데 논문이 보인 범위 안에 머문 것은 몇 개일까?", "동물의 신호, 어디까지 알았나 · 보도와 논문, 나란히", "ans", "press.html?lang=ko"),
         ("불량을 하나도 못 잡는 모델의 정확도가 95%일 수 있을까?", "법률가를 위한 딥러닝 구현 자습서 · 정확도의 한계", "aih", "deep-learning-implementation/#c6-68-정확도의-한계"),
         ("AI가 색칠해 보여 준 문장이 정말 판단의 이유일까?", "법률가를 위한 딥러닝 구현 자습서 · 어텐션 가중치", "aih", "deep-learning-implementation/#c9-심화-915-어텐션-가중치는-판단-근거가-아니다"),
@@ -927,6 +931,8 @@ ASK = dict(
         ("Across the end-Permian extinction, from how many to how many did the marine animal genera counted from the fossil record fall?", "Deep Time Ladder · chapter 4, the age of animals", "dtl", "en/ch4.html"),
         ("When did the human and chimpanzee lines split? What does each of three studies say?", "Deep Time Ladder · chapter 6, hominins and humans", "dtl", "en/ch6.html"),
         ("Justinian's Institutes opens with a sentence defining justice. What does it say justice is?", "Legal Language Handbooks · Latin, ch. 18 (in Korean)", "llh", "suum-cuique/#ch18"),
+        ("Which sentence, used in Polish judgments to move from the findings of fact to the legal assessment, became the title of the Polish handbook?", "Legal Language Handbooks · Polish, ch. 16 (in Korean)", "llh", "../sad-zwazyl/#ch16"),
+        ("Was Poland's 1933 Code of Obligations made by parliament or by the president?", "Legal Language Handbooks · Polish, ch. 18 (in Korean)", "llh", "../sad-zwazyl/#ch18"),
         ("Of 37 sentences from coverage of animal research, how many stay within what the papers showed?", "Animal Signals · press and papers, side by side", "ans", "press.html?lang=en"),
         ("Can a model that catches none of the defects still be 95% accurate?", "Implementing Deep Learning · the limits of accuracy", "aih", "deep-learning-implementation/en/#c6-68-the-limits-of-accuracy"),
         ("When an AI highlights a sentence, is that sentence really the reason for its answer?", "Implementing Deep Learning · attention weights", "aih", "deep-learning-implementation/en/#c9-advanced-915-attention-weights-are-not-the-grounds-of-a-decision"),
@@ -945,16 +951,16 @@ MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 # Keep four lines per language: drop the oldest when a new one is added.
 CHANGES = dict(
     ko=[
+        ("2026-12-28", "llh", "폴란드어판 첫 공개 — 폴란드 법령의 조문과 판결로 읽는 스무 장, 표제어 400개"),
         ("2026-12-27", "fed", "첫 공개 — 1788년 McLean판 『페더럴리스트』 85편의 원문·직역·해설과 강의안 30강"),
         ("2026-12-27", "rrm", "판 0.3 — 헤로데 시대를 다룬 요세푸스의 두 책과 필론 『플라쿠스 반박』을 더하고, 카시우스 디오의 권·장 범위를 바로잡음"),
         ("2026-12-26", "cmm", "판 1.25 — 작곡가 순위 목록 아홉 개를 만든 방식별로 나란히 놓은 면 「누가 어떤 작곡가를 골랐나」"),
-        ("2026-12-25", "ccl", "첫 공개 — 한국 민법 조문 스무 개를 둘러싼 글과 연결을 원문으로 따라감"),
     ],
     en=[
+        ("2026-12-28", "llh", "First release of the Polish handbook: twenty chapters and 400 headwords, read through Polish statutes and judgments"),
         ("2026-12-27", "fed", "First release: the eighty-five Federalist papers in the 1788 McLean text, with six appendices in English"),
         ("2026-12-27", "rrm", "Edition 0.3 adds Josephus' two works on the age of Herod and Philo's Against Flaccus, and corrects the book and chapter ranges for Cassius Dio"),
         ("2026-12-26", "cmm", "Edition 1.25: a new page, Who picked which composers, sets nine ranked lists of composers side by side by how they were made"),
-        ("2026-12-25", "ccl", "First release: twenty articles of the Korean Civil Code, followed through the texts they are linked with"),
     ],
 )
 
@@ -1405,7 +1411,7 @@ def page(lang):
         y, m, dd = (int(x) for x in d.split("-"))
         return f"{y}. {m}." if lang == "ko" else f"{MONTHS[m - 1]} {y}"   # month only on screen; the full date stays in datetime
     changes = "".join(f"<li style='--c:var(--{pk[k]['color']})'><time datetime='{d}'>{fmt(d)}</time><a href='#{k}'>{esc(pk[k][lang]['title'])}</a><span>{esc(what)}</span></li>" for d, k, what in CHANGES[lang])
-    asks = "".join(f"<li data-k='{k}'{'' if i < 3 else ' hidden'}><a href='{site[k] + path}'><b>{esc(q)}</b><small>{esc(where)} <span class='ar'>→</span></small></a></li>" for i, (q, where, k, path) in enumerate(ASK[lang]))
+    asks = "".join(f"<li data-k='{k}'{'' if i < 3 else ' hidden'}><a href='{urljoin(site[k], path)}'><b>{esc(q)}</b><small>{esc(where)} <span class='ar'>→</span></small></a></li>" for i, (q, where, k, path) in enumerate(ASK[lang]))
     def talk(a, b, u, feat, nxt):
         h = f"<li><a class='repo' href='{u}'><span class='gh'>GitHub</span><b>{esc(a)}</b><small>{esc(b)}</small></a>"
         if feat:
