@@ -779,7 +779,7 @@ STATUS = dict(
         "kmc": "판 0.2.1 · 1위 목록은 당대 자료와 대조한 행에만 1차 출처", "ans": "판 1.0.2 · 등급 기준 전부 공개",
         "pcm": "판 1.3.9 · 1969–2022년 권고값 전부를 원 논문·NIST 별도 조판본과 대조", "ppm": "판 1.1.5 · 독립 검증 반영",
         "bph": "판 1.0.7 · 독립 재계수와 맞대 봄", "skm": "판 1.2.15 · 블라인드 검증 세 차례 반영",
-        "mjm": "판 1.0.10 · 파싱·연결 정밀도를 표본으로 잼", "jcl": "판 1.1.3 · 다른 검토자가 같은 원천에서 다시 셈",
+        "mjm": "판 1.0.10 · 파싱·연결 정밀도를 표본으로 잼", "jcl": "판 1.2.0 · 다른 검토자가 같은 원천에서 다시 셈",
         "cmh": "판 0.1.2 · 원자료만 받은 블라인드 검토 반영",
         "lhe": "판 1.0 · 원자료만 받은 블라인드 검토 여러 차례 반영",
         "usm": "판 0.1.1 · 작성에 쓰지 않은 AI의 검토 일곱 차례 반영, 장 배치의 절반 남짓은 추정",
@@ -794,7 +794,7 @@ STATUS = dict(
         "kmc": "Edition 0.2.1 · primary sources only on No. 1 rows checked against period records", "ans": "Edition 1.0.2 · grading criteria published in full",
         "pcm": "Edition 1.3.9 · every 1969–2022 recommended value checked against the original papers or separately typeset NIST tables", "ppm": "Edition 1.1.5 · independent check incorporated",
         "bph": "Edition 1.0.7 · set against an independent recount", "skm": "Edition 1.2.15 · three rounds of blind checking incorporated",
-        "mjm": "Edition 1.0.10 · parsing and linkage precision measured on samples", "jcl": "Edition 1.1.3 · recounted from the same source by a separate reviewer",
+        "mjm": "Edition 1.0.10 · parsing and linkage precision measured on samples", "jcl": "Edition 1.2.0 · recounted from the same source by a separate reviewer",
         "cmh": "Edition 0.1.2 · blind review from the sources only incorporated",
         "lhe": "Edition 1.0 · several rounds of blind review from the sources only incorporated",
         "usm": "Edition 0.1.1 · seven rounds of review by a separate AI incorporated; just over half the placements are estimates",
@@ -858,6 +858,7 @@ ASK = dict(
         ("「보이지 않는 손」은 『국부론』에 몇 번 나올까?", "원전으로 읽는 경제사상사 · 보이지 않는 손", "eco", "ko/smith-invisible-hand.html"),
         ("아이돌 「1세대」 「2세대」를 출처들은 몇 년부터 몇 년까지로 볼까?", "가요 차트 100년 · 아이돌 세대 구분", "kmc", "ko/ch6.html"),
         ("조선에서 해마다 책이 몇 종 찍혔는지 알 수 있을까?", "책 출간의 역사 · 조선의 책판과 남은 책", "bph", "ko/ch3.html"),
+        ("『경국대전』의 여섯 편은 한꺼번에 나왔을까?", "조선 법전 계보 · 편찬 경과", "jcl", "ko/ch1.html#compilation"),
         ("『경국대전』 조문 가운데 1865년 『대전회통』에 같은 글로 남은 것은 몇 개일까?", "조선 법전 계보 · 『대전회통』의 네 층", "jcl", "ko/ch6.html"),
         ("이 사이트가 모은 예술의전당 교향악축제 기록에는 지휘자가 몇 명 나올까?", "지휘의 계보 · 교향악축제", "cdl", "ko/festival.html"),
         ("골턴은 1886년 논문에서 무엇을 「회귀」라고 불렀을까?", "원전으로 읽는 통계학사 · 골턴 1886", "sto", "ko/galton.html"),
@@ -907,6 +908,7 @@ ASK = dict(
         ("How many times does 'invisible hand' appear in The Wealth of Nations?", "Economic Classics in the Original · the invisible hand", "eco", "en/smith-invisible-hand.html"),
         ("Which years do sources assign to the 'first' and 'second' generations of K-pop idols?", "Korean Music Charts · idol generations", "kmc", "en/ch6.html"),
         ("Can we tell how many titles were printed in Joseon Korea each year?", "A History of Book Publishing · Joseon woodblocks", "bph", "en/ch3.html"),
+        ("Did the six parts of the Gyeongguk daejeon come out all at once?", "Lineage of the Joseon Codes · the course of compilation", "jcl", "en/ch1.html#compilation"),
         ("How many provisions of the Gyeongguk daejeon kept the same wording in the 1865 Daejeon hoetong?", "Lineage of the Joseon Codes · four layers of 1865", "jcl", "en/ch6.html"),
         ("How many conductors appear in the records this site collected for the Seoul Arts Center's Orchestra Festival?", "Conductors' lineage · Orchestra Festival", "cdl", "en/festival.html"),
         ("In his 1886 paper, what did Galton call 'regression'?", "Statistics in the Original · Galton 1886", "sto", "en/galton.html"),
@@ -951,16 +953,16 @@ MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 # Keep four lines per language: drop the oldest when a new one is added.
 CHANGES = dict(
     ko=[
+        ("2026-12-28", "jcl", "판 1.2.0 — 『경국대전』이 1485년에 시행되기까지의 편찬 경과를 실록 기사로 따라간 절을 1장에 더함"),
         ("2026-12-28", "llh", "폴란드어판 첫 공개 — 폴란드 법령의 조문과 판결로 읽는 스무 장, 표제어 400개"),
         ("2026-12-27", "fed", "첫 공개 — 1788년 McLean판 『페더럴리스트』 85편의 원문·직역·해설과 강의안 30강"),
         ("2026-12-27", "rrm", "판 0.3 — 헤로데 시대를 다룬 요세푸스의 두 책과 필론 『플라쿠스 반박』을 더하고, 카시우스 디오의 권·장 범위를 바로잡음"),
-        ("2026-12-26", "cmm", "판 1.25 — 작곡가 순위 목록 아홉 개를 만든 방식별로 나란히 놓은 면 「누가 어떤 작곡가를 골랐나」"),
     ],
     en=[
+        ("2026-12-28", "jcl", "Edition 1.2.0: Chapter 1 now follows the compilation of the Gyeongguk daejeon, up to its taking effect in 1485, through the Veritable Records"),
         ("2026-12-28", "llh", "First release of the Polish handbook: twenty chapters and 400 headwords, read through Polish statutes and judgments"),
         ("2026-12-27", "fed", "First release: the eighty-five Federalist papers in the 1788 McLean text, with six appendices in English"),
         ("2026-12-27", "rrm", "Edition 0.3 adds Josephus' two works on the age of Herod and Philo's Against Flaccus, and corrects the book and chapter ranges for Cassius Dio"),
-        ("2026-12-26", "cmm", "Edition 1.25: a new page, Who picked which composers, sets nine ranked lists of composers side by side by how they were made"),
     ],
 )
 
