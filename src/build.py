@@ -778,7 +778,7 @@ STATUS = dict(
         "cdl": "탐색판 0.2.1 · 관계마다 출처, 독립 검증은 아직", "iln": "탐색판 0.2.2 · 독립 검증 거침",
         "kmc": "판 0.2.1 · 1위 목록은 당대 자료와 대조한 행에만 1차 출처", "ans": "판 1.0.2 · 등급 기준 전부 공개",
         "pcm": "판 1.3.9 · 1969–2022년 권고값 전부를 원 논문·NIST 별도 조판본과 대조", "ppm": "판 1.1.5 · 독립 검증 반영",
-        "bph": "판 1.0.7 · 독립 재계수와 맞대 봄", "skm": "판 1.2.15 · 블라인드 검증 세 차례 반영",
+        "bph": "판 1.0.7 · 독립 재계수와 맞대 봄", "skm": "판 1.2.17 · 블라인드 검증 여러 차례 반영",
         "mjm": "판 1.0.10 · 파싱·연결 정밀도를 표본으로 잼", "jcl": "판 1.2.0 · 다른 검토자가 같은 원천에서 다시 셈",
         "cmh": "판 0.1.2 · 원자료만 받은 블라인드 검토 반영",
         "lhe": "판 1.0.1 · 원자료만 받은 블라인드 검토 여러 차례 반영",
@@ -793,7 +793,7 @@ STATUS = dict(
         "cdl": "Exploratory edition 0.2.1 · a source for every relation; independent check not yet done", "iln": "Exploratory edition 0.2.2 · checked independently",
         "kmc": "Edition 0.2.1 · primary sources only on No. 1 rows checked against period records", "ans": "Edition 1.0.2 · grading criteria published in full",
         "pcm": "Edition 1.3.9 · every 1969–2022 recommended value checked against the original papers or separately typeset NIST tables", "ppm": "Edition 1.1.5 · independent check incorporated",
-        "bph": "Edition 1.0.7 · set against an independent recount", "skm": "Edition 1.2.15 · three rounds of blind checking incorporated",
+        "bph": "Edition 1.0.7 · set against an independent recount", "skm": "Edition 1.2.17 · several rounds of blind checking incorporated",
         "mjm": "Edition 1.0.10 · parsing and linkage precision measured on samples", "jcl": "Edition 1.2.0 · recounted from the same source by a separate reviewer",
         "cmh": "Edition 0.1.2 · blind review from the sources only incorporated",
         "lhe": "Edition 1.0.1 · several rounds of blind review from the sources only incorporated",
@@ -955,16 +955,16 @@ MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 # Keep four lines per language: drop the oldest when a new one is added.
 CHANGES = dict(
     ko=[
+        ("2026-12-30", "skm", "판 1.2.17 — 여름 서리·눈 기사를 모두 읽어 다시 세니 앞 판의 결론이 바뀜, 『광해군일기』의 지워진 사론을 따로 센 절을 더하고 혜성 목록을 바로잡음"),
         ("2026-12-28", "lhe", "판 1.0.1 — 판사 교육 면의 요약과 용어 풀이, 면 이름을 다듬음(자료와 센 값은 그대로)"),
         ("2026-12-28", "ccl", "판 0.1.1 — 말풀이를 117개로 넓히고, 조문 면마다 그 면에 나오는 법률 용어와 한자 약호의 풀이를 둠"),
         ("2026-12-28", "jcl", "판 1.2.0 — 『경국대전』이 1485년에 시행되기까지의 편찬 경과를 실록 기사로 따라간 절을 1장에 더함"),
-        ("2026-12-28", "llh", "폴란드어판 첫 공개 — 폴란드 법령의 조문과 판결로 읽는 스무 장, 표제어 400개"),
     ],
     en=[
+        ("2026-12-30", "skm", "Edition 1.2.17: every summer frost and snow article read and recounted, which changes the earlier conclusion; a new section counts the historians' comments cut from the Gwanghaegun records; the comet list corrected"),
         ("2026-12-28", "lhe", "Edition 1.0.1: clearer wording in the judicial education summary, the explanations of terms and the page names; data and counts unchanged"),
         ("2026-12-28", "ccl", "Edition 0.1.1: the glossary grows to 117 entries, and each article page now explains the legal terms and abbreviations it uses"),
         ("2026-12-28", "jcl", "Edition 1.2.0: Chapter 1 now follows the compilation of the Gyeongguk daejeon, up to its taking effect in 1485, through the Veritable Records"),
-        ("2026-12-28", "llh", "First release of the Polish handbook: twenty chapters and 400 headwords, read through Polish statutes and judgments"),
     ],
 )
 
