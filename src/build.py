@@ -36,6 +36,7 @@ LHE = "https://bowonkwon.github.io/Law-and-Economics-History/"
 DTL = "https://bowonkwon.github.io/Deep-Time-Ladder/"
 RRM = "https://bowonkwon.github.io/Roman-History-Reading-Map/"
 CCL = "https://bowonkwon.github.io/Civil-Code-Lineage/"
+YSS = "https://bowonkwon.github.io/Yi-Sun-sin-Naval-Map/"
 GH = "https://github.com/BowonKwon/"
 
 PROJECTS = [
@@ -736,6 +737,35 @@ PROJECTS = [
         ),
     ),
     dict(
+        key="yss", color="s25", site=YSS, repo=GH + "Yi-Sun-sin-Naval-Map",
+        ko=dict(
+            tag="임진왜란·기록", title="기록으로 읽는 이순신의 바다", en_title="Yi Sun-sin’s Sea, Read Through the Records",
+            lead="1592년 옥포부터 1598년 노량까지, 조선과 일본의 기록이 이순신의 해전을 저마다 어떻게 적었는지 지도와 표로 나란히 놓은 사이트. 날짜와 자리, 배의 수, 결과와 피해를 기록별로 견주고 짧은 원문에 독음과 풀이를 붙였다. 기록끼리 다르면 어느 쪽이 맞는지 정하지 않고 나란히 둔다. 남아 있는 유적과 기념관도 함께 실었다.",
+            items=[
+                ("해전 지도", "1592–98년의 싸움터와 진, 지금의 어디인지", "index.html"),
+                ("한산도 해전", "1592년 7월 · 와키자카 집안의 기록과 견주기", "#hansan"),
+                ("칠천량 해전", "1597년 7월 · 이순신이 지휘하지 않은 해전", "#chilcheon"),
+                ("명량 해전", "1597년 9월 · 기록마다 다른 일본 배의 수", "#myeongnyang"),
+                ("노량 해전", "1598년 11월 · 이순신의 마지막과 시마즈 쪽 기록", "#noryang"),
+            ],
+            extra=None,
+            facts=[("12", "해전과 출동을 다룬 면"), ("89", "독음이나 풀이를 붙여 실은 원문 대목"), ("39", "유적과 기념관")],
+        ),
+        en=dict(
+            tag="Imjin War · records", title="Yi Sun-sin’s Sea, Read Through the Records", en_title="",
+            lead="A map and side-by-side tables of what Korean and Japanese records say about the sea battles of Yi Sun-sin, from Okpo in 1592 to Noryang in 1598. Dates, places, numbers of ships, outcomes and losses are compared record by record, with short passages of the original in translation. Where the records differ they are set side by side without a ruling. Sites and museums of today are included.",
+            items=[
+                ("The battle map", "Battle sites and camps of 1592–98, and where they are today", "en/index.html"),
+                ("Battle of Hansan Island", "7th month of 1592 · set against the Wakizaka family record", "en/#hansan"),
+                ("Battle of Chilcheollyang", "7th month of 1597 · fought while Yi was out of command", "en/#chilcheon"),
+                ("Battle of Myeongnyang", "9th month of 1597 · how many Japanese ships, by record", "en/#myeongnyang"),
+                ("Battle of Noryang", "11th month of 1598 · Yi's death, and the Shimazu side's account", "en/#noryang"),
+            ],
+            extra=None,
+            facts=[("12", "pages on battles and sorties"), ("89", "original passages given with a translation"), ("39", "sites and museums")],
+        ),
+    ),
+    dict(
         key="ccl", color="s23", site=CCL, repo=GH + "Civil-Code-Lineage",
         ko=dict(
             tag="법제사·민법", title="조문 하나의 족보", en_title="Lineage of a Civil Code Article",
@@ -785,6 +815,7 @@ STATUS = dict(
         "usm": "판 0.1.1 · 작성에 쓰지 않은 AI의 검토 일곱 차례 반영, 장 배치의 절반 남짓은 추정",
         "dtl": "판 0.1 · 원자료만 받은 블라인드 검토 여러 차례 반영, 일부 논문은 초록 등으로만 확인",
         "rrm": "판 0.3 · 작성에 쓰지 않은 AI의 검토 열네 차례 반영, 일부 장 배치는 추정",
+        "yss": "판 0.1 · 작성에 쓰지 않은 AI의 검토 여덟 차례 반영, 바다 위의 자리는 대략",
         "ccl": "판 0.1.1 · 원자료만 받은 블라인드 검토 반영(원문과 연결 세 차례, 면 문장 두 차례, 말풀이 두 차례)"},
     en={"llh": "Public editions 1.0–1.2 · independent AI review for each book", "aih": "Korean editions 1.0–2.1.1 by book · several rounds of checking against sources",
         "ahp": "Edition 1.1.10 · selection rules registered before the list", "eco": "Edition 1.0.5 · independent review from the sources only",
@@ -800,13 +831,14 @@ STATUS = dict(
         "usm": "Edition 0.1.1 · seven rounds of review by a separate AI incorporated; just over half the placements are estimates",
         "dtl": "Edition 0.1 · several rounds of blind review from the sources only incorporated; some papers checked only through abstracts or quotations",
         "rrm": "Edition 0.3 · fourteen rounds of review by a separate AI incorporated; some chapter placements are estimates",
+        "yss": "Edition 0.1 · eight rounds of review by a separate AI incorporated; positions at sea are approximate",
         "ccl": "Edition 0.1.1 · blind review from the sources only incorporated: three rounds on the texts and links, two on the page text, two on the glossary"},
 )
 assert sorted(STATUS["ko"]) == sorted(STATUS["en"]) == sorted(p["key"] for p in PROJECTS)
 
 # The three "... in the Original" sites form one series; each card links to the other two.
 SERIES = ["eco", "sto", "ipo", "fed"]
-ORDER = ["llh", "aih", "ahp", "eco", "sto", "ipo", "fed", "lhe", "ccl", "cmm", "cdl", "iln", "cmh", "usm", "rrm", "dtl", "kmc", "ans", "pcm", "ppm", "bph", "skm", "mjm", "jcl"]
+ORDER = ["llh", "aih", "ahp", "eco", "sto", "ipo", "fed", "lhe", "ccl", "cmm", "cdl", "iln", "cmh", "usm", "rrm", "yss", "dtl", "kmc", "ans", "pcm", "ppm", "bph", "skm", "mjm", "jcl"]
 assert sorted(ORDER) == sorted(p["key"] for p in PROJECTS)
 PROJECTS.sort(key=lambda p: ORDER.index(p["key"]))
 
@@ -880,6 +912,9 @@ ASK = dict(
         ("몸젠 『로마사』의 서술은 어느 전투에서 끝날까?", "로마사 읽기 지도 · BC 49–45", "rrm", "#B15"),
         ("리비우스 『로마사』 11–20권은 본문 대신 무엇으로 읽을까?", "로마사 읽기 지도 · 왕정·공화정 전기", "rrm", "#A"),
         ("칼리굴라를 직접 만난 사람이 남긴 기록은?", "로마사 읽기 지도 · AD 37–41", "rrm", "#C8"),
+        ("명량에서 이순신을 에워싼 일본 배는 몇 척이었을까?", "기록으로 읽는 이순신의 바다 · 명량 해전", "yss", "#myeongnyang"),
+        ("노량에서 이순신은 어디에 총알을 맞았다고 적혀 있을까?", "기록으로 읽는 이순신의 바다 · 노량 해전", "yss", "#noryang"),
+        ("이순신은 모두 몇 번 싸웠을까? 세는 법에 따라 얼마나 달라질까?", "기록으로 읽는 이순신의 바다 · 몇 번 싸웠나", "yss", "index.html#count"),
         ("우주의 나이를 한 해로 줄이면, 농경의 이른 증거는 12월 31일 몇 시에 놓일까?", "시간의 사다리 · 우주 달력", "dtl", "calendar.html"),
         ("페름기 말 대멸종을 사이에 두고, 화석 기록으로 센 바다 동물의 속은 몇 개에서 몇 개로 줄었을까?", "시간의 사다리 · 4장 동물의 시대", "dtl", "ch4.html"),
         ("사람과 침팬지의 계통은 언제 갈라졌을까? 세 연구는 저마다 뭐라고 할까?", "시간의 사다리 · 6장 사람족과 사람", "dtl", "ch6.html"),
@@ -931,6 +966,9 @@ ASK = dict(
         ("At which battle does Mommsen's History of Rome end its narrative?", "A Reading Map of Roman History · 49–45 BC", "rrm", "en/#B15"),
         ("Livy's Books 11–20 are lost. What do readers use in their place?", "A Reading Map of Roman History · Monarchy and early Republic", "rrm", "en/#A"),
         ("Who met Caligula in person and left an account of it?", "A Reading Map of Roman History · AD 37–41", "rrm", "en/#C8"),
+        ("How many Japanese ships surrounded Yi Sun-sin at Myeongnyang?", "Yi Sun-sin’s Sea · Battle of Myeongnyang", "yss", "en/#myeongnyang"),
+        ("Where do the records say the bullet struck Yi Sun-sin at Noryang?", "Yi Sun-sin’s Sea · Battle of Noryang", "yss", "en/#noryang"),
+        ("How many battles did Yi Sun-sin fight, and how much does the answer depend on the way you count?", "Yi Sun-sin’s Sea · Counting the battles", "yss", "en/index.html#count"),
         ("If the age of the universe were one year, at what time on December 31 would the early evidence of farming fall?", "Deep Time Ladder · cosmic calendar", "dtl", "en/calendar.html"),
         ("Across the end-Permian extinction, from how many to how many did the marine animal genera counted from the fossil record fall?", "Deep Time Ladder · chapter 4, the age of animals", "dtl", "en/ch4.html"),
         ("When did the human and chimpanzee lines split? What does each of three studies say?", "Deep Time Ladder · chapter 6, hominins and humans", "dtl", "en/ch6.html"),
@@ -955,16 +993,16 @@ MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 # Keep four lines per language: drop the oldest when a new one is added.
 CHANGES = dict(
     ko=[
+        ("2027-01-01", "yss", "판 0.1 — 새 사이트. 옥포에서 노량까지 이순신의 해전을 조선과 일본의 기록으로 나란히 읽는 지도와 표"),
         ("2026-12-30", "skm", "판 1.2.17 — 여름 서리·눈 기사를 모두 읽어 다시 세니 앞 판의 결론이 바뀜, 『광해군일기』의 지워진 사론을 따로 센 절을 더하고 혜성 목록을 바로잡음"),
         ("2026-12-28", "lhe", "판 1.0.1 — 판사 교육 면의 요약과 용어 풀이, 면 이름을 다듬음(자료와 센 값은 그대로)"),
         ("2026-12-28", "ccl", "판 0.1.1 — 말풀이를 117개로 넓히고, 조문 면마다 그 면에 나오는 법률 용어와 한자 약호의 풀이를 둠"),
-        ("2026-12-28", "jcl", "판 1.2.0 — 『경국대전』이 1485년에 시행되기까지의 편찬 경과를 실록 기사로 따라간 절을 1장에 더함"),
     ],
     en=[
+        ("2027-01-01", "yss", "Edition 0.1: a new site, with a map and tables that set Korean and Japanese records of Yi Sun-sin's sea battles side by side, from Okpo to Noryang"),
         ("2026-12-30", "skm", "Edition 1.2.17: every summer frost and snow article read and recounted, which changes the earlier conclusion; a new section counts the historians' comments cut from the Gwanghaegun records; the comet list corrected"),
         ("2026-12-28", "lhe", "Edition 1.0.1: clearer wording in the judicial education summary, the explanations of terms and the page names; data and counts unchanged"),
         ("2026-12-28", "ccl", "Edition 0.1.1: the glossary grows to 117 entries, and each article page now explains the legal terms and abbreviations it uses"),
-        ("2026-12-28", "jcl", "Edition 1.2.0: Chapter 1 now follows the compilation of the Gyeongguk daejeon, up to its taking effect in 1485, through the Veritable Records"),
     ],
 )
 
@@ -977,7 +1015,7 @@ TEXT = dict(
         nav=[("#new", "최근"), ("#projects", "자료"), ("#talks", "발표·스터디"), ("#about", "일러두기")],
         new_h="최근 달라진 자료", new_sub="이 홈의 카드가 바뀐 날 기준 — 판별 자세한 내용은 각 사이트에", projects_h="자료", talks_h="발표·스터디", about_h="일러두기",
         site="사이트로", repo="저장소", more="전부 보기", contents="들어 있는 것", series="같은 시리즈", talk_one="한 편 골라 보기",
-        projects_sub="스물네 묶음 — 자세한 것은 각 사이트에", talks_sub="슬라이드는 GitHub 저장소에",
+        projects_sub="스물다섯 묶음 — 자세한 것은 각 사이트에", talks_sub="슬라이드는 GitHub 저장소에",
         about=[
             "<b>원문 대조</b> 조문·판결·원전·수치는 공식 원문이나 공개 데이터와 기계로 대조했고, 작성에 쓰지 않은 별도의 AI가 원자료만 보고 블라인드로 검토하는 것을 원칙으로 합니다. 탐색판(검토를 마치기 전에 살펴보라고 내놓는 판) 가운데는 그 검토가 끝나지 않은 것도 있어, 자료마다 제목 아래에 판 번호와 어디까지 확인했는지를 적었습니다. 그래도 틀린 서술이 남아 있을 수 있습니다.",
             "<b>이용 허락</b> 엮은이에게 권리가 있는 부분은 CC BY-NC 4.0(저작자표시-비영리) 또는 CC BY 4.0으로, 코드는 PolyForm Noncommercial 1.0.0 또는 MIT 등 각 저장소가 정한 조건으로 공개합니다. 인용한 법령·판결·원전·데이터는 각 권리자의 조건을 따릅니다. 자세한 조건은 저장소마다 적혀 있습니다.",
@@ -995,7 +1033,7 @@ TEXT = dict(
         nav=[("#new", "Recent"), ("#projects", "Materials"), ("#talks", "Talks & study groups"), ("#about", "Notes")],
         new_h="Recent changes", new_sub="By the date the card on this page changed; edition details are on each site", projects_h="Materials", talks_h="Talks & study groups", about_h="Notes",
         site="Open site", repo="Repository", more="See all", contents="Inside", series="In the same series", talk_one="One to start with",
-        projects_sub="Twenty-four collections — details on each site", talks_sub="Slides live in the GitHub repositories",
+        projects_sub="Twenty-five collections — details on each site", talks_sub="Slides live in the GitHub repositories",
         about=[
             "<b>Checked against the originals</b> Statutes, judgments, source texts and figures were machine-checked against official texts or open datasets, and as a rule a separate AI reviewer that took no part in the writing reviews them blind, from the raw sources only. Exploratory editions are put out for a look before checking is complete, and some have not finished that review, so each collection shows its edition and how far it has been checked under its title. Errors may still remain.",
             "<b>Licence</b> To the extent the editor holds rights, texts are licensed under CC BY-NC 4.0 or CC BY 4.0, and code under the PolyForm Noncommercial 1.0.0, MIT or the terms stated in each repository. Quoted statutes, judgments, source texts and data remain subject to their own rights holders. Details are in each repository.",
@@ -1012,7 +1050,7 @@ CSS = """
 :root{color-scheme:light;
   --bg:#f8f7f4;--bg2:#efede8;--bg3:#e6e3db;--card:#ffffff;--line:#dedbd3;--line2:#ebe8e1;
   --fg:#1d1f24;--fg2:#5a5e68;--fg3:#8a8e98;--accent:#3f6a9e;--accent2:#b5833f;
-  --s1:#3a6fb0;--s2:#b5833f;--s3:#7f63ad;--s4:#4d8a5f;--s5:#2f7470;--s6:#8a4f5c;--s7:#9a4a32;--s8:#2e6b5e;--s9:#5b6a9c;--s10:#7d6b2e;--s11:#8e4f86;--s12:#6d5a45;--s13:#50565f;--s14:#2f5d78;--s15:#5c4b6e;--s16:#7a4a2a;--s17:#4f6b3a;--s18:#34478f;--s19:#a13e3a;--s20:#1f6f8b;--s21:#a03a68;--s22:#7a3b2e;--s23:#3b2a86;--s24:#2c4f7c;--glow:13%;
+  --s1:#3a6fb0;--s2:#b5833f;--s3:#7f63ad;--s4:#4d8a5f;--s5:#2f7470;--s6:#8a4f5c;--s7:#9a4a32;--s8:#2e6b5e;--s9:#5b6a9c;--s10:#7d6b2e;--s11:#8e4f86;--s12:#6d5a45;--s13:#50565f;--s14:#2f5d78;--s15:#5c4b6e;--s16:#7a4a2a;--s17:#4f6b3a;--s18:#34478f;--s19:#a13e3a;--s20:#1f6f8b;--s21:#a03a68;--s22:#7a3b2e;--s23:#3b2a86;--s24:#2c4f7c;--s25:#0e5a5f;--glow:13%;
   --shadow:0 1px 2px rgba(30,32,40,.05),0 8px 24px rgba(30,32,40,.06);
   --shadow2:0 2px 4px rgba(30,32,40,.06),0 14px 32px rgba(30,32,40,.10);
   --display:"Noto Serif KR","Source Serif 4",Georgia,"Times New Roman",serif;
@@ -1020,13 +1058,13 @@ CSS = """
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
   --bg:#1b1c1f;--bg2:#222326;--bg3:#2a2b30;--card:#232428;--line:#34363c;--line2:#2b2d32;
   --fg:#ebe9e4;--fg2:#b3b1aa;--fg3:#80827f;--accent:#7ea4d6;--accent2:#d1a35f;
-  --s1:#5a8ccf;--s2:#b5863a;--s3:#9078c4;--s4:#6aa97c;--s5:#6fb0aa;--s6:#c08595;--s7:#d0866b;--s8:#6fb3a3;--s9:#8f9fd6;--s10:#b9a55c;--s11:#c487b9;--s12:#b39a7c;--s13:#8a92a0;--s14:#6fa3c2;--s15:#a995c4;--s16:#d49a6a;--s17:#9dbb7c;--s18:#8d9ce0;--s19:#e0908a;--s20:#62b0cc;--s21:#e08fb4;--s22:#d98b78;--s23:#8b7cf0;--s24:#7fa8d6;--glow:17%;
+  --s1:#5a8ccf;--s2:#b5863a;--s3:#9078c4;--s4:#6aa97c;--s5:#6fb0aa;--s6:#c08595;--s7:#d0866b;--s8:#6fb3a3;--s9:#8f9fd6;--s10:#b9a55c;--s11:#c487b9;--s12:#b39a7c;--s13:#8a92a0;--s14:#6fa3c2;--s15:#a995c4;--s16:#d49a6a;--s17:#9dbb7c;--s18:#8d9ce0;--s19:#e0908a;--s20:#62b0cc;--s21:#e08fb4;--s22:#d98b78;--s23:#8b7cf0;--s24:#7fa8d6;--s25:#4fb3b8;--glow:17%;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.28);
   --shadow2:0 2px 4px rgba(0,0,0,.35),0 14px 32px rgba(0,0,0,.4)}}
 :root[data-theme="dark"]{color-scheme:dark;
   --bg:#1b1c1f;--bg2:#222326;--bg3:#2a2b30;--card:#232428;--line:#34363c;--line2:#2b2d32;
   --fg:#ebe9e4;--fg2:#b3b1aa;--fg3:#80827f;--accent:#7ea4d6;--accent2:#d1a35f;
-  --s1:#5a8ccf;--s2:#b5863a;--s3:#9078c4;--s4:#6aa97c;--s5:#6fb0aa;--s6:#c08595;--s7:#d0866b;--s8:#6fb3a3;--s9:#8f9fd6;--s10:#b9a55c;--s11:#c487b9;--s12:#b39a7c;--s13:#8a92a0;--s14:#6fa3c2;--s15:#a995c4;--s16:#d49a6a;--s17:#9dbb7c;--s18:#8d9ce0;--s19:#e0908a;--s20:#62b0cc;--s21:#e08fb4;--s22:#d98b78;--s23:#8b7cf0;--s24:#7fa8d6;--glow:17%;
+  --s1:#5a8ccf;--s2:#b5863a;--s3:#9078c4;--s4:#6aa97c;--s5:#6fb0aa;--s6:#c08595;--s7:#d0866b;--s8:#6fb3a3;--s9:#8f9fd6;--s10:#b9a55c;--s11:#c487b9;--s12:#b39a7c;--s13:#8a92a0;--s14:#6fa3c2;--s15:#a995c4;--s16:#d49a6a;--s17:#9dbb7c;--s18:#8d9ce0;--s19:#e0908a;--s20:#62b0cc;--s21:#e08fb4;--s22:#d98b78;--s23:#8b7cf0;--s24:#7fa8d6;--s25:#4fb3b8;--glow:17%;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.28);
   --shadow2:0 2px 4px rgba(0,0,0,.35),0 14px 32px rgba(0,0,0,.4)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}html,body{max-width:100%;overflow-x:hidden}
@@ -1161,11 +1199,11 @@ FEATURED = ("llh", "aih")
 FIELDS = [  # (key, Korean, English, collections in tile order; a FEATURED one sits on top instead)
     ("law", "법·언어", "Law and language", ["llh", "ppm", "lhe", "ccl", "jcl"]),
     ("orig", "원전 강독", "Original texts", ["fed", "eco", "sto", "ipo"]),
-    ("hist", "역사", "History", ["skm", "usm", "rrm", "mjm", "bph", "dtl"]),
+    ("hist", "역사", "History", ["skm", "usm", "rrm", "mjm", "bph", "yss", "dtl"]),
     ("music", "음악", "Music", ["cmm", "iln", "kmc", "cdl"]),
     ("sci", "과학·AI", "Science and AI", ["aih", "ahp", "pcm", "cmh", "ans"]),
 ]
-WIDE = {"ppm", "jcl", "skm", "mjm", "bph", "cmm", "cdl", "ahp", "ans", "fed", "ipo"}
+WIDE = {"ppm", "jcl", "skm", "mjm", "cmm", "cdl", "ahp", "ans", "fed", "ipo"}
 FIELD_H = {"ko": "분야별로 보기", "en": "By field"}
 # Short unit shown with the headline number on every tile, so the number never stands alone
 # (a bare "122" or "10" said nothing about what was counted). The card's fact keeps the long label.
@@ -1175,17 +1213,17 @@ UNIT = dict(  # (counter glued to the number, what was counted)
         "kmc": ("개월", "월간 1위 기록"), "ans": ("개", "등급 매긴 주장"), "pcm": ("판", "물리 상수 권고값"),
         "jcl": ("개", "날짜 적힌 수교 문자열"), "cdl": ("개", "출처를 밝힌 스승·부지휘 관계"), "iln": ("개", "『악학궤범』 그림 조목"),
         "eco": ("개", "경제학 고전 대목"), "sto": ("편", "통계학 원전"), "ipo": ("편", "특허·저작권 원전"), "fed": ("편", "『페더럴리스트』 논설"), "cmh": ("가지", "파랑·빨강의 재료"),
-        "usm": ("종", "책·문서·소설·영화"), "lhe": ("줄", "법경제학 연표"), "dtl": ("개", "빅뱅부터 오늘까지의 사건"), "rrm": ("개", "로마사를 나눈 시기"), "ccl": ("개", "한국 민법 조문")},
+        "usm": ("종", "책·문서·소설·영화"), "lhe": ("줄", "법경제학 연표"), "dtl": ("개", "빅뱅부터 오늘까지의 사건"), "rrm": ("개", "로마사를 나눈 시기"), "yss": ("면", "남해의 해전과 출동"), "ccl": ("개", "한국 민법 조문")},
     en={"llh": ("", "languages"), "aih": ("", "handbooks"), "ahp": ("", "original papers"), "cmm": ("", "movements"),
         "ppm": ("", "English invention grants"), "bph": ("", "editions printed in German-speaking lands"), "skm": ("", "Sillok articles"),
         "mjm": ("", "works in literary collections"), "kmc": ("", "months of No. 1 records"), "ans": ("", "graded claims"),
         "pcm": ("", "editions of recommended values"), "jcl": ("", "dated royal-instruction strings"), "cdl": ("", "sourced teacher and assistant relations"),
         "iln": ("", "pictured entries, Akhak gwebeom"), "eco": ("", "passages from economic classics"), "sto": ("", "original texts of statistics"),
-        "ipo": ("", "founding texts of IP law"), "fed": ("", "Federalist papers"), "cmh": ("", "materials for blue and red"), "usm": ("", "books, documents and films"), "lhe": ("", "timeline items in law and economics"), "dtl": ("", "events from the Big Bang to today"), "rrm": ("", "periods of Roman history"), "ccl": ("", "articles of the Korean Civil Code")},
+        "ipo": ("", "founding texts of IP law"), "fed": ("", "Federalist papers"), "cmh": ("", "materials for blue and red"), "usm": ("", "books, documents and films"), "lhe": ("", "timeline items in law and economics"), "dtl": ("", "events from the Big Bang to today"), "rrm": ("", "periods of Roman history"), "yss": ("", "pages on sea battles"), "ccl": ("", "articles of the Korean Civil Code")},
 )
 # Motif by collection, drawn in white over the colour. One picture per tile, so no two tiles look alike.
 KIND = {"llh": "speech", "aih": "chip", "ahp": "network", "cmm": "staff", "kmc": "record", "ans": "waves",
-        "pcm": "atom", "ppm": "seal", "bph": "book", "skm": "leaf", "mjm": "bound", "jcl": "lineage", "cdl": "tree", "iln": "zither", "sto": "bell", "ipo": "quill", "fed": "broadside", "eco": "cross", "cmh": "swatch", "usm": "timeline", "lhe": "scales", "dtl": "ladder", "rrm": "temple", "ccl": "pedigree"}
+        "pcm": "atom", "ppm": "seal", "bph": "book", "skm": "leaf", "mjm": "bound", "jcl": "lineage", "cdl": "tree", "iln": "zither", "sto": "bell", "ipo": "quill", "fed": "broadside", "eco": "cross", "cmh": "swatch", "usm": "timeline", "lhe": "scales", "dtl": "ladder", "rrm": "temple", "yss": "ship", "ccl": "pedigree"}
 
 
 def _svg(body: str) -> str:
@@ -1254,6 +1292,11 @@ MOTIF = {
                    "<rect x='11' y='80' width='78' height='6' rx='1'/><rect x='6' y='86' width='88' height='6' rx='1'/></g>"
                    "<g fill='#fff' fill-opacity='.26'>" + "".join(f"<rect x='{x}' y='41' width='8' height='37' rx='1.5'/>" for x in (19, 37, 55, 73)) + "</g>"
                    "<circle cx='50' cy='23' r='3.2' fill='#fff' fill-opacity='.3'/>"),
+    # Yi Sun-sin's Sea: a two-masted warship on the swell
+    "ship": _svg(f"<g fill='#fff' fill-opacity='.1' {_S}><path d='M30 12 H50 V42 H26z'/><path d='M58 18 H76 V42 H56z'/></g>"
+                 f"<g fill='none' {_S}><line x1='40' y1='6' x2='40' y2='50'/><line x1='67' y1='12' x2='67' y2='50'/>"
+                 "<path d='M4 82 q8 -7 16 0 t16 0 t16 0 t16 0 t16 0 t12 0'/><path d='M10 92 q8 -7 16 0 t16 0 t16 0 t16 0 t16 0'/></g>"
+                 f"<g fill='#fff' fill-opacity='.24' {_S}><path d='M10 54 H90 L82 74 H20z'/></g><rect x='22' y='47' width='54' height='7' fill='#fff' fill-opacity='.2'/>"),
     # literary collections: thread-bound books, one on another
     "bound": _svg(f"<g fill='#fff' fill-opacity='.08' {_S}><rect x='34' y='6' width='52' height='74' rx='2' transform='rotate(7 60 43)'/></g>"
                   f"<g fill='#fff' fill-opacity='.12' {_S}><rect x='18' y='16' width='52' height='76' rx='2'/></g>"
@@ -1338,7 +1381,7 @@ QUERY = {"aih", "ans", "llh", "usm"}  # one page per language switch; honour ?la
 
 
 def entry(p, lang):
-    if p["key"] == "dtl":  # Korean at the root, English in en/
+    if p["key"] in ("dtl", "rrm", "yss"):  # Korean at the root, English in en/
         return p["site"] + ("en/index.html" if lang == "en" else "index.html")
     if p["key"] in SPLIT:
         return f"{p['site']}{lang}/index.html"
