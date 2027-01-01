@@ -749,7 +749,7 @@ PROJECTS = [
                 ("노량 해전", "1598년 11월 · 이순신의 마지막과 시마즈 쪽 기록", "#noryang"),
             ],
             extra=None,
-            facts=[("12", "해전과 출동을 다룬 면"), ("89", "독음이나 풀이를 붙여 실은 원문 대목"), ("39", "유적과 기념관")],
+            facts=[("12", "해전과 출동을 다룬 면"), ("92", "독음이나 풀이를 붙여 실은 원문 대목"), ("39", "유적과 기념관")],
         ),
         en=dict(
             tag="Imjin War · records", title="Yi Sun-sin’s Sea, Read Through the Records", en_title="",
@@ -762,7 +762,7 @@ PROJECTS = [
                 ("Battle of Noryang", "11th month of 1598 · Yi's death, and the Shimazu side's account", "en/#noryang"),
             ],
             extra=None,
-            facts=[("12", "pages on battles and sorties"), ("89", "original passages given with a translation"), ("39", "sites and museums")],
+            facts=[("12", "pages on battles and sorties"), ("92", "original passages given with a translation"), ("39", "sites and museums")],
         ),
     ),
     dict(
@@ -815,7 +815,7 @@ STATUS = dict(
         "usm": "판 0.1.1 · 작성에 쓰지 않은 AI의 검토 일곱 차례 반영, 장 배치의 절반 남짓은 추정",
         "dtl": "판 0.1 · 원자료만 받은 블라인드 검토 여러 차례 반영, 일부 논문은 초록 등으로만 확인",
         "rrm": "판 0.3 · 작성에 쓰지 않은 AI의 검토 열네 차례 반영, 일부 장 배치는 추정",
-        "yss": "판 0.1 · 작성에 쓰지 않은 AI의 검토 여덟 차례 반영, 바다 위의 자리는 대략",
+        "yss": "판 0.2 · 작성에 쓰지 않은 AI의 검토 열한 차례 반영, 바다 위의 자리는 대략",
         "ccl": "판 0.1.1 · 원자료만 받은 블라인드 검토 반영(원문과 연결 세 차례, 면 문장 두 차례, 말풀이 두 차례)"},
     en={"llh": "Public editions 1.0–1.2 · independent AI review for each book", "aih": "Korean editions 1.0–2.1.1 by book · several rounds of checking against sources",
         "ahp": "Edition 1.1.10 · selection rules registered before the list", "eco": "Edition 1.0.5 · independent review from the sources only",
@@ -831,7 +831,7 @@ STATUS = dict(
         "usm": "Edition 0.1.1 · seven rounds of review by a separate AI incorporated; just over half the placements are estimates",
         "dtl": "Edition 0.1 · several rounds of blind review from the sources only incorporated; some papers checked only through abstracts or quotations",
         "rrm": "Edition 0.3 · fourteen rounds of review by a separate AI incorporated; some chapter placements are estimates",
-        "yss": "Edition 0.1 · eight rounds of review by a separate AI incorporated; positions at sea are approximate",
+        "yss": "Edition 0.2 · eleven rounds of review by a separate AI incorporated; positions at sea are approximate",
         "ccl": "Edition 0.1.1 · blind review from the sources only incorporated: three rounds on the texts and links, two on the page text, two on the glossary"},
 )
 assert sorted(STATUS["ko"]) == sorted(STATUS["en"]) == sorted(p["key"] for p in PROJECTS)
@@ -913,6 +913,7 @@ ASK = dict(
         ("리비우스 『로마사』 11–20권은 본문 대신 무엇으로 읽을까?", "로마사 읽기 지도 · 왕정·공화정 전기", "rrm", "#A"),
         ("칼리굴라를 직접 만난 사람이 남긴 기록은?", "로마사 읽기 지도 · AD 37–41", "rrm", "#C8"),
         ("명량에서 이순신을 에워싼 일본 배는 몇 척이었을까?", "기록으로 읽는 이순신의 바다 · 명량 해전", "yss", "#myeongnyang"),
+        ("명량 해전은 양력으로 10월 25일일까, 26일일까?", "기록으로 읽는 이순신의 바다 · 명량 해전", "yss", "#myeongnyang"),
         ("노량에서 이순신은 어디에 총알을 맞았다고 적혀 있을까?", "기록으로 읽는 이순신의 바다 · 노량 해전", "yss", "#noryang"),
         ("이순신은 모두 몇 번 싸웠을까? 세는 법에 따라 얼마나 달라질까?", "기록으로 읽는 이순신의 바다 · 몇 번 싸웠나", "yss", "index.html#count"),
         ("우주의 나이를 한 해로 줄이면, 농경의 이른 증거는 12월 31일 몇 시에 놓일까?", "시간의 사다리 · 우주 달력", "dtl", "calendar.html"),
@@ -967,6 +968,7 @@ ASK = dict(
         ("Livy's Books 11–20 are lost. What do readers use in their place?", "A Reading Map of Roman History · Monarchy and early Republic", "rrm", "en/#A"),
         ("Who met Caligula in person and left an account of it?", "A Reading Map of Roman History · AD 37–41", "rrm", "en/#C8"),
         ("How many Japanese ships surrounded Yi Sun-sin at Myeongnyang?", "Yi Sun-sin’s Sea · Battle of Myeongnyang", "yss", "en/#myeongnyang"),
+        ("Was the Battle of Myeongnyang fought on 25 October or 26 October 1597?", "Yi Sun-sin’s Sea · Battle of Myeongnyang", "yss", "en/#myeongnyang"),
         ("Where do the records say the bullet struck Yi Sun-sin at Noryang?", "Yi Sun-sin’s Sea · Battle of Noryang", "yss", "en/#noryang"),
         ("How many battles did Yi Sun-sin fight, and how much does the answer depend on the way you count?", "Yi Sun-sin’s Sea · Counting the battles", "yss", "en/index.html#count"),
         ("If the age of the universe were one year, at what time on December 31 would the early evidence of farming fall?", "Deep Time Ladder · cosmic calendar", "dtl", "en/calendar.html"),
@@ -993,16 +995,16 @@ MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 # Keep four lines per language: drop the oldest when a new one is added.
 CHANGES = dict(
     ko=[
+        ("2027-01-02", "yss", "판 0.2 — 명량 뒤 겨울을 난 보화도까지 머문 곳을 잇고, 이름과 낱말로 찾기, 노량의 명나라 쪽 기록 셋을 더함. 명량의 양력 날짜와 고하도 글, 출전 네 곳의 권수를 바로잡음"),
         ("2027-01-01", "yss", "판 0.1 — 새 사이트. 옥포에서 노량까지 이순신의 해전을 조선과 일본의 기록으로 나란히 읽는 지도와 표"),
         ("2026-12-30", "skm", "판 1.2.17 — 여름 서리·눈 기사를 모두 읽어 다시 세니 앞 판의 결론이 바뀜, 『광해군일기』의 지워진 사론을 따로 센 절을 더하고 혜성 목록을 바로잡음"),
         ("2026-12-28", "lhe", "판 1.0.1 — 판사 교육 면의 요약과 용어 풀이, 면 이름을 다듬음(자료와 센 값은 그대로)"),
-        ("2026-12-28", "ccl", "판 0.1.1 — 말풀이를 117개로 넓히고, 조문 면마다 그 면에 나오는 법률 용어와 한자 약호의 풀이를 둠"),
     ],
     en=[
+        ("2027-01-02", "yss", "Edition 0.2: the stops after Myeongnyang through the winter at Bohwado, search by name or word, and three Ming-side records of Noryang; corrects the Gregorian date of Myeongnyang, the Gohado note and the volume numbers of four references"),
         ("2027-01-01", "yss", "Edition 0.1: a new site, with a map and tables that set Korean and Japanese records of Yi Sun-sin's sea battles side by side, from Okpo to Noryang"),
         ("2026-12-30", "skm", "Edition 1.2.17: every summer frost and snow article read and recounted, which changes the earlier conclusion; a new section counts the historians' comments cut from the Gwanghaegun records; the comet list corrected"),
         ("2026-12-28", "lhe", "Edition 1.0.1: clearer wording in the judicial education summary, the explanations of terms and the page names; data and counts unchanged"),
-        ("2026-12-28", "ccl", "Edition 0.1.1: the glossary grows to 117 entries, and each article page now explains the legal terms and abbreviations it uses"),
     ],
 )
 
